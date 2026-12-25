@@ -739,6 +739,126 @@
       "amended": [
         "description"
       ]
+    },
+    {
+      "at": "2026-12-25T12:56:42+07:00",
+      "type": "approval",
+      "id": "A-003",
+      "decision": "APPROVED"
+    },
+    {
+      "at": "2026-12-25T12:56:42+07:00",
+      "type": "approval",
+      "id": "A-004",
+      "decision": "APPROVED"
+    },
+    {
+      "at": "2026-12-25T12:56:42+07:00",
+      "type": "task",
+      "task_id": "T-0015",
+      "agent": "e01-runtime",
+      "from": "NOT_STARTED",
+      "to": "IN_PROGRESS"
+    },
+    {
+      "at": "2026-12-25T12:56:42+07:00",
+      "type": "task",
+      "task_id": "T-0006",
+      "agent": "b01-architecture",
+      "from": "NOT_STARTED",
+      "to": "IN_PROGRESS"
+    },
+    {
+      "at": "2026-12-25T13:00:28+07:00",
+      "type": "check",
+      "task_id": "T-0015",
+      "passed": false,
+      "evidence": "MASTER/evidence/T-0015.r0.json"
+    },
+    {
+      "at": "2026-12-25T13:00:28+07:00",
+      "type": "check",
+      "task_id": "T-0006",
+      "passed": true,
+      "evidence": "MASTER/evidence/T-0006.r0.json"
+    },
+    {
+      "at": "2026-12-25T13:00:28+07:00",
+      "type": "task",
+      "task_id": "T-0006",
+      "agent": "b01-architecture",
+      "from": "IN_PROGRESS",
+      "to": "REVIEW"
+    },
+    {
+      "at": "2026-12-25T13:00:29+07:00",
+      "type": "task",
+      "task_id": "T-0007",
+      "agent": "a01-character",
+      "from": "NOT_STARTED",
+      "to": "IN_PROGRESS"
+    },
+    {
+      "at": "2026-12-25T13:00:48+07:00",
+      "type": "check",
+      "task_id": "T-0015",
+      "passed": true,
+      "evidence": "MASTER/evidence/T-0015.r0.json"
+    },
+    {
+      "at": "2026-12-25T13:00:48+07:00",
+      "type": "task",
+      "task_id": "T-0015",
+      "agent": "e01-runtime",
+      "from": "IN_PROGRESS",
+      "to": "REVIEW"
+    },
+    {
+      "at": "2026-12-25T13:01:14+07:00",
+      "type": "task",
+      "task_id": "T-0007",
+      "agent": "a01-character",
+      "from": "IN_PROGRESS",
+      "to": "BLOCKED",
+      "reason": "Đổi yêu cầu: dùng mặt gốc Rocketbox thay cho linh.glb"
+    },
+    {
+      "at": "2026-12-25T13:01:15+07:00",
+      "type": "task",
+      "task_id": "T-0007",
+      "agent": "a01-character",
+      "from": "BLOCKED",
+      "to": "BLOCKED",
+      "amended": [
+        "title",
+        "description",
+        "output_files",
+        "input_files",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "at": "2026-12-25T13:01:15+07:00",
+      "type": "task",
+      "task_id": "T-0007",
+      "agent": "a01-character",
+      "from": "BLOCKED",
+      "to": "IN_PROGRESS"
+    },
+    {
+      "at": "2026-12-25T13:07:33+07:00",
+      "type": "check",
+      "task_id": "T-0007",
+      "passed": true,
+      "evidence": "MASTER/evidence/T-0007.r0.json"
+    },
+    {
+      "at": "2026-12-25T13:07:33+07:00",
+      "type": "task",
+      "task_id": "T-0007",
+      "agent": "a01-character",
+      "from": "IN_PROGRESS",
+      "to": "REVIEW"
     }
   ]
 }

@@ -126,11 +126,34 @@ anchor('bang_trang', 'whiteboard', [0, FLOOR + 1.0, IZ - 0.06 / 2], 180);
 const out = fileURLToPath(new URL('./lecture-hall.glb', import.meta.url));
 console.log(`${out}: ${m.write(out)} byte`);
 
+// ---- Dữ liệu cho di chuyển và âm thanh, theo DOCS/design/world-schema.ts. Tọa độ của module.
+const r3 = (a) => a.map((v) => +v.toFixed(3));
+const colliders = [], col = (id, x, z, y, when) => colliders.push({ id, x: r3(x), z: r3(z), y: r3(y), ...(when && { when }) });
+col('tuong_sau', [-HX, HX], [-HZ, -IZ], [0, H]);
+col('tuong_trai', [-HX, -IX], [-IZ, IZ], [0, H]);
+col('tuong_phai', [IX, HX], [-IZ, IZ], [0, H]);
+for (const [i, name] of ['trai', 'giua', 'phai'].entries()) {
+  // Gộp khuôn cửa vào mép tường, nên lỗ đi qua đúng bằng bề rộng thông thủy.
+  col(`tuong_truoc_${name}`, [edges[2 * i] - (i > 0 ? JAMB : 0), edges[2 * i + 1] + (i < 2 ? JAMB : 0)], FZ, [0, H]);
+}
+for (const [side, cx] of DOORS) {
+  col(`lanh_to_${side}`, [cx - HOLE_W / 2, cx + HOLE_W / 2], FZ, [HOLE_H - JAMB, H]);
+  for (const [leaf, dir] of [[1, 1], [2, -1]]) {
+    const object = `canh_cua_${side}_${leaf}`, hinge = cx - dir * CLEAR / 2, span = [hinge, hinge + dir * (GAP + LEAF_W)].sort((a, b) => a - b);
+    col(`${object}_dong`, span, [HZ - LEAF_T, HZ], [LEAF_Y0, LEAF_Y1], { object, state: 'closed' });
+    col(`${object}_mo`, [hinge, hinge - dir * LEAF_T].sort((a, b) => a - b), [HZ, HZ + GAP + LEAF_W], [LEAF_Y0, LEAF_Y1], { object, state: 'open' });
+  }
+}
+const floors = [{ id: 'san', x: r3([-IX, IX]), z: r3([rowZ(2) + ROW_D / 2, IZ]), y: FLOOR }];
+for (const [side, cx] of DOORS) floors.push({ id: `nguong_${side}`, x: r3([cx - CLEAR / 2, cx + CLEAR / 2]), z: r3(FZ), y: FLOOR });
+for (let r = 2; r <= ROWS; r++) floors.push({ id: `bac_${r}`, x: r3([-IX, IX]), z: r3([r === ROWS ? -IZ : rowZ(r) - ROW_D / 2, rowZ(r) + ROW_D / 2]), y: rowY(r) });
+const acousticVolumes = [{ id: 'phong', name: 'Giảng đường', x: r3([-IX, IX]), z: r3([-IZ, IZ]), y: r3([0, H - 0.02]) }];
+
 const info = {
-  id: 'lecture-hall', name: 'Giảng đường 160 chỗ', version: '0.1.0', owner: 'b01-architecture', category: 'buildings', unit: 'm',
+  id: 'lecture-hall', name: 'Giảng đường 160 chỗ', version: '0.2.0', owner: 'b01-architecture', category: 'buildings', unit: 'm',
   size_m: [2 * RX, H + SLAB + RIM, 2 * RZ].map((v) => +v.toFixed(3)), glb: 'lecture-hall.glb',
-  interactive_nodes: doorNodes, license: 'CC0-1.0', source: 'Tự tạo bằng tools/glb-writer.mjs', anchors,
+  interactive_nodes: doorNodes, license: 'CC0-1.0', source: 'Tự tạo bằng tools/glb-writer.mjs', colliders, floors, acousticVolumes, anchors,
 };
 const list = (a) => `[\n${a.map((x) => `    ${JSON.stringify(x)}`).join(',\n')}\n  ]`;
-const body = Object.entries(info).map(([k, v]) => `  ${JSON.stringify(k)}: ${k === 'anchors' || k === 'interactive_nodes' ? list(v) : JSON.stringify(v)}`);
+const body = Object.entries(info).map(([k, v]) => `  ${JSON.stringify(k)}: ${['anchors', 'interactive_nodes', 'colliders', 'floors', 'acousticVolumes'].includes(k) ? list(v) : JSON.stringify(v)}`);
 fs.writeFileSync(new URL('./module.json', import.meta.url), `{\n${body.join(',\n')}\n}\n`);

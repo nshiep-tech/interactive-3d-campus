@@ -24,7 +24,7 @@ const hook = (n, i) => { const r = sh(process.execPath, [`.claude/hooks/${n}.mjs
 
 before(() => {
   dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'campus-')));
-  fs.cpSync(SRC, dir, { recursive: true, filter: (s) => !/[\\/](\.git|node_modules|worktrees)$/.test(s) });
+  fs.cpSync(SRC, dir, { recursive: true, filter: (s) => !/[\\/](\.git|node_modules|worktrees|\.lock|\.local|dist)$/.test(s) });
   for (const d of ['evidence', 'reviews', 'plans']) fs.rmSync(path.join(dir, 'MASTER', d), { recursive: true, force: true }); // như vừa clone
   git('init', '-q', '-b', 'main'); git('add', '-A'); git('commit', '-qm', 'goc'); git('switch', '-qc', 'integration');
 });

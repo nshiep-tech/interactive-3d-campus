@@ -1,7 +1,7 @@
 {
   "id": "lecture-hall",
   "name": "Giảng đường 160 chỗ",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "owner": "b01-architecture",
   "category": "buildings",
   "unit": "m",
@@ -15,6 +15,39 @@
   ],
   "license": "CC0-1.0",
   "source": "Tự tạo bằng tools/glb-writer.mjs",
+  "colliders": [
+    {"id":"tuong_sau","x":[-9,9],"z":[-8,-7.8],"y":[0,4.5]},
+    {"id":"tuong_trai","x":[-9,-8.8],"z":[-7.8,7.8],"y":[0,4.5]},
+    {"id":"tuong_phai","x":[8.8,9],"z":[-7.8,7.8],"y":[0,4.5]},
+    {"id":"tuong_truoc_trai","x":[-9,-6.95],"z":[7.8,8],"y":[0,4.5]},
+    {"id":"tuong_truoc_giua","x":[-5.05,5.05],"z":[7.8,8],"y":[0,4.5]},
+    {"id":"tuong_truoc_phai","x":[6.95,9],"z":[7.8,8],"y":[0,4.5]},
+    {"id":"lanh_to_trai","x":[-7,-5],"z":[7.8,8],"y":[2.25,4.5]},
+    {"id":"canh_cua_trai_1_dong","x":[-6.95,-6.002],"z":[7.955,8],"y":[0.025,2.247],"when":{"object":"canh_cua_trai_1","state":"closed"}},
+    {"id":"canh_cua_trai_1_mo","x":[-6.995,-6.95],"z":[8,8.948],"y":[0.025,2.247],"when":{"object":"canh_cua_trai_1","state":"open"}},
+    {"id":"canh_cua_trai_2_dong","x":[-5.998,-5.05],"z":[7.955,8],"y":[0.025,2.247],"when":{"object":"canh_cua_trai_2","state":"closed"}},
+    {"id":"canh_cua_trai_2_mo","x":[-5.05,-5.005],"z":[8,8.948],"y":[0.025,2.247],"when":{"object":"canh_cua_trai_2","state":"open"}},
+    {"id":"lanh_to_phai","x":[5,7],"z":[7.8,8],"y":[2.25,4.5]},
+    {"id":"canh_cua_phai_1_dong","x":[5.05,5.998],"z":[7.955,8],"y":[0.025,2.247],"when":{"object":"canh_cua_phai_1","state":"closed"}},
+    {"id":"canh_cua_phai_1_mo","x":[5.005,5.05],"z":[8,8.948],"y":[0.025,2.247],"when":{"object":"canh_cua_phai_1","state":"open"}},
+    {"id":"canh_cua_phai_2_dong","x":[6.002,6.95],"z":[7.955,8],"y":[0.025,2.247],"when":{"object":"canh_cua_phai_2","state":"closed"}},
+    {"id":"canh_cua_phai_2_mo","x":[6.95,6.995],"z":[8,8.948],"y":[0.025,2.247],"when":{"object":"canh_cua_phai_2","state":"open"}}
+  ],
+  "floors": [
+    {"id":"san","x":[-8.8,8.8],"z":[1.5,7.8],"y":0.02},
+    {"id":"nguong_trai","x":[-6.95,-5.05],"z":[7.8,8],"y":0.02},
+    {"id":"nguong_phai","x":[5.05,6.95],"z":[7.8,8],"y":0.02},
+    {"id":"bac_2","x":[-8.8,8.8],"z":[0.5,1.5],"y":0.17},
+    {"id":"bac_3","x":[-8.8,8.8],"z":[-0.5,0.5],"y":0.32},
+    {"id":"bac_4","x":[-8.8,8.8],"z":[-1.5,-0.5],"y":0.47},
+    {"id":"bac_5","x":[-8.8,8.8],"z":[-2.5,-1.5],"y":0.62},
+    {"id":"bac_6","x":[-8.8,8.8],"z":[-3.5,-2.5],"y":0.77},
+    {"id":"bac_7","x":[-8.8,8.8],"z":[-4.5,-3.5],"y":0.92},
+    {"id":"bac_8","x":[-8.8,8.8],"z":[-7.8,-4.5],"y":1.07}
+  ],
+  "acousticVolumes": [
+    {"id":"phong","name":"Giảng đường","x":[-8.8,8.8],"z":[-7.8,7.8],"y":[0,4.48]}
+  ],
   "anchors": [
     {"id":"ghe_h1_01","for":"lecture-chair","position":[-6.4,0.02,2],"rotation_y_deg":0},
     {"id":"ghe_h1_02","for":"lecture-chair","position":[-5.8,0.02,2],"rotation_y_deg":0},

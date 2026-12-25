@@ -1,0 +1,79 @@
+{
+  "id": "nam-1",
+  "name": "Nam, áo sơ mi xanh",
+  "version": "0.1.1",
+  "owner": "a01-character",
+  "category": "characters",
+  "unit": "m",
+  "size_m": [
+    1.348,
+    1.826,
+    0.339
+  ],
+  "allow_offset": true,
+  "glb": "nam-1.glb",
+  "interactive_nodes": [],
+  "license": "MIT",
+  "source": "Microsoft Rocketbox Male_Adult_08, https://github.com/microsoft/Microsoft-Rocketbox, commit 0943055db6ec570bcef9f2c8b41c9e5467c808f9. Thông báo giấy phép: LICENSE.txt",
+  "lods": {
+    "LOD0": {
+      "node": "LOD0",
+      "triangles": 7364
+    },
+    "LOD1": {
+      "node": "LOD1",
+      "triangles": 3000
+    },
+    "LOD2": {
+      "node": "LOD2",
+      "triangles": 999
+    }
+  },
+  "head_bone": "Bip01 Head",
+  "clips": {
+    "Idle": {
+      "seconds": 2.733,
+      "loop": true
+    },
+    "Walk": {
+      "seconds": 1.2,
+      "loop": true,
+      "speed_mps": 1.012
+    },
+    "Run": {
+      "seconds": 0.767,
+      "loop": true,
+      "speed_mps": 2.411
+    },
+    "SitDown": {
+      "seconds": 2.867,
+      "loop": false
+    },
+    "Sit": {
+      "seconds": 6.0,
+      "loop": true
+    },
+    "StandUp": {
+      "seconds": 2.467,
+      "loop": false
+    },
+    "Wave": {
+      "seconds": 2.8,
+      "loop": false
+    },
+    "Talk": {
+      "seconds": 6.0,
+      "loop": true
+    },
+    "Look": {
+      "seconds": 4.6,
+      "loop": false
+    }
+  },
+  "height_m": 1.825,
+  "seat_hip_m": [
+    0.0,
+    0.601,
+    -0.46
+  ]
+}

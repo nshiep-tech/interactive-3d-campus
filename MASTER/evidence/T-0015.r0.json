@@ -1,0 +1,55 @@
+{
+  "task_id": "T-0015",
+  "revision": 0,
+  "at": "2026-12-25T13:00:48+07:00",
+  "workspace": ".",
+  "passed": true,
+  "errors": [],
+  "warnings": [
+    "File đổi ngoài phạm vi task: scripts/lib/validate.mjs, scripts/test/system.test.mjs, scripts/run-tests.mjs"
+  ],
+  "files": [
+    {
+      "path": "package.json",
+      "bytes": 784,
+      "sha256": "86bbf72059afb04468e4c5fe0d45ffab61e2f5eaa6d4468b771a1da8abf80e86"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 95568,
+      "sha256": "804fadd1f3425a9f3a7bcac99245f6b6cfa7c51a37f3a51e79daeed706dcce37"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 460,
+      "sha256": "e3457655b8182f324056ff6a90ccd08851c036fdbd145f4358e3a35759e00081"
+    },
+    {
+      "path": "vite.config.ts",
+      "bytes": 2201,
+      "sha256": "995c1ad54661f2e853247bdfd9e273e3449cacf4e2d4e449e7c487d6aa643834"
+    },
+    {
+      "path": "index.html",
+      "bytes": 378,
+      "sha256": "6efb4cd39ef59d76768041034bfd1f87ff204f637877d85929f2cdc4ae374c8d"
+    },
+    {
+      "path": "src/main.ts",
+      "bytes": 71,
+      "sha256": "3e2026dfd7dba7ab3cab2cadfdec006f7a97d728b160c3aaede39bc907ceed03"
+    }
+  ],
+  "tests": [
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "output_tail": "re-chair/module.json            0.42 kB │ gzip: 0.30 kB\ndist/data/map.json                                              2.18 kB │ gzip: 0.86 kB\ndist/data/registry.json                                         2.63 kB │ gzip: 0.75 kB\ndist/data/assets/furniture/whiteboard/whiteboard.glb           11.44 kB\ndist/data/assets/furniture/lecture-podium/lecture-podium.glb   11.58 kB\ndist/data/assets/buildings/lecture-hall/module.json            17.58 kB │ gzip: 1.61 kB\ndist/data/world.json                                           33.32 kB │ gzip: 1.01 kB\ndist/data/assets/furniture/lecture-chair/lecture-chair.glb     34.69 kB\ndist/data/assets/buildings/lecture-hall/lecture-hall.glb      146.66 kB\ndist/assets/index-Hz9Eh4MC.js                                   0.72 kB │ gzip: 0.42 kB\n\n✓ built in 45ms"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "output_tail": "i phải xin người dùng; STOP chặn giao việc (375.940436ms)\n✔ hai task song song trong hai worktree, merge vào integration, main không đổi (1300.526806ms)\n✔ ghi đồng thời không mất sự kiện (315.81685ms)\n✔ guard: phân quyền MASTER và Agent con (1379.764157ms)\n✔ hook nhật ký đo token, hook JSON báo lỗi, SessionStart in tình trạng (264.096419ms)\n✔ GLB: bộ ghi tạo file hợp lệ, bộ kiểm tra bắt được file hỏng và hồ sơ sai (11.768778ms)\n✔ đặt tòa nhà: xoay đúng quy ước, báo thiếu tài sản, từ chối khi không vừa nền (1.519492ms)\n✔ cổng duyệt: task của giai đoạn sau không chạy khi người dùng chưa duyệt (326.257052ms)\n✔ sửa mục chờ duyệt: được khi chưa quyết định, bị từ chối khi đã duyệt (132.479308ms)\nℹ tests 12\nℹ suites 0\nℹ pass 12\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 6067.848464"
+    }
+  ]
+}

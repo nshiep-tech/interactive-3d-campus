@@ -1,0 +1,59 @@
+{
+  "task_id": "T-0006",
+  "revision": 0,
+  "reviewer": "e02-qa",
+  "completed": [
+    "16 colliders, 10 floors, 1 acousticVolume, sinh từ build.mjs",
+    "GLB không đổi"
+  ],
+  "output_files": [
+    "assets/buildings/lecture-hall/build.mjs",
+    "assets/buildings/lecture-hall/module.json",
+    "assets/buildings/lecture-hall/lecture-hall.glb"
+  ],
+  "criteria": [
+    {
+      "text": "Hộp va chạm khớp tường GLB trong 2 cm; hai lỗ cửa thông khi cửa mở, bị cản khi cửa đóng",
+      "met": true,
+      "evidence": "26 node tường, 682452 điểm mẫu bước 5 cm: không điểm nào ngoài collider quá 2 cm. Phần collider dư chỉ ở tường bên, vùng cửa sổ (cố ý chặn). Cánh cửa mở/đóng lệch hộp tối đa 5 mm (không tính tay nắm). Tâm nhân vật r=0,25 đi thẳng qua được x trong [-6,695;-5,300] và [5,305;6,700] khi mở, không qua được khi đóng; loang từ trong phòng: đóng không thoát, mở thoát."
+    },
+    {
+      "text": "floors khớp mặt sàn GLB trong 5 mm ở mọi điểm ghế",
+      "met": true,
+      "evidence": "160 ghế, 15 điểm quanh mỗi ghế: lệch tối đa 5e-8 m; lưới 303210 điểm toàn phòng: 0 điểm lệch quá 5 mm."
+    },
+    {
+      "text": "Đầu người ngồi ở cả 160 ghế và người đứng ở bục nằm trong acousticVolumes; điểm ngoài cửa 1 m thì không",
+      "met": true,
+      "evidence": "Đầu cao 1,0/1,25/1,4 m: 160/160 ở trong; bục 1,55/1,7/1,95 m ở trong; (±6;1,7;9) và các điểm ngoài khác ở ngoài."
+    },
+    {
+      "text": "GLB giống hệt bản đã duyệt",
+      "met": true,
+      "evidence": "sha256 882a150b...9774a trùng ASSET_REGISTRY.json và commit bf54c8c, kể cả sau khi chạy lại build.mjs."
+    }
+  ],
+  "test_results": [
+    {
+      "command": "node assets/buildings/lecture-hall/build.mjs",
+      "exit_code": 0,
+      "summary": "Trên clone tạm: module.json và GLB sinh lại giống hệt (git status không đổi)"
+    },
+    {
+      "command": "node scripts/check.mjs",
+      "exit_code": 0,
+      "summary": "đạt 7/7"
+    },
+    {
+      "command": "node g.mjs (đo GLB đối chiếu module.json)",
+      "exit_code": 0,
+      "summary": "Số đo ở criteria; id không trùng, không hộp đảo biên"
+    }
+  ],
+  "open_issues": [
+    "module.json lên 0.2.0, ASSET_REGISTRY.json còn 0.1.0: MASTER cần cập nhật khi đăng ký.",
+    "Tay nắm cửa nhô 5 cm ngoài collider (không đáng kể). WORLD_SPEC ghi cửa mở còn 1,71 m, hình học thông thủy là 1,90 m."
+  ],
+  "verdict": "PASS",
+  "recommendation": "Nhận."
+}

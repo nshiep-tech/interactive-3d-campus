@@ -269,18 +269,20 @@
         "node scripts/check.mjs"
       ],
       "gate": "A-003",
-      "status": "NOT_STARTED",
+      "status": "REVIEW",
       "review_result": null,
       "revision": 0,
       "blocked_count": 0,
       "workspace": ".",
       "created_at": "2026-12-25T12:35:09+07:00",
-      "updated_at": "2026-12-25T12:42:43+07:00"
+      "updated_at": "2026-12-25T13:00:28+07:00",
+      "evidence": "MASTER/evidence/T-0006.r0.json",
+      "submitted_at": "2026-12-25T13:00:28+07:00"
     },
     {
       "task_id": "T-0007",
-      "title": "Nhân vật thử nghiệm",
-      "description": "Sao chép public/models/linh.glb và phần liên quan của public/THIRD_PARTY_NOTICES.txt từ https://github.com/nshiep-tech/ai-3d-character-studio, commit 1eb76ad (chỉ đọc repository đó), ghi danh sách clip và tên vật liệu đổi màu vào module.json. Chưa làm LOD.",
+      "title": "Hai nhân vật thử nghiệm từ Rocketbox gốc",
+      "description": "Dựng nam-1 (Male_Adult_08) và nu-1 (Female_Adult_05) từ Microsoft Rocketbox (MIT, commit 0943055d), giữ nguyên khuôn mặt gốc: đơn vị mét, mặt về +Z, texture nén, đủ các mức LOD có sẵn trong bộ gốc, clip Idle, Walk, Run, SitDown, Sit, StandUp, Wave, Talk, Look theo giới tính. Ghi script dựng, giấy phép và nguồn. Thay cho phương án linh.glb vì khuôn mặt đó lấy từ ảnh mẫu, chưa rõ quyền công khai.",
       "assigned_agent": "a01-character",
       "priority": "HIGH",
       "dependencies": [],
@@ -288,24 +290,29 @@
         "DOCS/CHARACTER_SYSTEM.md"
       ],
       "output_files": [
-        "assets/characters/linh/base/**"
+        "assets/characters/nam-1/base/**",
+        "assets/characters/nu-1/base/**"
       ],
       "acceptance_criteria": [
-        "Có đủ 12 clip và đúng tên",
-        "module.json ghi MIT Microsoft Rocketbox, nguồn, commit, và lưu ý về khuôn mặt",
-        "node scripts/check.mjs đạt"
+        "Mỗi nhân vật có đủ 9 clip đúng tên, clip Walk và Run đứng tại chỗ, tốc độ gốc ghi trong module.json",
+        "Có từ 3 mức LOD, mức cao nhất không quá 15.000 tam giác, mức thấp không quá 1.200; file không quá 2,5 MB",
+        "Đứng thẳng, chân chạm y = 0, cao 1,55 đến 1,95 m, mặt về +Z",
+        "module.json ghi MIT Microsoft Rocketbox, commit nguồn; có file thông báo giấy phép; node scripts/check.mjs đạt"
       ],
       "test_commands": [
         "node scripts/check.mjs"
       ],
       "gate": "A-003",
-      "status": "NOT_STARTED",
+      "status": "REVIEW",
       "review_result": null,
       "revision": 0,
-      "blocked_count": 0,
+      "blocked_count": 1,
       "workspace": ".",
       "created_at": "2026-12-25T12:35:09+07:00",
-      "updated_at": "2026-12-25T12:42:43+07:00"
+      "updated_at": "2026-12-25T13:07:33+07:00",
+      "blocked_reason": "Đổi yêu cầu: dùng mặt gốc Rocketbox thay cho linh.glb",
+      "evidence": "MASTER/evidence/T-0007.r0.json",
+      "submitted_at": "2026-12-25T13:07:33+07:00"
     },
     {
       "task_id": "T-0008",
@@ -582,13 +589,15 @@
         "npm test"
       ],
       "gate": "A-003",
-      "status": "NOT_STARTED",
+      "status": "REVIEW",
       "review_result": null,
       "revision": 0,
       "blocked_count": 0,
       "workspace": ".",
       "created_at": "2026-12-25T12:35:56+07:00",
-      "updated_at": "2026-12-25T12:42:43+07:00"
+      "updated_at": "2026-12-25T13:00:48+07:00",
+      "evidence": "MASTER/evidence/T-0015.r0.json",
+      "submitted_at": "2026-12-25T13:00:48+07:00"
     },
     {
       "task_id": "T-0016",

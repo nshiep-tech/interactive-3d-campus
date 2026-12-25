@@ -1,0 +1,145 @@
+{
+  "task_id": "T-0007",
+  "revision": 0,
+  "at": "2026-12-25T13:07:33+07:00",
+  "workspace": ".",
+  "passed": true,
+  "errors": [],
+  "warnings": [
+    "assets/characters/nam-1/base/nam-1.glb: Cần extension EXT_texture_webp: runtime phải hỗ trợ",
+    "assets/characters/nam-1/base/nam-1.glb: Cần extension EXT_texture_webp: runtime phải hỗ trợ",
+    "assets/characters/nu-1/base/nu-1.glb: Cần extension EXT_texture_webp: runtime phải hỗ trợ",
+    "assets/characters/nu-1/base/nu-1.glb: 12 tam giác suy biến",
+    "assets/characters/nu-1/base/nu-1.glb: Cần extension EXT_texture_webp: runtime phải hỗ trợ",
+    "assets/characters/nu-1/base/nu-1.glb: 12 tam giác suy biến",
+    "File đổi ngoài phạm vi task: scripts/lib/validate.mjs, scripts/test/system.test.mjs, scripts/run-tests.mjs"
+  ],
+  "files": [
+    {
+      "path": "assets/characters/nam-1/base/LICENSE.txt",
+      "bytes": 1338,
+      "sha256": "98eb9d8b2a17b9a2f81545a2c715fdd7d0d8d7fea063dd3ab275e7ddc685b9e3"
+    },
+    {
+      "path": "assets/characters/nam-1/base/build.py",
+      "bytes": 12753,
+      "sha256": "880100060bb07f2124ab020542533542cfee1f20985e33d916b3747d17c63a0c"
+    },
+    {
+      "path": "assets/characters/nam-1/base/module.json",
+      "bytes": 1386,
+      "sha256": "078857dad69bc886ddaaf05a353161327167ca7948e3be604ec8531629e1859c",
+      "glb": {
+        "triangles": 11363,
+        "meshes": 3,
+        "bbox": {
+          "min": [
+            -0.674,
+            0.894,
+            -0.136
+          ],
+          "max": [
+            0.674,
+            2.72,
+            0.203
+          ],
+          "size": [
+            1.348,
+            1.826,
+            0.339
+          ]
+        }
+      }
+    },
+    {
+      "path": "assets/characters/nam-1/base/nam-1.glb",
+      "bytes": 1404452,
+      "sha256": "421d02206072a69b4a04bd0a2b26753f1028d32eb2fe7002aa71188908a04e58",
+      "glb": {
+        "triangles": 11363,
+        "meshes": 3,
+        "bbox": {
+          "min": [
+            -0.674,
+            0.894,
+            -0.136
+          ],
+          "max": [
+            0.674,
+            2.72,
+            0.203
+          ],
+          "size": [
+            1.348,
+            1.826,
+            0.339
+          ]
+        }
+      }
+    },
+    {
+      "path": "assets/characters/nu-1/base/LICENSE.txt",
+      "bytes": 1338,
+      "sha256": "98eb9d8b2a17b9a2f81545a2c715fdd7d0d8d7fea063dd3ab275e7ddc685b9e3"
+    },
+    {
+      "path": "assets/characters/nu-1/base/module.json",
+      "bytes": 1392,
+      "sha256": "707428b74bf5c84538492b4bbb28b8f8c41c860d99f757fd7566b26a65e5df45",
+      "glb": {
+        "triangles": 12287,
+        "meshes": 3,
+        "bbox": {
+          "min": [
+            -0.609,
+            0.921,
+            -0.16
+          ],
+          "max": [
+            0.609,
+            2.659,
+            0.13
+          ],
+          "size": [
+            1.217,
+            1.738,
+            0.29
+          ]
+        }
+      }
+    },
+    {
+      "path": "assets/characters/nu-1/base/nu-1.glb",
+      "bytes": 1599844,
+      "sha256": "05f9d3baeaa72bd73b9e4c3a8d71296038dd9582c87be9d3a78c5bfa782b35e9",
+      "glb": {
+        "triangles": 12287,
+        "meshes": 3,
+        "bbox": {
+          "min": [
+            -0.609,
+            0.921,
+            -0.16
+          ],
+          "max": [
+            0.609,
+            2.659,
+            0.13
+          ],
+          "size": [
+            1.217,
+            1.738,
+            0.29
+          ]
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "command": "node scripts/check.mjs",
+      "exit_code": 0,
+      "output_tail": "ĐẠT  Cấu trúc thư mục\nĐẠT  JSON hợp lệ\nĐẠT  Agent và Skill\nĐẠT  Bản đồ campus\nĐẠT  Bảng nhiệm vụ\nĐẠT  Tài sản 3D\n  - cảnh báo: assets/characters/nam-1/base/nam-1.glb: Cần extension EXT_texture_webp: runtime phải hỗ trợ\n  - cảnh báo: assets/characters/nu-1/base/nu-1.glb: Cần extension EXT_texture_webp: runtime phải hỗ trợ\n  - cảnh báo: assets/characters/nu-1/base/nu-1.glb: 12 tam giác suy biến\nĐẠT  Sổ tài sản và thế giới\nKết luận: đạt 7/7 nhóm"
+    }
+  ]
+}

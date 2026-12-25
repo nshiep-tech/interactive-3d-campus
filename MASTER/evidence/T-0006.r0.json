@@ -1,0 +1,82 @@
+{
+  "task_id": "T-0006",
+  "revision": 0,
+  "at": "2026-12-25T13:00:28+07:00",
+  "workspace": ".",
+  "passed": true,
+  "errors": [],
+  "warnings": [
+    "File đổi ngoài phạm vi task: scripts/run-tests.mjs"
+  ],
+  "files": [
+    {
+      "path": "assets/buildings/lecture-hall/build.mjs",
+      "bytes": 10776,
+      "sha256": "56ff236ca1f0f9dad69a10cef48c59812e0cd8ca16ba873018c5c2481ce6b28b"
+    },
+    {
+      "path": "assets/buildings/lecture-hall/lecture-hall.glb",
+      "bytes": 146668,
+      "sha256": "882a150b8d714bfdcbd99be1532a608ab610f1965bd206ce42ab927d6d59774a",
+      "glb": {
+        "triangles": 1304,
+        "meshes": 104,
+        "bbox": {
+          "min": [
+            -9.3,
+            0,
+            -8.3
+          ],
+          "max": [
+            9.3,
+            5,
+            8.3
+          ],
+          "size": [
+            18.6,
+            5,
+            16.6
+          ]
+        }
+      }
+    },
+    {
+      "path": "assets/buildings/lecture-hall/module.json",
+      "bytes": 17587,
+      "sha256": "81a2fd2cd4596301d97a7140a591c889b7201ef5f934000464deccc98ff48799",
+      "glb": {
+        "triangles": 1304,
+        "meshes": 104,
+        "bbox": {
+          "min": [
+            -9.3,
+            0,
+            -8.3
+          ],
+          "max": [
+            9.3,
+            5,
+            8.3
+          ],
+          "size": [
+            18.6,
+            5,
+            16.6
+          ]
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "command": "node assets/buildings/lecture-hall/build.mjs",
+      "exit_code": 0,
+      "output_tail": "/home/claude/interactive-3d-campus/assets/buildings/lecture-hall/lecture-hall.glb: 146668 byte"
+    },
+    {
+      "command": "node scripts/check.mjs",
+      "exit_code": 0,
+      "output_tail": "ĐẠT  Cấu trúc thư mục\nĐẠT  JSON hợp lệ\nĐẠT  Agent và Skill\nĐẠT  Bản đồ campus\nĐẠT  Bảng nhiệm vụ\nĐẠT  Tài sản 3D\nĐẠT  Sổ tài sản và thế giới\nKết luận: đạt 7/7 nhóm"
+    }
+  ]
+}
