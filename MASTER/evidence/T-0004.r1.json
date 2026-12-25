@@ -1,0 +1,150 @@
+{
+  "task_id": "T-0004",
+  "revision": 1,
+  "at": "2026-12-25T12:42:52+07:00",
+  "workspace": ".",
+  "passed": true,
+  "errors": [],
+  "warnings": [
+    "File đổi ngoài phạm vi task: .claude/agents/master.md, .gitignore, campus/ownership.json, scripts/campus.mjs, scripts/test/system.test.mjs, .claude/agents/n01-network.md, .claude/agents/s01-backend.md, .claude/agents/u01-ux.md, .claude/agents/v01-voice.md"
+  ],
+  "files": [
+    {
+      "path": "DOCS/WORLD_SPEC.md",
+      "bytes": 3441,
+      "sha256": "329fc5e740bbb211dbec5dc1d5974454cf50c2f283192d13ccf4c7ff2647a504"
+    },
+    {
+      "path": "DOCS/CAMPUS_MAP.md",
+      "bytes": 3056,
+      "sha256": "5040af0f75d7ae0d78fbe85b20ea9fa482133ccb7476e485467a9fbba1f365fd"
+    },
+    {
+      "path": "DOCS/MULTIPLAYER_ARCHITECTURE.md",
+      "bytes": 5995,
+      "sha256": "f7096a13fe1dade3f9c1430844fa40e512775cc33b4fcd4fd09a630af3b025d8"
+    },
+    {
+      "path": "DOCS/VOICE_ARCHITECTURE.md",
+      "bytes": 8795,
+      "sha256": "ce33594ac2edd6039fbfb0e1d1f4f11b11dc3cf4cf8b8a8861118b40297a0e1b"
+    },
+    {
+      "path": "DOCS/CHARACTER_SYSTEM.md",
+      "bytes": 4143,
+      "sha256": "d8f93d4ade1df54906c8317ec31160b9db9b4fb565f24cbf4e0eb5eacae9958f"
+    },
+    {
+      "path": "DOCS/INTERACTION_SPEC.md",
+      "bytes": 5562,
+      "sha256": "836e6cebd0acc5e5356e07480218c47edd43f8d936de6caa7a4804d89fcbd6fc"
+    },
+    {
+      "path": "DOCS/NETWORK_PROTOCOL.md",
+      "bytes": 3934,
+      "sha256": "bdeaaa5dce73a319ea24c78ac4ee232679e14efe5ddb2f0fa3c037388b483e5e"
+    },
+    {
+      "path": "DOCS/API_SCHEMA.md",
+      "bytes": 2812,
+      "sha256": "17b200033d5c62dca9426b098933f876d45adb042ec103d78441276c33605796"
+    },
+    {
+      "path": "DOCS/SECURITY_SPEC.md",
+      "bytes": 3529,
+      "sha256": "b41b52d8f572d177895f00b309a96107f0909e5d2290a37afcd00448802e7438"
+    },
+    {
+      "path": "DOCS/UI_UX_SPEC.md",
+      "bytes": 4213,
+      "sha256": "1c1f21bf5655de646c63c11517dff221d15b854745e695bd3824a5ffced62b80"
+    },
+    {
+      "path": "DOCS/TEST_PLAN.md",
+      "bytes": 3720,
+      "sha256": "a306718ddf098bdfb188862c772c00f5deb2b5da370b930b56fe0b2afd91f453"
+    },
+    {
+      "path": "DOCS/DEPLOYMENT_PLAN.md",
+      "bytes": 3480,
+      "sha256": "7cfc97ccdafddc8897dd27f28fd36974f29f7c11779cbcad7ea82f3b3b83234a"
+    },
+    {
+      "path": "DOCS/COST_ESTIMATION.md",
+      "bytes": 3777,
+      "sha256": "e17cb48017e04bf77fc7e149eebe4ec3757db568ebb1df69009ac2cfaf6de37e"
+    },
+    {
+      "path": "DOCS/DEVELOPMENT_ROADMAP.md",
+      "bytes": 4676,
+      "sha256": "91fdfc28dbff8aca6fc4c949109cdd21bab300c1fb0944599de5c82d84053112"
+    },
+    {
+      "path": "DOCS/MASTER_ARCHITECTURE_REVIEW.md",
+      "bytes": 7234,
+      "sha256": "5769f103ab51c8223a2553abbf27c8f1175505683b0c7aa71bb1c769f99c1053"
+    },
+    {
+      "path": "DOCS/DIAGRAMS.md",
+      "bytes": 5104,
+      "sha256": "dd358e7b9f492878bbd81b472f721b1e83918e3263bdf233956bee9c9e34ed20"
+    },
+    {
+      "path": "DOCS/design/app-contract.ts",
+      "bytes": 4175,
+      "sha256": "f70f2d5c3be2a9543585693709126e0a1108d6d8710a808be06693f76aaddc08"
+    },
+    {
+      "path": "DOCS/design/campus-map.svg",
+      "bytes": 4920,
+      "sha256": "bb5e93e284cbe2339ee9bd4f2ac0ee5bf0d15616a1eca009689a2fc29191b560"
+    },
+    {
+      "path": "DOCS/design/capacity.mjs",
+      "bytes": 2525,
+      "sha256": "6ca382750ad0b326192169deeec5c25e74791dd6e33d6fb7ab93b56d6d4b7f2c"
+    },
+    {
+      "path": "DOCS/design/encoding-benchmark.mjs",
+      "bytes": 2375,
+      "sha256": "46a238f67b9afddbe0bb774b8e0e241cade2c47c73e3f4fae828272899146022"
+    },
+    {
+      "path": "DOCS/design/map-check.mjs",
+      "bytes": 5880,
+      "sha256": "74e9153a1065b455952963e32a34294e47f9fe26b52080331f1f473535d72e1d"
+    },
+    {
+      "path": "DOCS/design/protocol.ts",
+      "bytes": 10286,
+      "sha256": "7116b9eeed36866f0f409c8d2348fec4018592c460e5ab1e1ac206f8a7a8776b"
+    },
+    {
+      "path": "DOCS/design/world-schema.ts",
+      "bytes": 3374,
+      "sha256": "b01d09bb5c7e6fdfb1b4d235b1fd7dd6fe55d23ed5cf98cf1a4715d6eec106c0"
+    },
+    {
+      "path": "campus/proposals/campus-map-0.2.0.json",
+      "bytes": 7051,
+      "sha256": "1075c74d66e3735d5325615e5affd47fe3ce604250dd10cca270eae990b7c311"
+    }
+  ],
+  "tests": [
+    {
+      "command": "node DOCS/design/map-check.mjs",
+      "exit_code": 0,
+      "output_tail": "Giảng đường: 138 m từ cổng, đi bộ 99 giây, chạy 43 giây\nKhu sự kiện: 42 m từ cổng, đi bộ 30 giây, chạy 13 giây\nThư viện: 142 m từ cổng, đi bộ 101 giây, chạy 44 giây\nKhu sinh hoạt: 142 m từ cổng, đi bộ 101 giây, chạy 44 giây\nNhà phòng học: 208 m từ cổng, đi bộ 148 giây, chạy 65 giây\nNhà thí nghiệm: 208 m từ cổng, đi bộ 148 giây, chạy 65 giây\nĐẠT: giữ nguyên phần đã duyệt, không chồng lấn, mọi nơi đều có đường tới"
+    },
+    {
+      "command": "node DOCS/design/capacity.mjs",
+      "exit_code": 0,
+      "output_tail": " '50 người, nghe tối đa 8'                          │ 585.6                 │ 29.3           │\n│ 4       │ '100 người, nghe tối đa 8'                         │ 585.6                 │ 58.6           │\n└─────────┴────────────────────────────────────────────────────┴───────────────────────┴────────────────┘\nFull mesh 20 người: mỗi máy phải GỬI 19 luồng = 1.39 Mbps và mã hóa 19 lần; SFU chỉ gửi 1 luồng = 73.2 kbps.\n\nLƯU LƯỢNG THÁNG: 20 người x 2 giờ x 22 ngày = 880 giờ-người. Trạng thái 20.4 GB, voice (nghe trung bình 2 người) 58 GB.\nGói miễn phí LiveKit Cloud 5.000 phút-người = 83.3 giờ-người = 4.2 giờ mỗi tháng cho 20 người.\n\nNHÂN VẬT: 20 x 37.451 tam giác (linh.glb) = 749020; 20 x 14 mesh = 280 draw call. Theo LOD đề xuất: 4 x 15.000 + 8 x 5.000 + 8 x 1.200 = 109600 tam giác, 32 draw call."
+    },
+    {
+      "command": "node scripts/check.mjs",
+      "exit_code": 0,
+      "output_tail": "ĐẠT  Cấu trúc thư mục\nĐẠT  JSON hợp lệ\nĐẠT  Agent và Skill\nĐẠT  Bản đồ campus\nĐẠT  Bảng nhiệm vụ\nĐẠT  Tài sản 3D\nĐẠT  Sổ tài sản và thế giới\nKết luận: đạt 7/7 nhóm"
+    }
+  ]
+}

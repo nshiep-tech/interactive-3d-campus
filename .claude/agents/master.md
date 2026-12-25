@@ -1,7 +1,7 @@
 ---
 name: master
 description: "MASTER AGENT điều phối toàn bộ Interactive 3D Campus. Chạy ở phiên chính, không gọi như Agent con."
-tools: Agent(m00-architect, a01-character, a02-appearance, a03-rigging-animation, b01-architecture, b02-landscape-gate, b03-landscape-plaza, b04-landscape-garden, b05-landscape-outdoor, c01-furniture, c02-props, d01-interaction, d02-scenario, e01-runtime, e02-qa), SendMessage, TaskStop, Skill, AskUserQuestion, Read, Grep, Glob, Write, Edit, Bash
+tools: Agent(m00-architect, a01-character, a02-appearance, a03-rigging-animation, b01-architecture, b02-landscape-gate, b03-landscape-plaza, b04-landscape-garden, b05-landscape-outdoor, c01-furniture, c02-props, d01-interaction, d02-scenario, e01-runtime, e02-qa, n01-network, v01-voice, s01-backend, u01-ux), SendMessage, TaskStop, Skill, AskUserQuestion, Read, Grep, Glob, Write, Edit, Bash
 model: inherit
 ---
 
@@ -42,6 +42,12 @@ Quy trình chi tiết nằm trong các skill plan-campus, assign-tasks, build-mo
 - Agent báo BLOCKED: đọc nguyên nhân, `campus.mjs block`, gỡ vướng trong quyền của bạn rồi `start` lại một lần. Vẫn vướng thì hệ thống tự đưa vào hàng chờ, hãy hỏi người dùng.
 - Vượt số lần sửa thì dừng, không tạo task mới để lách giới hạn.
 - Agent hết lượt giữa chừng: xem file đã có, gửi tiếp một lần với phần còn thiếu.
+
+## Phần nhiều người chơi
+
+- Hợp đồng: `DOCS/design/protocol.ts`, tổng quan ở `DOCS/MASTER_ARCHITECTURE_REVIEW.md`. Chỉ n01-network được đổi giao thức; Agent khác cần thêm thì bạn chuyển yêu cầu cho n01-network.
+- Task của giai đoạn sau có trường gate, bị khóa tới khi người dùng duyệt mục đó.
+- Không triển khai lên máy chủ thật, không thuê dịch vụ khi người dùng chưa đồng ý từng việc.
 
 ## Phải hỏi người dùng trước
 

@@ -1,0 +1,77 @@
+{
+  "task_id": "T-0004",
+  "revision": 2,
+  "reviewer": "e02-qa",
+  "completed": [
+    "r1 MỚI 1 (mặt ghép server): đã hết",
+    "r1 MỚI 2 (cửa đóng ở giai đoạn 2): đã hết",
+    "r1 MỚI 3 (cần điều khiển ảo): đã hết",
+    "Góp ý đã vào: ObjectKind một nơi, board release, lab key, bước 6 OCCUPIED, activity.id, server nhập file D02, giới hạn voiceState, overhead, hướng dẫn HTTPS cho M06"
+  ],
+  "output_files": [
+    "DOCS/design/app-contract.ts",
+    "DOCS/design/world-schema.ts",
+    "DOCS/design/protocol.ts",
+    "DOCS/API_SCHEMA.md",
+    "DOCS/INTERACTION_SPEC.md",
+    "DOCS/UI_UX_SPEC.md",
+    "DOCS/TEST_PLAN.md"
+  ],
+  "criteria": [
+    {
+      "text": "Đủ 15 tài liệu yêu cầu và sơ đồ hệ thống, dữ liệu, voice, tương tác",
+      "met": true,
+      "evidence": "15 tài liệu và 4 sơ đồ yêu cầu vẫn đủ."
+    },
+    {
+      "text": "Mọi con số trong tài liệu khớp với DOCS/design/protocol.ts, capacity.mjs và khớp nhau giữa các tài liệu",
+      "met": true,
+      "evidence": "capacity.mjs in 32 draw call, khớp CHARACTER_SYSTEM; phần sửa (voiceStatePerSecond, initial cửa) không tạo số mâu thuẫn trong các file đã kiểm."
+    },
+    {
+      "text": "Mỗi lựa chọn công nghệ có lý do, ưu, nhược, chi phí hoặc giấy phép, giới hạn, phương án thay thế",
+      "met": true,
+      "evidence": "Không đổi so với r1: bảng ưu, nhược, giới hạn đã có."
+    },
+    {
+      "text": "Điều chưa kiểm chứng được ghi rõ là chưa; giá có nguồn và ngày kiểm tra",
+      "met": true,
+      "evidence": "Không đổi so với r1; TEST_PLAN ghi rõ không có tên miền thì M06 chỉ xong bước 1."
+    },
+    {
+      "text": "Bản đồ 0.2.0 giữ nguyên mục đã duyệt và map-check.mjs đạt",
+      "met": true,
+      "evidence": "map-check.mjs thoát 0."
+    },
+    {
+      "text": "Đủ 13 bài kiểm thử, đủ mục đồng bộ và bảo mật mà yêu cầu nêu; giao thức không mâu thuẫn hoặc thiếu để làm các kịch bản A đến F",
+      "met": true,
+      "evidence": "Ba lỗi r1 đã hết: có CreateVoiceServer, CreateRoom, CreateHttpApp, RoomQuery, Claims, status(); cửa initial 'open' khớp GLB (cánh đóng ở góc 0) và có tiêu chí đi vào ở T-0005, T-0009; Ui.joystick, Ui.overhead đã vào T-0010, T-0013, T-0018."
+    }
+  ],
+  "test_results": [
+    {
+      "command": "node DOCS/design/map-check.mjs",
+      "exit_code": 0,
+      "summary": "ĐẠT"
+    },
+    {
+      "command": "node DOCS/design/capacity.mjs",
+      "exit_code": 0,
+      "summary": "32 draw call"
+    },
+    {
+      "command": "node scripts/check.mjs",
+      "exit_code": 0,
+      "summary": "Đạt 7/7 nhóm"
+    },
+    {
+      "command": "tsc 7.1.2 --noEmit --strict --target esnext --module nodenext --lib esnext,dom --allowImportingTsExtensions --erasableSyntaxOnly protocol.ts world-schema.ts app-contract.ts (bản chép trong mktemp)",
+      "exit_code": 0,
+      "summary": "Qua kiểm tra kiểu"
+    }
+  ],
+  "open_issues": [],
+  "verdict": "PASS",
+  "recommendation": "Chấp nhận T-0004. Góp ý không chặn, xử lý khi làm task: (1) WORLD_SPEC mục 6 còn ghi khởi động lại thì 'cửa đóng', nay initial là open (theo file .ts); (2) voiceStatePerSecond 2: N01/V01 nên gộp, giữ bản mới nhất, để trạng thái Speaking đổi nhanh không làm rơi lần báo sau khi nối lại LiveKit; (3) T-0009 nên gửi notice SERVER_RESTART trong onBeforeShutdown của phòng, T-0017 không có hàm nào khác để báo; (4) số 8 m của chế độ iOS chưa có trong VOICE. Chưa kiểm: giá Vietserver, Hetzner, Oracle; API thật của LiveKit, Colyseus."
+}

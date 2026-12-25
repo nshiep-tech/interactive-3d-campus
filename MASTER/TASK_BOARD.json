@@ -5,7 +5,7 @@
     "max_revisions": 2,
     "max_blocked": 1
   },
-  "next_id": 4,
+  "next_id": 19,
   "tasks": [
     {
       "task_id": "T-0001",
@@ -143,6 +143,558 @@
       "updated_at": "2026-12-25T12:29:39+07:00",
       "evidence": "MASTER/evidence/T-0003.r0.json",
       "submitted_at": "2026-12-25T12:23:27+07:00"
+    },
+    {
+      "task_id": "T-0004",
+      "title": "Hồ sơ kiến trúc giai đoạn 1",
+      "description": "Viết 15 tài liệu kiến trúc, sơ đồ, giao thức TypeScript, bản đồ đề xuất 0.2.0 theo yêu cầu MASTER TASK: DESIGN INTERACTIVE 3D CAMPUS - OPEN WORLD MULTIPLAYER.",
+      "assigned_agent": "m00-architect",
+      "priority": "HIGH",
+      "dependencies": [],
+      "input_files": [
+        "DOCS/MASTER_ARCHITECTURE.md",
+        "campus/campus-map.json"
+      ],
+      "output_files": [
+        "DOCS/WORLD_SPEC.md",
+        "DOCS/CAMPUS_MAP.md",
+        "DOCS/MULTIPLAYER_ARCHITECTURE.md",
+        "DOCS/VOICE_ARCHITECTURE.md",
+        "DOCS/CHARACTER_SYSTEM.md",
+        "DOCS/INTERACTION_SPEC.md",
+        "DOCS/NETWORK_PROTOCOL.md",
+        "DOCS/API_SCHEMA.md",
+        "DOCS/SECURITY_SPEC.md",
+        "DOCS/UI_UX_SPEC.md",
+        "DOCS/TEST_PLAN.md",
+        "DOCS/DEPLOYMENT_PLAN.md",
+        "DOCS/COST_ESTIMATION.md",
+        "DOCS/DEVELOPMENT_ROADMAP.md",
+        "DOCS/MASTER_ARCHITECTURE_REVIEW.md",
+        "DOCS/DIAGRAMS.md",
+        "DOCS/design/**",
+        "campus/proposals/**"
+      ],
+      "acceptance_criteria": [
+        "Đủ 15 tài liệu yêu cầu và sơ đồ hệ thống, dữ liệu, voice, tương tác",
+        "Mọi con số trong tài liệu khớp với DOCS/design/protocol.ts, capacity.mjs và khớp nhau giữa các tài liệu",
+        "Mỗi lựa chọn công nghệ có lý do, ưu, nhược, chi phí hoặc giấy phép, giới hạn, phương án thay thế",
+        "Điều chưa kiểm chứng được ghi rõ là chưa; giá có nguồn và ngày kiểm tra",
+        "Bản đồ 0.2.0 giữ nguyên mục đã duyệt và map-check.mjs đạt",
+        "Đủ 13 bài kiểm thử, đủ mục đồng bộ và bảo mật mà yêu cầu nêu; giao thức không mâu thuẫn hoặc thiếu để làm các kịch bản A đến F"
+      ],
+      "test_commands": [
+        "node DOCS/design/map-check.mjs",
+        "node DOCS/design/capacity.mjs",
+        "node scripts/check.mjs"
+      ],
+      "gate": null,
+      "status": "INTEGRATED",
+      "review_result": {
+        "verdict": "PASS",
+        "reviewer": "e02-qa",
+        "file": "MASTER/reviews/T-0004.r2.json",
+        "at": "2026-12-25T12:46:36+07:00",
+        "qa_run_logged": false
+      },
+      "revision": 2,
+      "blocked_count": 0,
+      "workspace": ".",
+      "created_at": "2026-12-25T12:35:09+07:00",
+      "updated_at": "2026-12-25T12:46:36+07:00",
+      "evidence": "MASTER/evidence/T-0004.r2.json",
+      "submitted_at": "2026-12-25T12:45:22+07:00"
+    },
+    {
+      "task_id": "T-0005",
+      "title": "Mã dùng chung: giao thức, bước di chuyển, va chạm",
+      "description": "Chép protocol.ts, world-schema.ts, app-contract.ts từ DOCS/design sang shared/. Viết step() 50 ms và Navigation bản TypeScript (nguồn: src/environment/Navigation.js của https://github.com/nshiep-tech/ai-3d-character-studio, commit 1eb76ad; chỉ đọc repository đó, ghi nguồn), đọc colliders, floors, acousticVolumes theo world-schema.ts, bước lên bậc 0,2 m, chia ô lưới 8 m, hộp bật tắt theo cửa, tính số thứ tự vùng âm học. Vật thể chưa ai chạm lấy trạng thái initial trong ACTION_MAP; giai đoạn này cửa ở trạng thái open.",
+      "assigned_agent": "n01-network",
+      "priority": "HIGH",
+      "dependencies": [
+        "T-0015"
+      ],
+      "input_files": [
+        "DOCS/design/protocol.ts",
+        "DOCS/design/world-schema.ts",
+        "DOCS/design/app-contract.ts",
+        "DOCS/MULTIPLAYER_ARCHITECTURE.md",
+        "DOCS/WORLD_SPEC.md"
+      ],
+      "output_files": [
+        "shared/**"
+      ],
+      "acceptance_criteria": [
+        "10.000 input ngẫu nhiên chạy hai lần cho kết quả giống hệt",
+        "Tốc độ không vượt 1,4 và 3,2 m/s; không xuyên hộp; lên được bậc 0,15 m, không lên được bậc 0,3 m",
+        "Không import Three.js, DOM hay module riêng của Node",
+        "Với dữ liệu giảng đường thật (sau T-0006) hoặc dữ liệu mẫu cùng dạng: đi được từ ngoài qua cửa vào tới hàng ghế 8"
+      ],
+      "test_commands": [
+        "npm test"
+      ],
+      "gate": "A-003",
+      "status": "NOT_STARTED",
+      "review_result": null,
+      "revision": 0,
+      "blocked_count": 0,
+      "workspace": ".",
+      "created_at": "2026-12-25T12:35:09+07:00",
+      "updated_at": "2026-12-25T12:45:21+07:00"
+    },
+    {
+      "task_id": "T-0006",
+      "title": "Va chạm và độ cao sàn của giảng đường",
+      "description": "Thêm colliders (tường có lỗ cửa, cánh cửa khi đóng), floors (sàn và 8 bậc), acousticVolumes (khoảng không trong phòng) vào module.json, đúng kiểu ở DOCS/design/world-schema.ts, do build.mjs sinh ra từ cùng tham số với hình khối. Không đổi hình GLB.",
+      "assigned_agent": "b01-architecture",
+      "priority": "HIGH",
+      "dependencies": [],
+      "input_files": [
+        "DOCS/WORLD_SPEC.md",
+        "DOCS/design/world-schema.ts"
+      ],
+      "output_files": [
+        "assets/buildings/lecture-hall/build.mjs",
+        "assets/buildings/lecture-hall/lecture-hall.glb",
+        "assets/buildings/lecture-hall/module.json"
+      ],
+      "acceptance_criteria": [
+        "Hộp va chạm khớp tường GLB trong 2 cm; hai lỗ cửa thông khi cửa mở, bị cản khi cửa đóng",
+        "floors khớp mặt sàn GLB trong 5 mm ở mọi điểm ghế",
+        "Đầu người ngồi ở cả 160 ghế và người đứng ở bục nằm trong acousticVolumes; điểm ngoài cửa 1 m thì không",
+        "GLB giống hệt bản đã duyệt"
+      ],
+      "test_commands": [
+        "node assets/buildings/lecture-hall/build.mjs",
+        "node scripts/check.mjs"
+      ],
+      "gate": "A-003",
+      "status": "NOT_STARTED",
+      "review_result": null,
+      "revision": 0,
+      "blocked_count": 0,
+      "workspace": ".",
+      "created_at": "2026-12-25T12:35:09+07:00",
+      "updated_at": "2026-12-25T12:42:43+07:00"
+    },
+    {
+      "task_id": "T-0007",
+      "title": "Nhân vật thử nghiệm",
+      "description": "Sao chép public/models/linh.glb và phần liên quan của public/THIRD_PARTY_NOTICES.txt từ https://github.com/nshiep-tech/ai-3d-character-studio, commit 1eb76ad (chỉ đọc repository đó), ghi danh sách clip và tên vật liệu đổi màu vào module.json. Chưa làm LOD.",
+      "assigned_agent": "a01-character",
+      "priority": "HIGH",
+      "dependencies": [],
+      "input_files": [
+        "DOCS/CHARACTER_SYSTEM.md"
+      ],
+      "output_files": [
+        "assets/characters/linh/base/**"
+      ],
+      "acceptance_criteria": [
+        "Có đủ 12 clip và đúng tên",
+        "module.json ghi MIT Microsoft Rocketbox, nguồn, commit, và lưu ý về khuôn mặt",
+        "node scripts/check.mjs đạt"
+      ],
+      "test_commands": [
+        "node scripts/check.mjs"
+      ],
+      "gate": "A-003",
+      "status": "NOT_STARTED",
+      "review_result": null,
+      "revision": 0,
+      "blocked_count": 0,
+      "workspace": ".",
+      "created_at": "2026-12-25T12:35:09+07:00",
+      "updated_at": "2026-12-25T12:42:43+07:00"
+    },
+    {
+      "task_id": "T-0008",
+      "title": "Phần HTTP và phiên khách",
+      "description": "Hàm tạo ứng dụng HTTP phục vụ /health, /api/session (previousToken, accessCode, hostCode), /api/voice-token gọi VoiceServer truyền vào; giới hạn tần suất có danh sách IP tin cậy, CORS. Nhận phòng và voice qua tham số theo app-contract.ts, KHÔNG import server/rooms hay server/voice; kiểm thử bằng bản giả. Tạo .env.example. Hiện thực CreateHttpApp với RoomQuery và VoiceServer.",
+      "assigned_agent": "s01-backend",
+      "priority": "HIGH",
+      "dependencies": [
+        "T-0005"
+      ],
+      "input_files": [
+        "DOCS/API_SCHEMA.md",
+        "DOCS/SECURITY_SPEC.md",
+        "DOCS/design/app-contract.ts"
+      ],
+      "output_files": [
+        "server/app/**"
+      ],
+      "acceptance_criteria": [
+        "Sai tên trả 400, sai mã hoặc đang bị mời ra 403, gọi quá nhanh 429, IP tin cậy không bị giới hạn",
+        "previousToken hợp lệ giữ userId; token sửa hoặc quá 30 ngày thì tạo mới",
+        "Đúng hostCode mới có role host; đang bị tắt tiếng thì token voice không có quyền phát",
+        "Thiếu khóa JWT thì không khởi động ngoài localhost; token không xuất hiện trong nhật ký",
+        "Campus đầy trả 503; chưa ở trong phòng mà xin token voice trả 409; /health có số người và trạng thái voice"
+      ],
+      "test_commands": [
+        "npm test"
+      ],
+      "gate": "A-003",
+      "status": "NOT_STARTED",
+      "review_result": null,
+      "revision": 0,
+      "blocked_count": 0,
+      "workspace": ".",
+      "created_at": "2026-12-25T12:35:09+07:00",
+      "updated_at": "2026-12-25T12:45:21+07:00"
+    },
+    {
+      "task_id": "T-0009",
+      "title": "Phòng campus",
+      "description": "Phòng Colyseus: vào, ra, kết nối mới thay kết nối cũ cùng userId, di chuyển do server tính, chat campus và ở gần, danh sách người được nghe voice mỗi 200 ms. Nhận VoiceServer và hàm verify qua tham số theo app-contract.ts; kiểm thử bằng bản giả. Hiện thực CreateRoom và RoomQuery; tạo nhân vật từ Claims trong token. Khi server tắt, gửi notice SERVER_RESTART trong onBeforeShutdown.",
+      "assigned_agent": "n01-network",
+      "priority": "HIGH",
+      "dependencies": [
+        "T-0005",
+        "T-0006"
+      ],
+      "input_files": [
+        "DOCS/NETWORK_PROTOCOL.md",
+        "DOCS/design/app-contract.ts"
+      ],
+      "output_files": [
+        "server/rooms/**"
+      ],
+      "acceptance_criteria": [
+        "Client gửi vị trí giả không đổi được vị trí",
+        "200 input/giây: trung bình 10 giây không quá 3,7 m/s",
+        "Chat ở gần chỉ tới người trong 15 m cùng vùng",
+        "voiceAudience đúng ở 18 m và 22 m; người bị chặn không có trong danh sách",
+        "Đi từ cổng qua cửa vào trong giảng đường được, vì cửa ở trạng thái open"
+      ],
+      "test_commands": [
+        "npm test"
+      ],
+      "gate": "A-003",
+      "status": "NOT_STARTED",
+      "review_result": null,
+      "revision": 0,
+      "blocked_count": 0,
+      "workspace": ".",
+      "created_at": "2026-12-25T12:35:09+07:00",
+      "updated_at": "2026-12-25T12:46:36+07:00"
+    },
+    {
+      "task_id": "T-0010",
+      "title": "Runtime: nạp campus, camera, nhân vật",
+      "description": "Nạp world.json và sổ tài sản, InstancedMesh cho ghế, mặt đất tạm, camera góc nhìn thứ ba, hiển thị nhân vật theo dữ liệu frame() với AnimationManager sao chép từ src/character/AnimationManager.js của https://github.com/nshiep-tech/ai-3d-character-studio, commit 1eb76ad. src/main.ts tạm dùng NetClient giả để xem được một mình. Cánh cửa vẽ theo trạng thái open (xoay angle_deg). Đọc bàn phím, chiếu vị trí đầu nhân vật ra màn hình cho Ui.overhead.",
+      "assigned_agent": "e01-runtime",
+      "priority": "HIGH",
+      "dependencies": [
+        "T-0005",
+        "T-0007"
+      ],
+      "input_files": [
+        "DOCS/WORLD_SPEC.md",
+        "DOCS/CHARACTER_SYSTEM.md",
+        "DOCS/design/app-contract.ts"
+      ],
+      "output_files": [
+        "src/runtime/**",
+        "src/main.ts",
+        "index.html",
+        "vite.config.ts",
+        "public/**"
+      ],
+      "acceptance_criteria": [
+        "Hiện giảng đường 160 ghế với dưới 60 draw call",
+        "Chân không trượt ở 1,4 và 3,2 m/s",
+        "npm run build đạt; chạy được dưới đường dẫn con của GitHub Pages"
+      ],
+      "test_commands": [
+        "npm run build",
+        "npm test"
+      ],
+      "gate": "A-003",
+      "status": "NOT_STARTED",
+      "review_result": null,
+      "revision": 0,
+      "blocked_count": 0,
+      "workspace": ".",
+      "created_at": "2026-12-25T12:35:09+07:00",
+      "updated_at": "2026-12-25T12:45:21+07:00"
+    },
+    {
+      "task_id": "T-0011",
+      "title": "Mạng phía client: dự đoán và nội suy",
+      "description": "Hiện thực NetClient trong app-contract.ts: kết nối phòng, gửi input 20 Hz, dự đoán, đối chiếu, nội suy 120 ms, request có reqId. Thử Predict của Colyseus 0.18 trước, ghi kết luận dùng hay tự viết.",
+      "assigned_agent": "n01-network",
+      "priority": "HIGH",
+      "dependencies": [
+        "T-0009"
+      ],
+      "input_files": [
+        "DOCS/MULTIPLAYER_ARCHITECTURE.md",
+        "DOCS/design/app-contract.ts"
+      ],
+      "output_files": [
+        "src/net/**"
+      ],
+      "acceptance_criteria": [
+        "Trễ 150 ms, mất 3% gói: nhân vật mình đi ngay, không giật quá 1,5 m",
+        "Người khác đi mượt, dừng đúng chỗ trong 5 cm",
+        "Có kết luận về Predict kèm bằng chứng"
+      ],
+      "test_commands": [
+        "npm test"
+      ],
+      "gate": "A-003",
+      "status": "NOT_STARTED",
+      "review_result": null,
+      "revision": 0,
+      "blocked_count": 0,
+      "workspace": ".",
+      "created_at": "2026-12-25T12:35:09+07:00",
+      "updated_at": "2026-12-25T12:42:44+07:00"
+    },
+    {
+      "task_id": "T-0012",
+      "title": "Voice hai người theo khoảng cách",
+      "description": "Hiện thực VoiceClient (src/voice) và VoiceServer (server/voice) trong app-contract.ts: token, khóa đăng ký trước khi phát, đăng ký theo khoảng cách, to nhỏ và trái phải, gỡ người và tắt tiếng phía server. Dùng cách phát đã chọn ở T-0016. Kiểm thử bằng trang thử riêng, chưa cần phòng campus. Hiện thực CreateVoiceServer, gồm status(). Báo voiceState gộp, giữ bản mới nhất, để không rơi lần báo sau khi nối lại LiveKit.",
+      "assigned_agent": "v01-voice",
+      "priority": "HIGH",
+      "dependencies": [
+        "T-0005",
+        "T-0016"
+      ],
+      "input_files": [
+        "DOCS/VOICE_ARCHITECTURE.md",
+        "DOCS/design/app-contract.ts"
+      ],
+      "output_files": [
+        "src/voice/**",
+        "server/voice/**"
+      ],
+      "acceptance_criteria": [
+        "Âm lượng đo ở 2, 5, 10, 15 m khớp voiceGain trong 10%",
+        "Người thứ ba không có trong danh sách thì không nhận được luồng, kể cả luồng đầu tiên",
+        "setCanPublish(false) và remove có hiệu lực với người đang nối",
+        "Tắt LiveKit thì không ném lỗi và tự nối lại; không xin quyền micro trước khi bấm"
+      ],
+      "test_commands": [
+        "npm test"
+      ],
+      "gate": "A-003",
+      "status": "NOT_STARTED",
+      "review_result": null,
+      "revision": 0,
+      "blocked_count": 0,
+      "workspace": ".",
+      "created_at": "2026-12-25T12:35:09+07:00",
+      "updated_at": "2026-12-25T12:46:36+07:00"
+    },
+    {
+      "task_id": "T-0013",
+      "title": "Màn hình vào, HUD, chat, nút micro",
+      "description": "Hiện thực interface Ui trong app-contract.ts, phần tối thiểu của UI_UX_SPEC: màn hình vào, HUD, chat campus và ở gần, 5 trạng thái micro, cần điều khiển ảo. Kiểm thử với NetClient và VoiceClient giả. Gồm Ui.joystick và Ui.overhead (tên, bong bóng chat, vòng sóng đang nói).",
+      "assigned_agent": "u01-ux",
+      "priority": "MEDIUM",
+      "dependencies": [
+        "T-0005"
+      ],
+      "input_files": [
+        "DOCS/UI_UX_SPEC.md",
+        "DOCS/design/app-contract.ts"
+      ],
+      "output_files": [
+        "src/ui/**"
+      ],
+      "acceptance_criteria": [
+        "Dùng được ở 390 x 844 và 1366 x 768, không tràn",
+        "HUD thường trực không quá 12% màn hình",
+        "Tên có thẻ script hiện ra như chữ thường",
+        "Kéo cần điều khiển ảo bằng chạm thì joystick đổi giá trị, thả ra về 0"
+      ],
+      "test_commands": [
+        "npm run build"
+      ],
+      "gate": "A-003",
+      "status": "NOT_STARTED",
+      "review_result": null,
+      "revision": 0,
+      "blocked_count": 0,
+      "workspace": ".",
+      "created_at": "2026-12-25T12:35:09+07:00",
+      "updated_at": "2026-12-25T12:45:21+07:00"
+    },
+    {
+      "task_id": "T-0014",
+      "title": "Kiểm thử prototype hai trình duyệt",
+      "description": "Tự động hóa M01, M02, M08, M09, M11 bằng Playwright với micro giả; viết phiếu hướng dẫn thử M06 cho người thật.",
+      "assigned_agent": "e02-qa",
+      "priority": "HIGH",
+      "dependencies": [
+        "T-0018"
+      ],
+      "input_files": [
+        "DOCS/TEST_PLAN.md"
+      ],
+      "output_files": [
+        "tests/**"
+      ],
+      "acceptance_criteria": [
+        "Năm bài tự động chạy được bằng một lệnh, có file kết quả thô",
+        "Có phiếu thử M06 bằng tiếng Việt, một trang",
+        "Bài nào chưa đạt được ghi là chưa đạt"
+      ],
+      "test_commands": [
+        "npm test"
+      ],
+      "gate": "A-003",
+      "status": "NOT_STARTED",
+      "review_result": null,
+      "revision": 0,
+      "blocked_count": 0,
+      "workspace": ".",
+      "created_at": "2026-12-25T12:35:09+07:00",
+      "updated_at": "2026-12-25T12:42:44+07:00"
+    },
+    {
+      "task_id": "T-0015",
+      "title": "Khung dự án và cài gói",
+      "description": "Tạo package.json khóa phiên bản chính xác, tsconfig strict (erasableSyntaxOnly, allowImportingTsExtensions), Vite phục vụ được campus/, assets/ và MASTER/ASSET_REGISTRY.json dưới đường dẫn con, trang rỗng, lệnh npm test chạy file .ts trong shared, server, src và npm run build. Cài đúng các gói nêu ở A-003, không thêm gói khác. MASTER tải LiveKit server vào .local/ (không đưa vào Git) ngay sau task này.",
+      "assigned_agent": "e01-runtime",
+      "priority": "HIGH",
+      "dependencies": [],
+      "input_files": [
+        "DOCS/MASTER_ARCHITECTURE_REVIEW.md"
+      ],
+      "output_files": [
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "vite.config.ts",
+        "index.html",
+        "src/main.ts"
+      ],
+      "acceptance_criteria": [
+        "npm run build và npm test đạt trên bản clone mới",
+        "Phiên bản không dùng dấu ^ hoặc ~",
+        "npm audit không có lỗi mức cao"
+      ],
+      "test_commands": [
+        "npm run build",
+        "npm test"
+      ],
+      "gate": "A-003",
+      "status": "NOT_STARTED",
+      "review_result": null,
+      "revision": 0,
+      "blocked_count": 0,
+      "workspace": ".",
+      "created_at": "2026-12-25T12:35:56+07:00",
+      "updated_at": "2026-12-25T12:42:43+07:00"
+    },
+    {
+      "task_id": "T-0016",
+      "title": "Thử sớm tiếng vọng và ba cách phát âm thanh",
+      "description": "Trang thử độc lập, không cần campus: hai trình duyệt qua LiveKit --dev, chuyển giữa ba cách phát (Web Audio, nối vòng WebRTC rồi thẻ audio, chỉ thẻ audio). Kèm phiếu hướng dẫn để người thật thử với loa ngoài.",
+      "assigned_agent": "v01-voice",
+      "priority": "HIGH",
+      "dependencies": [
+        "T-0015"
+      ],
+      "input_files": [
+        "DOCS/VOICE_ARCHITECTURE.md",
+        "DOCS/design/protocol.ts"
+      ],
+      "output_files": [
+        "src/voice/spike/**"
+      ],
+      "acceptance_criteria": [
+        "Hai trình duyệt nghe được nhau qua cả ba cách phát",
+        "Phiếu thử ghi được kết quả cho Chrome, Edge, Cốc Cốc, Safari iPhone",
+        "Nêu cách phát đề xuất; phần chưa có người thật thử ghi là chưa xác minh"
+      ],
+      "test_commands": [
+        "npm run build"
+      ],
+      "gate": "A-003",
+      "status": "NOT_STARTED",
+      "review_result": null,
+      "revision": 0,
+      "blocked_count": 0,
+      "workspace": ".",
+      "created_at": "2026-12-25T12:36:20+07:00",
+      "updated_at": "2026-12-25T12:36:20+07:00"
+    },
+    {
+      "task_id": "T-0017",
+      "title": "Ghép server hoàn chỉnh",
+      "description": "server/index.ts: đọc cấu hình, ghép ứng dụng HTTP, phòng campus, VoiceServer theo app-contract.ts; nhận SIGTERM thì báo người chơi rồi đóng. Thêm lệnh chạy một lần cả server và LiveKit ở localhost, hướng dẫn ngắn trong deploy/CHAY_THU.md. Kèm hướng dẫn HTTPS trong mạng LAN cho M06 bước 2.",
+      "assigned_agent": "s01-backend",
+      "priority": "HIGH",
+      "dependencies": [
+        "T-0008",
+        "T-0009",
+        "T-0012"
+      ],
+      "input_files": [
+        "DOCS/design/app-contract.ts",
+        "DOCS/DEPLOYMENT_PLAN.md"
+      ],
+      "output_files": [
+        "server/index.ts",
+        "deploy/**"
+      ],
+      "acceptance_criteria": [
+        "Một lệnh chạy được server và LiveKit ở localhost trên Linux; lệnh cho Windows ghi rõ đã thử hay chưa",
+        "Hai client thật vào phòng, xin token voice, rời phòng thì bị gỡ khỏi LiveKit",
+        "Tắt LiveKit: /health báo voice down, phòng vẫn chạy"
+      ],
+      "test_commands": [
+        "npm test"
+      ],
+      "gate": "A-003",
+      "status": "NOT_STARTED",
+      "review_result": null,
+      "revision": 0,
+      "blocked_count": 0,
+      "workspace": ".",
+      "created_at": "2026-12-25T12:42:44+07:00",
+      "updated_at": "2026-12-25T12:45:21+07:00"
+    },
+    {
+      "task_id": "T-0018",
+      "title": "Ghép ứng dụng phía trình duyệt",
+      "description": "src/main.ts: thay NetClient giả bằng bản thật, nối Runtime, NetClient, VoiceClient, Ui theo app-contract.ts. Voice cập nhật 10 lần mỗi giây; lỗi voice không ảnh hưởng thế giới. Cộng bàn phím và Ui.joystick, xoay theo camera rồi đưa vào frame().",
+      "assigned_agent": "e01-runtime",
+      "priority": "HIGH",
+      "dependencies": [
+        "T-0010",
+        "T-0011",
+        "T-0013",
+        "T-0017"
+      ],
+      "input_files": [
+        "DOCS/design/app-contract.ts"
+      ],
+      "output_files": [
+        "src/main.ts"
+      ],
+      "acceptance_criteria": [
+        "Hai trình duyệt thấy nhau đi lại, chat được, nghe được nhau và nhỏ dần khi đi xa",
+        "Tắt LiveKit giữa chừng: vẫn đi lại và chat được",
+        "npm run build đạt",
+        "Ở khung hình điện thoại giả lập, đi được bằng cần điều khiển ảo"
+      ],
+      "test_commands": [
+        "npm run build",
+        "npm test"
+      ],
+      "gate": "A-003",
+      "status": "NOT_STARTED",
+      "review_result": null,
+      "revision": 0,
+      "blocked_count": 0,
+      "workspace": ".",
+      "created_at": "2026-12-25T12:42:44+07:00",
+      "updated_at": "2026-12-25T12:45:21+07:00"
     }
   ],
   "dropped": []

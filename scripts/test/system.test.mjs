@@ -130,3 +130,16 @@ test('đặt tòa nhà: xoay đúng quy ước, báo thiếu tài sản, từ ch
   assert.deepEqual(r.missing, ['khong_co']); assert.deepEqual(r.instances[0].position, [20, 0, -20]); assert.deepEqual(r.instances[1].position, [22, 0.2, -21]); assert.equal(r.instances[1].rotation_y_deg, 270);
   assert.throws(() => placeBuilding({ building: { ...building, size_m: [25, 3, 6] }, pad, registry: [] }), /không vừa/);
 });
+
+test('cổng duyệt: task của giai đoạn sau không chạy khi người dùng chưa duyệt', () => {
+  reset(); no(/cổng duyệt không tồn tại/, 'add', '--file', put('p.json', [T({ gate: 'A-009' })]));
+  ok('ask', '--title', 'giai đoạn 2', '--detail', 'x'); ok('add', '--file', put('p.json', [T({ gate: 'A-001' })]));
+  no(/chờ người dùng duyệt A-001 \(PENDING\)/, 'start', 'T-0001'); ok('resolve', 'A-001', '--decision', 'rejected'); no(/REJECTED/, 'start', 'T-0001');
+  ok('ask', '--title', 'lần 2', '--detail', 'x'); ok('amend', 'T-0001', '--file', put('q.json', { gate: 'A-002' })); ok('resolve', 'A-002', '--decision', 'approved'); ok('start', 'T-0001');
+});
+
+test('sửa mục chờ duyệt: được khi chưa quyết định, bị từ chối khi đã duyệt', () => {
+  reset(); ok('ask', '--title', 'a', '--detail', 'cũ'); ok('ask', '--revise', 'A-001', '--detail', 'mới');
+  const i = get('MASTER/APPROVAL_QUEUE.json').items[0]; assert.equal(i.detail, 'mới'); assert.equal(i.history[0].detail, 'cũ'); assert.equal(i.status, 'PENDING');
+  ok('resolve', 'A-001', '--decision', 'approved'); no(/phải tạo mục mới/, 'ask', '--revise', 'A-001', '--detail', 'lén');
+});

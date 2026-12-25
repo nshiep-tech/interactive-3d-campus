@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Khung dự án và cài gói",
+    "description": "Tạo package.json khóa phiên bản chính xác, tsconfig strict, Vite, trang rỗng, lệnh npm test chạy được file .ts trong shared, server, src và npm run build. Cài đúng các gói nêu ở A-003, không thêm gói khác.",
+    "assigned_agent": "e01-runtime",
+    "priority": "HIGH",
+    "input_files": [
+      "DOCS/MASTER_ARCHITECTURE_REVIEW.md"
+    ],
+    "output_files": [
+      "package.json",
+      "package-lock.json",
+      "tsconfig.json",
+      "vite.config.ts",
+      "index.html",
+      "src/main.ts"
+    ],
+    "acceptance_criteria": [
+      "npm run build và npm test đạt trên bản clone mới",
+      "Phiên bản không dùng dấu ^ hoặc ~",
+      "npm audit không có lỗi mức cao"
+    ],
+    "test_commands": [
+      "npm run build",
+      "npm test"
+    ],
+    "gate": "A-003"
+  }
+]

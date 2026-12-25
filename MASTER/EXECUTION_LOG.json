@@ -177,6 +177,568 @@
       "agent": "c01-furniture",
       "from": "APPROVED",
       "to": "INTEGRATED"
+    },
+    {
+      "at": "2026-12-25T12:35:09+07:00",
+      "type": "task",
+      "task_id": "T-0004",
+      "agent": "m00-architect",
+      "from": null,
+      "to": "NOT_STARTED",
+      "title": "Hồ sơ kiến trúc giai đoạn 1"
+    },
+    {
+      "at": "2026-12-25T12:35:09+07:00",
+      "type": "task",
+      "task_id": "T-0004",
+      "agent": "m00-architect",
+      "from": "NOT_STARTED",
+      "to": "IN_PROGRESS"
+    },
+    {
+      "at": "2026-12-25T12:35:09+07:00",
+      "type": "approval",
+      "id": "A-003",
+      "title": "Duyệt kiến trúc giai đoạn 1 và cho làm giai đoạn 2"
+    },
+    {
+      "at": "2026-12-25T12:35:09+07:00",
+      "type": "approval",
+      "id": "A-004",
+      "title": "Duyệt bản đồ campus 0.2.0"
+    },
+    {
+      "at": "2026-12-25T12:35:09+07:00",
+      "type": "task",
+      "task_id": "T-0005",
+      "agent": "n01-network",
+      "from": null,
+      "to": "NOT_STARTED",
+      "title": "Mã dùng chung: giao thức, bước di chuyển, va chạm"
+    },
+    {
+      "at": "2026-12-25T12:35:09+07:00",
+      "type": "task",
+      "task_id": "T-0006",
+      "agent": "b01-architecture",
+      "from": null,
+      "to": "NOT_STARTED",
+      "title": "Va chạm và độ cao sàn của giảng đường"
+    },
+    {
+      "at": "2026-12-25T12:35:09+07:00",
+      "type": "task",
+      "task_id": "T-0007",
+      "agent": "a01-character",
+      "from": null,
+      "to": "NOT_STARTED",
+      "title": "Nhân vật thử nghiệm"
+    },
+    {
+      "at": "2026-12-25T12:35:09+07:00",
+      "type": "task",
+      "task_id": "T-0008",
+      "agent": "s01-backend",
+      "from": null,
+      "to": "NOT_STARTED",
+      "title": "Server HTTP và phiên khách"
+    },
+    {
+      "at": "2026-12-25T12:35:09+07:00",
+      "type": "task",
+      "task_id": "T-0009",
+      "agent": "n01-network",
+      "from": null,
+      "to": "NOT_STARTED",
+      "title": "Phòng campus"
+    },
+    {
+      "at": "2026-12-25T12:35:09+07:00",
+      "type": "task",
+      "task_id": "T-0010",
+      "agent": "e01-runtime",
+      "from": null,
+      "to": "NOT_STARTED",
+      "title": "Runtime: nạp campus, camera, nhân vật"
+    },
+    {
+      "at": "2026-12-25T12:35:09+07:00",
+      "type": "task",
+      "task_id": "T-0011",
+      "agent": "n01-network",
+      "from": null,
+      "to": "NOT_STARTED",
+      "title": "Mạng phía client: dự đoán và nội suy"
+    },
+    {
+      "at": "2026-12-25T12:35:09+07:00",
+      "type": "task",
+      "task_id": "T-0012",
+      "agent": "v01-voice",
+      "from": null,
+      "to": "NOT_STARTED",
+      "title": "Voice hai người theo khoảng cách"
+    },
+    {
+      "at": "2026-12-25T12:35:09+07:00",
+      "type": "task",
+      "task_id": "T-0013",
+      "agent": "u01-ux",
+      "from": null,
+      "to": "NOT_STARTED",
+      "title": "Màn hình vào, HUD, chat, nút micro"
+    },
+    {
+      "at": "2026-12-25T12:35:09+07:00",
+      "type": "task",
+      "task_id": "T-0014",
+      "agent": "e02-qa",
+      "from": null,
+      "to": "NOT_STARTED",
+      "title": "Kiểm thử prototype hai trình duyệt"
+    },
+    {
+      "at": "2026-12-25T12:35:56+07:00",
+      "type": "task",
+      "task_id": "T-0015",
+      "agent": "e01-runtime",
+      "from": null,
+      "to": "NOT_STARTED",
+      "title": "Khung dự án và cài gói"
+    },
+    {
+      "at": "2026-12-25T12:35:56+07:00",
+      "type": "task",
+      "task_id": "T-0005",
+      "agent": "n01-network",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "dependencies"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:35:56+07:00",
+      "type": "task",
+      "task_id": "T-0009",
+      "agent": "n01-network",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:35:56+07:00",
+      "type": "task",
+      "task_id": "T-0010",
+      "agent": "e01-runtime",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "output_files"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:36:20+07:00",
+      "type": "task",
+      "task_id": "T-0016",
+      "agent": "v01-voice",
+      "from": null,
+      "to": "NOT_STARTED",
+      "title": "Thử sớm tiếng vọng và ba cách phát âm thanh"
+    },
+    {
+      "at": "2026-12-25T12:36:20+07:00",
+      "type": "task",
+      "task_id": "T-0012",
+      "agent": "v01-voice",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "dependencies"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:36:21+07:00",
+      "type": "check",
+      "task_id": "T-0004",
+      "passed": true,
+      "evidence": "MASTER/evidence/T-0004.r0.json"
+    },
+    {
+      "at": "2026-12-25T12:36:21+07:00",
+      "type": "task",
+      "task_id": "T-0004",
+      "agent": "m00-architect",
+      "from": "IN_PROGRESS",
+      "to": "REVIEW"
+    },
+    {
+      "at": "2026-12-25T12:41:04+07:00",
+      "type": "task",
+      "task_id": "T-0004",
+      "agent": "m00-architect",
+      "from": "REVIEW",
+      "to": "REVISION_REQUIRED",
+      "review": "MASTER/reviews/T-0004.r0.json",
+      "verdict": "FAIL",
+      "qa_run_logged": false
+    },
+    {
+      "at": "2026-12-25T12:41:04+07:00",
+      "type": "task",
+      "task_id": "T-0004",
+      "agent": "m00-architect",
+      "from": "REVISION_REQUIRED",
+      "to": "IN_PROGRESS"
+    },
+    {
+      "at": "2026-12-25T12:42:43+07:00",
+      "type": "approval",
+      "id": "A-003",
+      "revised": true
+    },
+    {
+      "at": "2026-12-25T12:42:43+07:00",
+      "type": "task",
+      "task_id": "T-0015",
+      "agent": "e01-runtime",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "description"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:42:43+07:00",
+      "type": "task",
+      "task_id": "T-0005",
+      "agent": "n01-network",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "description",
+        "input_files"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:42:43+07:00",
+      "type": "task",
+      "task_id": "T-0006",
+      "agent": "b01-architecture",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "description",
+        "input_files",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:42:43+07:00",
+      "type": "task",
+      "task_id": "T-0007",
+      "agent": "a01-character",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "description"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:42:43+07:00",
+      "type": "task",
+      "task_id": "T-0008",
+      "agent": "s01-backend",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "title",
+        "description",
+        "output_files",
+        "input_files",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:42:43+07:00",
+      "type": "task",
+      "task_id": "T-0009",
+      "agent": "n01-network",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "dependencies",
+        "description",
+        "input_files"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:42:44+07:00",
+      "type": "task",
+      "task_id": "T-0010",
+      "agent": "e01-runtime",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "description",
+        "output_files",
+        "input_files"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:42:44+07:00",
+      "type": "task",
+      "task_id": "T-0011",
+      "agent": "n01-network",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "title",
+        "description",
+        "input_files",
+        "dependencies"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:42:44+07:00",
+      "type": "task",
+      "task_id": "T-0012",
+      "agent": "v01-voice",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "dependencies",
+        "description",
+        "input_files",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:42:44+07:00",
+      "type": "task",
+      "task_id": "T-0013",
+      "agent": "u01-ux",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "description",
+        "input_files",
+        "dependencies"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:42:44+07:00",
+      "type": "task",
+      "task_id": "T-0017",
+      "agent": "s01-backend",
+      "from": null,
+      "to": "NOT_STARTED",
+      "title": "Ghép server hoàn chỉnh"
+    },
+    {
+      "at": "2026-12-25T12:42:44+07:00",
+      "type": "task",
+      "task_id": "T-0018",
+      "agent": "e01-runtime",
+      "from": null,
+      "to": "NOT_STARTED",
+      "title": "Ghép ứng dụng phía trình duyệt"
+    },
+    {
+      "at": "2026-12-25T12:42:44+07:00",
+      "type": "task",
+      "task_id": "T-0014",
+      "agent": "e02-qa",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "dependencies"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:42:52+07:00",
+      "type": "check",
+      "task_id": "T-0004",
+      "passed": true,
+      "evidence": "MASTER/evidence/T-0004.r1.json"
+    },
+    {
+      "at": "2026-12-25T12:42:52+07:00",
+      "type": "task",
+      "task_id": "T-0004",
+      "agent": "m00-architect",
+      "from": "IN_PROGRESS",
+      "to": "REVIEW"
+    },
+    {
+      "at": "2026-12-25T12:45:21+07:00",
+      "type": "task",
+      "task_id": "T-0004",
+      "agent": "m00-architect",
+      "from": "REVIEW",
+      "to": "REVISION_REQUIRED",
+      "review": "MASTER/reviews/T-0004.r1.json",
+      "verdict": "FAIL",
+      "qa_run_logged": false
+    },
+    {
+      "at": "2026-12-25T12:45:21+07:00",
+      "type": "task",
+      "task_id": "T-0004",
+      "agent": "m00-architect",
+      "from": "REVISION_REQUIRED",
+      "to": "IN_PROGRESS"
+    },
+    {
+      "at": "2026-12-25T12:45:21+07:00",
+      "type": "task",
+      "task_id": "T-0005",
+      "agent": "n01-network",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "description",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:45:21+07:00",
+      "type": "task",
+      "task_id": "T-0008",
+      "agent": "s01-backend",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "description",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:45:21+07:00",
+      "type": "task",
+      "task_id": "T-0009",
+      "agent": "n01-network",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "description",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:45:21+07:00",
+      "type": "task",
+      "task_id": "T-0010",
+      "agent": "e01-runtime",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "description"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:45:21+07:00",
+      "type": "task",
+      "task_id": "T-0012",
+      "agent": "v01-voice",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "description"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:45:21+07:00",
+      "type": "task",
+      "task_id": "T-0013",
+      "agent": "u01-ux",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "description",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:45:21+07:00",
+      "type": "task",
+      "task_id": "T-0017",
+      "agent": "s01-backend",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "description"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:45:21+07:00",
+      "type": "task",
+      "task_id": "T-0018",
+      "agent": "e01-runtime",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "description",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:45:22+07:00",
+      "type": "check",
+      "task_id": "T-0004",
+      "passed": true,
+      "evidence": "MASTER/evidence/T-0004.r2.json"
+    },
+    {
+      "at": "2026-12-25T12:45:22+07:00",
+      "type": "task",
+      "task_id": "T-0004",
+      "agent": "m00-architect",
+      "from": "IN_PROGRESS",
+      "to": "REVIEW"
+    },
+    {
+      "at": "2026-12-25T12:46:36+07:00",
+      "type": "task",
+      "task_id": "T-0004",
+      "agent": "m00-architect",
+      "from": "REVIEW",
+      "to": "APPROVED",
+      "review": "MASTER/reviews/T-0004.r2.json",
+      "verdict": "PASS",
+      "qa_run_logged": false
+    },
+    {
+      "at": "2026-12-25T12:46:36+07:00",
+      "type": "task",
+      "task_id": "T-0004",
+      "agent": "m00-architect",
+      "from": "APPROVED",
+      "to": "INTEGRATED"
+    },
+    {
+      "at": "2026-12-25T12:46:36+07:00",
+      "type": "task",
+      "task_id": "T-0009",
+      "agent": "n01-network",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "description"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:46:36+07:00",
+      "type": "task",
+      "task_id": "T-0012",
+      "agent": "v01-voice",
+      "from": "NOT_STARTED",
+      "to": "NOT_STARTED",
+      "amended": [
+        "description"
+      ]
     }
   ]
 }

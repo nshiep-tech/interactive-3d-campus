@@ -18,7 +18,7 @@ const HELP = `Dùng: node scripts/campus.mjs <lệnh>
   review T-0001 --file r.json      Ghi kết quả QA: APPROVED hoặc REVISION_REQUIRED
   block T-0001 --reason "..."      Đánh dấu bị chặn
   integrate T-0001                 Xác nhận đã có trong nhánh tích hợp, ghi sổ tài sản
-  ask --title .. --detail ..       Đưa một quyết định vào hàng chờ duyệt
+  ask --title .. --detail ..       Đưa một quyết định vào hàng chờ duyệt (--revise A-001: sửa mục chưa duyệt)
   resolve A-001 --decision approved|rejected [--note ..]   Ghi quyết định của người dùng
   stop --reason ".." | resume      Dừng hoặc cho phép giao việc
   usage                            Token theo Agent (do hook đo)`;
@@ -50,10 +50,11 @@ function check(t, board, owners) {
   }
   for (const c of t.test_commands) if (!/^(node|npm (test|run)) ?[\w\s./:=@-]*$/.test(c)) e.push(`lệnh kiểm thử không được phép: ${c}`);
   for (const d of t.dependencies) if (!board.tasks.some((x) => x.task_id === d)) e.push(`phụ thuộc không tồn tại: ${d}`);
+  if (t.gate && !readJson(P.approvals).items.some((x) => x.id === t.gate)) e.push(`cổng duyệt không tồn tại: ${t.gate}`);
   return e;
 }
 
-const FIELDS = ['title', 'description', 'assigned_agent', 'priority', 'dependencies', 'input_files', 'output_files', 'acceptance_criteria', 'test_commands'];
+const FIELDS = ['title', 'description', 'assigned_agent', 'priority', 'dependencies', 'input_files', 'output_files', 'acceptance_criteria', 'test_commands', 'gate'];
 const task = (b, id = pos[0]) => b.tasks.find((t) => t.task_id === id) ?? die(`Không có task ${id}`);
 const expect = (t, ...s) => { if (!s.includes(t.status)) die(`${t.task_id} đang ở ${t.status}, lệnh "${cmd}" cần ${s.join(' hoặc ')}`); };
 function save(b, t, from, extra = {}) { t.updated_at = now(); writeJson(P.board, b); appendLog({ type: 'task', task_id: t.task_id, agent: t.assigned_agent, from, to: t.status, ...extra }); }
@@ -61,6 +62,8 @@ function queue(item) { const q = readJson(P.approvals), id = `A-${String(q.next_
 
 function blockers(t, b) {
   const e = [];
+  // gate: mục duyệt mà người dùng phải đồng ý trước khi task được chạy (ví dụ sang giai đoạn mới).
+  if (t.gate) { const a = readJson(P.approvals).items.find((x) => x.id === t.gate); if (a?.status !== 'APPROVED') e.push(`chờ người dùng duyệt ${t.gate} (${a?.status ?? 'không có'})`); }
   for (const d of t.dependencies) { const x = b.tasks.find((y) => y.task_id === d); if (!x || !['APPROVED', 'INTEGRATED'].includes(x.status)) e.push(`chờ ${d} (${x?.status ?? 'không có'})`); }
   for (const f of t.input_files) if (!f.includes('*') && !fs.existsSync(abs(f))) e.push(`thiếu đầu vào ${f}`);
   for (const x of b.tasks) if (x !== t && ACTIVE.includes(x.status)) for (const f of t.output_files) if (x.output_files.some((g) => globsOverlap(f, g))) { e.push(`trùng file với ${x.task_id}: ${f}`); break; }
@@ -75,7 +78,7 @@ const cmds = {
     list.forEach((t, i) => { const id = `T-${String(b.next_id + i).padStart(4, '0')}`; if (t.key) { if (ids.has(t.key)) die(`Trùng key ${t.key}`); ids.set(t.key, id); } });
     for (const t of list) {
       const n = { task_id: `T-${String(b.next_id++).padStart(4, '0')}` };
-      for (const k of FIELDS) n[k] = t[k] ?? (['dependencies', 'input_files', 'test_commands'].includes(k) ? [] : k === 'priority' ? 'MEDIUM' : undefined);
+      for (const k of FIELDS) n[k] = t[k] ?? (['dependencies', 'input_files', 'test_commands'].includes(k) ? [] : k === 'priority' ? 'MEDIUM' : k === 'gate' ? null : undefined);
       if (Array.isArray(n.dependencies)) n.dependencies = n.dependencies.map((d) => ids.get(d) ?? d);
       Object.assign(n, { status: 'NOT_STARTED', review_result: null, revision: 0, blocked_count: 0, workspace: '.', created_at: now(), updated_at: now() });
       b.tasks.push(n); made.push(n);
@@ -201,7 +204,13 @@ const cmds = {
     }
     writeJson(P.assets, reg); t.status = 'INTEGRATED'; save(b, t, 'APPROVED'); console.log(`${t.task_id} -> INTEGRATED`);
   },
-  ask() { console.log(`${queue({ title: need('title'), detail: need('detail'), action: opt.action ?? null, task_id: opt.task ?? null })} đang chờ duyệt`); },
+  ask() {
+    if (opt.revise) { // chỉ sửa được mục người dùng CHƯA quyết định; bản cũ giữ trong history
+      const q = readJson(P.approvals), i = q.items.find((x) => x.id === opt.revise) ?? die(`Không có ${opt.revise}`); if (i.status !== 'PENDING') die(`${i.id} đã là ${i.status}, phải tạo mục mới`);
+      (i.history ??= []).push({ at: now(), detail: i.detail }); i.detail = need('detail'); writeJson(P.approvals, q); appendLog({ type: 'approval', id: i.id, revised: true }); return console.log(`${i.id} đã cập nhật, vẫn chờ duyệt`);
+    }
+    console.log(`${queue({ title: need('title'), detail: need('detail'), action: opt.action ?? null, task_id: opt.task ?? null })} đang chờ duyệt`);
+  },
   resolve() {
     const q = readJson(P.approvals), i = q.items.find((x) => x.id === pos[0]) ?? die(`Không có ${pos[0]}`), d = need('decision');
     if (!['approved', 'rejected'].includes(d)) die('--decision phải là approved hoặc rejected'); if (i.status !== 'PENDING') die(`${i.id} đã là ${i.status}`);

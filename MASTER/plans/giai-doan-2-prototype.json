@@ -1,0 +1,275 @@
+{
+  "goal": "Giai đoạn 2: prototype hai người, hai trình duyệt, có voice theo khoảng cách",
+  "analysis": "Khóa bằng gate A-003, chỉ chạy khi chủ dự án duyệt.",
+  "tasks": [
+    {
+      "key": "core",
+      "title": "Mã dùng chung: giao thức, bước di chuyển, va chạm",
+      "description": "Chép protocol.ts sang shared/. Viết step() 50 ms và Navigation bản TypeScript (sao chép từ AI 3D Character Studio, ghi nguồn), thêm độ cao sàn, bước lên bậc 0,2 m, chia ô lưới 8 m, hộp bật tắt theo cửa.",
+      "assigned_agent": "n01-network",
+      "priority": "HIGH",
+      "dependencies": [],
+      "input_files": [
+        "DOCS/design/protocol.ts",
+        "DOCS/MULTIPLAYER_ARCHITECTURE.md",
+        "DOCS/WORLD_SPEC.md"
+      ],
+      "output_files": [
+        "shared/**"
+      ],
+      "acceptance_criteria": [
+        "10.000 input ngẫu nhiên chạy hai lần cho kết quả giống hệt",
+        "Tốc độ không vượt 1,4 và 3,2 m/s; không xuyên hộp; lên được bậc 0,15 m, không lên được bậc 0,3 m",
+        "Không import Three.js, DOM hay module riêng của Node"
+      ],
+      "test_commands": [
+        "npm test"
+      ],
+      "gate": "A-003"
+    },
+    {
+      "key": "col",
+      "title": "Va chạm và độ cao sàn của giảng đường",
+      "description": "Thêm colliders (hộp tường, tường có lỗ cửa) và floors (hình chữ nhật có độ cao, 8 bậc) vào module.json do build.mjs sinh ra từ cùng tham số với hình khối. Không đổi hình GLB.",
+      "assigned_agent": "b01-architecture",
+      "priority": "HIGH",
+      "dependencies": [],
+      "input_files": [
+        "DOCS/WORLD_SPEC.md"
+      ],
+      "output_files": [
+        "assets/buildings/lecture-hall/build.mjs",
+        "assets/buildings/lecture-hall/lecture-hall.glb",
+        "assets/buildings/lecture-hall/module.json"
+      ],
+      "acceptance_criteria": [
+        "Hộp va chạm khớp tường GLB trong 2 cm; hai lỗ cửa thông",
+        "floors khớp mặt sàn GLB trong 5 mm ở mọi điểm ghế",
+        "GLB giống hệt bản đã duyệt"
+      ],
+      "test_commands": [
+        "node assets/buildings/lecture-hall/build.mjs",
+        "node scripts/check.mjs"
+      ],
+      "gate": "A-003"
+    },
+    {
+      "key": "ava",
+      "title": "Nhân vật thử nghiệm",
+      "description": "Sao chép linh.glb bản 0.3.2 từ AI 3D Character Studio (chỉ đọc repository đó), kèm thông báo giấy phép, ghi danh sách clip và tên vật liệu đổi màu vào module.json. Chưa làm LOD.",
+      "assigned_agent": "a01-character",
+      "priority": "HIGH",
+      "dependencies": [],
+      "input_files": [
+        "DOCS/CHARACTER_SYSTEM.md"
+      ],
+      "output_files": [
+        "assets/characters/linh/base/**"
+      ],
+      "acceptance_criteria": [
+        "Có đủ 12 clip và đúng tên",
+        "module.json ghi MIT Microsoft Rocketbox, nguồn, commit, và lưu ý về khuôn mặt",
+        "node scripts/check.mjs đạt"
+      ],
+      "test_commands": [
+        "node scripts/check.mjs"
+      ],
+      "gate": "A-003"
+    },
+    {
+      "key": "srv",
+      "title": "Server HTTP và phiên khách",
+      "description": "Tiến trình Node phục vụ /health, /api/session với JWT, giới hạn tần suất, CORS; khởi động phòng do N01 cung cấp. Tạo .env.example.",
+      "assigned_agent": "s01-backend",
+      "priority": "HIGH",
+      "dependencies": [
+        "core"
+      ],
+      "input_files": [
+        "DOCS/API_SCHEMA.md",
+        "DOCS/SECURITY_SPEC.md"
+      ],
+      "output_files": [
+        "server/app/**",
+        "server/index.ts"
+      ],
+      "acceptance_criteria": [
+        "Sai tên trả 400, sai mã 403, gọi quá nhanh 429",
+        "Thiếu khóa JWT thì không khởi động ngoài localhost",
+        "Token không xuất hiện trong nhật ký"
+      ],
+      "test_commands": [
+        "npm test"
+      ],
+      "gate": "A-003"
+    },
+    {
+      "key": "room",
+      "title": "Phòng campus",
+      "description": "Phòng Colyseus: vào, ra, di chuyển do server tính, chat campus và ở gần, danh sách người được nghe voice mỗi 200 ms.",
+      "assigned_agent": "n01-network",
+      "priority": "HIGH",
+      "dependencies": [
+        "core",
+        "srv",
+        "col"
+      ],
+      "input_files": [
+        "DOCS/NETWORK_PROTOCOL.md"
+      ],
+      "output_files": [
+        "server/rooms/**"
+      ],
+      "acceptance_criteria": [
+        "Client gửi vị trí giả không đổi được vị trí",
+        "200 input/giây không đi nhanh hơn 3,2 m/s",
+        "Chat ở gần chỉ tới người trong 15 m cùng vùng",
+        "voiceAudience đúng ở 18 m và 22 m"
+      ],
+      "test_commands": [
+        "npm test"
+      ],
+      "gate": "A-003"
+    },
+    {
+      "key": "run",
+      "title": "Runtime: nạp campus, camera, nhân vật",
+      "description": "Dựng dự án Vite. Nạp world.json và sổ tài sản, InstancedMesh cho ghế, mặt đất tạm, camera góc nhìn thứ ba, hiển thị nhân vật theo trạng thái với AnimationManager sao chép từ Studio.",
+      "assigned_agent": "e01-runtime",
+      "priority": "HIGH",
+      "dependencies": [
+        "core",
+        "ava"
+      ],
+      "input_files": [
+        "DOCS/WORLD_SPEC.md",
+        "DOCS/CHARACTER_SYSTEM.md"
+      ],
+      "output_files": [
+        "src/runtime/**",
+        "src/main.ts",
+        "index.html",
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "vite.config.ts"
+      ],
+      "acceptance_criteria": [
+        "Hiện giảng đường 160 ghế với dưới 60 draw call",
+        "Chân không trượt ở 1,4 và 3,2 m/s",
+        "npm run build đạt; chạy được dưới đường dẫn con của GitHub Pages"
+      ],
+      "test_commands": [
+        "npm run build",
+        "npm test"
+      ],
+      "gate": "A-003"
+    },
+    {
+      "key": "net",
+      "title": "Mạng phía client: dự đoán và nội suy",
+      "description": "Kết nối phòng, gửi input 20 Hz, dự đoán, đối chiếu, nội suy 120 ms. Thử Predict của Colyseus 0.18 trước, ghi kết luận dùng hay tự viết.",
+      "assigned_agent": "n01-network",
+      "priority": "HIGH",
+      "dependencies": [
+        "room",
+        "run"
+      ],
+      "input_files": [
+        "DOCS/MULTIPLAYER_ARCHITECTURE.md"
+      ],
+      "output_files": [
+        "src/net/**"
+      ],
+      "acceptance_criteria": [
+        "Trễ 150 ms, mất 3% gói: nhân vật mình đi ngay, không giật quá 1,5 m",
+        "Người khác đi mượt, dừng đúng chỗ trong 5 cm",
+        "Có kết luận về Predict kèm bằng chứng"
+      ],
+      "test_commands": [
+        "npm test"
+      ],
+      "gate": "A-003"
+    },
+    {
+      "key": "voi",
+      "title": "Voice hai người theo khoảng cách",
+      "description": "Token voice, kết nối LiveKit, đăng ký theo khoảng cách, to nhỏ và trái phải. Thử tiếng vọng trước với cả ba cách phát.",
+      "assigned_agent": "v01-voice",
+      "priority": "HIGH",
+      "dependencies": [
+        "room",
+        "run"
+      ],
+      "input_files": [
+        "DOCS/VOICE_ARCHITECTURE.md"
+      ],
+      "output_files": [
+        "src/voice/**",
+        "server/voice/**"
+      ],
+      "acceptance_criteria": [
+        "Âm lượng đo ở 2, 5, 10, 15 m khớp voiceGain trong 10%",
+        "Tắt LiveKit thì thế giới vẫn chạy và voice tự nối lại",
+        "Không xin quyền micro trước khi bấm",
+        "Báo cáo tiếng vọng theo từng trình duyệt đã thử, ghi rõ phần cần người thật"
+      ],
+      "test_commands": [
+        "npm test"
+      ],
+      "gate": "A-003"
+    },
+    {
+      "key": "ui",
+      "title": "Màn hình vào, HUD, chat, nút micro",
+      "description": "Phần tối thiểu của UI_UX_SPEC: màn hình vào, HUD, chat campus và ở gần, 5 trạng thái micro, cần điều khiển ảo.",
+      "assigned_agent": "u01-ux",
+      "priority": "MEDIUM",
+      "dependencies": [
+        "run"
+      ],
+      "input_files": [
+        "DOCS/UI_UX_SPEC.md"
+      ],
+      "output_files": [
+        "src/ui/**"
+      ],
+      "acceptance_criteria": [
+        "Dùng được ở 390 x 844 và 1366 x 768, không tràn",
+        "HUD thường trực không quá 12% màn hình",
+        "Tên có thẻ script hiện ra như chữ thường"
+      ],
+      "test_commands": [
+        "npm run build"
+      ],
+      "gate": "A-003"
+    },
+    {
+      "key": "qa",
+      "title": "Kiểm thử prototype hai trình duyệt",
+      "description": "Tự động hóa M01, M02, M08, M09, M11 bằng Playwright với micro giả; viết phiếu hướng dẫn thử M06 cho người thật.",
+      "assigned_agent": "e02-qa",
+      "priority": "HIGH",
+      "dependencies": [
+        "net",
+        "voi",
+        "ui"
+      ],
+      "input_files": [
+        "DOCS/TEST_PLAN.md"
+      ],
+      "output_files": [
+        "tests/**"
+      ],
+      "acceptance_criteria": [
+        "Năm bài tự động chạy được bằng một lệnh, có file kết quả thô",
+        "Có phiếu thử M06 bằng tiếng Việt, một trang",
+        "Bài nào chưa đạt được ghi là chưa đạt"
+      ],
+      "test_commands": [
+        "npm test"
+      ],
+      "gate": "A-003"
+    }
+  ]
+}

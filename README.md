@@ -8,7 +8,7 @@ Hệ thống nhiều Agent để xây campus đại học 3D. Anh chỉ nói chu
 
 - Claude Code (đã kiểm thử với 2.1.358), đăng nhập bằng gói đang dùng
 - Git (trên Windows cài Git for Windows, có kèm Git Bash). Đặt tên một lần: `git config --global user.name "..."` và `git config --global user.email "..."`
-- Node.js 20 trở lên
+- Node.js 20 trở lên; từ giai đoạn 2 cần 22.18 trở lên để chạy thẳng file .ts
 
 ## Bắt đầu
 
