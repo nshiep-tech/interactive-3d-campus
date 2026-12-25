@@ -21,6 +21,69 @@
       "license": "CC0-1.0",
       "source": "Tự tạo bằng tools/glb-writer.mjs",
       "registered_at": "2026-12-25T12:09:53+07:00"
+    },
+    {
+      "id": "lecture-podium",
+      "name": "Bục giảng",
+      "category": "furniture",
+      "version": "0.1.0",
+      "path": "assets/furniture/lecture-podium",
+      "glb": "assets/furniture/lecture-podium/lecture-podium.glb",
+      "sha256": "184315a258983f7c68143e90881ecb2a33f5f712a989c914949a0f6373acb41b",
+      "bytes": 11580,
+      "triangles": 96,
+      "size_m": [
+        0.8,
+        1.13,
+        0.583
+      ],
+      "owner": "c01-furniture",
+      "task_id": "T-0003",
+      "license": "CC0-1.0",
+      "source": "Tự tạo bằng tools/glb-writer.mjs",
+      "registered_at": "2026-12-25T12:29:39+07:00"
+    },
+    {
+      "id": "whiteboard",
+      "name": "Bảng trắng treo tường",
+      "category": "furniture",
+      "version": "0.1.0",
+      "path": "assets/furniture/whiteboard",
+      "glb": "assets/furniture/whiteboard/whiteboard.glb",
+      "sha256": "d445f752dabd47a90cb216d100de0f92ae2a4d00be2a3650d0c9eafe1ade5245",
+      "bytes": 11444,
+      "triangles": 96,
+      "size_m": [
+        4,
+        1.25,
+        0.06
+      ],
+      "owner": "c01-furniture",
+      "task_id": "T-0003",
+      "license": "CC0-1.0",
+      "source": "Tự tạo bằng tools/glb-writer.mjs",
+      "registered_at": "2026-12-25T12:29:39+07:00"
+    },
+    {
+      "id": "lecture-hall",
+      "name": "Giảng đường 160 chỗ",
+      "category": "buildings",
+      "version": "0.2.0",
+      "path": "assets/buildings/lecture-hall",
+      "glb": "assets/buildings/lecture-hall/lecture-hall.glb",
+      "sha256": "882a150b8d714bfdcbd99be1532a608ab610f1965bd206ce42ab927d6d59774a",
+      "bytes": 146668,
+      "triangles": 1304,
+      "size_m": [
+        18.6,
+        5,
+        16.6
+      ],
+      "owner": "b01-architecture",
+      "task_id": "T-0006",
+      "license": "CC0-1.0",
+      "source": "Tự tạo bằng tools/glb-writer.mjs",
+      "registered_at": "2026-12-25T13:28:50+07:00"
     }
   ]
 }

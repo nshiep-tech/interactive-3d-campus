@@ -1,0 +1,23 @@
+# May chu campus tren Render, goi mien phi. Huong dan: deploy/MIEN_PHI.md
+services:
+  - type: web
+    name: interactive-3d-campus
+    runtime: node
+    plan: free
+    region: singapore
+    branch: integration
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node server/index.ts
+    healthCheckPath: /health
+    envVars:
+      - { key: NODE_VERSION, value: "22.24.0" }
+      - { key: HOST, value: 0.0.0.0 }
+      - { key: TRUST_PROXY, value: "1" }
+      - { key: SESSIONS_PER_MINUTE, value: "60" }
+      - { key: ALLOWED_ORIGINS, value: https://nshiep-tech.github.io }
+      - { key: SESSION_SECRET, generateValue: true }
+      - { key: ACCESS_CODE, sync: false }
+      - { key: HOST_CODE, sync: false }
+      - { key: LIVEKIT_URL, sync: false }
+      - { key: LIVEKIT_API_KEY, sync: false }
+      - { key: LIVEKIT_API_SECRET, sync: false }

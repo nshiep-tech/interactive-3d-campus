@@ -1,0 +1,75 @@
+{
+  "task_id": "T-0003",
+  "revision": 0,
+  "reviewer": "e02-qa",
+  "completed": [
+    "Module lecture-podium: bục đứng, mặt bàn nghiêng, gờ chặn, kệ trong",
+    "Module whiteboard: bảng 4,0 x 1,25 x 0,06 m, khung nhôm, khay bút, mat_bang",
+    "Đã lắp thử vào anchors của lecture-hall"
+  ],
+  "output_files": [
+    "assets/furniture/lecture-podium/build.mjs",
+    "assets/furniture/lecture-podium/lecture-podium.glb",
+    "assets/furniture/lecture-podium/module.json",
+    "assets/furniture/whiteboard/build.mjs",
+    "assets/furniture/whiteboard/whiteboard.glb",
+    "assets/furniture/whiteboard/module.json"
+  ],
+  "criteria": [
+    {
+      "text": "Kích thước hai module nằm trong khoảng nêu ở phiếu; lưng bảng tại z = -0,03 (sai số 1 mm)",
+      "met": true,
+      "evidence": "Bục 0,800 x 1,130 x 0,583 m. Bảng 4,000 x 1,250 x 0,060 m, z từ -0,0300 đến 0,0300. Lắp vào giảng đường: lưng bảng tại z = 7,800 đúng mặt trong tường, không lún, x từ -2 đến 2, không đè cửa (cửa ở |x| 5-7)."
+    },
+    {
+      "text": "Mặt bàn bục nghiêng 5 đến 12 độ về phía -Z, có gờ chặn ở mép thấp; mặt trước kín, mặt sau hở",
+      "met": true,
+      "evidence": "Pháp tuyến mặt bàn [0; 0,990; -0,139] = nghiêng 8,00 độ, thấp về -Z; go_chan_giay ở z -0,293..-0,274. 7904/7904 tia từ +Z bị chặn; từ -Z có 7056/7904 tia đi sâu quá z = 0,2 (phần còn lại chạm kệ, đáy)."
+    },
+    {
+      "text": "Mỗi module không quá 600 tam giác, không quá 3 vật liệu",
+      "met": true,
+      "evidence": "Bục 96 tam giác, 3 vật liệu. Bảng 96 tam giác, 2 vật liệu."
+    },
+    {
+      "text": "Không có khối lơ lửng, không có hai mặt trùng khít cùng hướng nhìn thấy được",
+      "met": true,
+      "evidence": "Đo từng node: 0 khối lơ lửng, 0 cặp mặt trùng cùng hướng, 0 pháp tuyến ngược. mat_bang hiện đủ 11368/11368 tia."
+    },
+    {
+      "text": "Build lại giống hệt; node scripts/check.mjs đạt",
+      "met": true,
+      "evidence": "sha256 trước và sau build giống nhau; check.mjs đạt 7/7."
+    }
+  ],
+  "test_results": [
+    {
+      "command": "node assets/furniture/lecture-podium/build.mjs",
+      "exit_code": 0,
+      "summary": "Xuất 11580 byte, sha256 không đổi"
+    },
+    {
+      "command": "node assets/furniture/whiteboard/build.mjs",
+      "exit_code": 0,
+      "summary": "Xuất 11444 byte, sha256 không đổi"
+    },
+    {
+      "command": "node scripts/check.mjs",
+      "exit_code": 0,
+      "summary": "Kết luận: đạt 7/7 nhóm"
+    },
+    {
+      "command": "node /tmp/tmp.NhgDQSjEGF/basic.mjs",
+      "exit_code": 0,
+      "summary": "Phép đo riêng từ GLB: kích thước, tam giác, vật liệu, khối lơ lửng, pháp tuyến ngược, mặt trùng khít"
+    },
+    {
+      "command": "node /tmp/tmp.NhgDQSjEGF/fit.mjs",
+      "exit_code": 0,
+      "summary": "Lắp vào giảng đường: bục và bảng không giao tường, cửa; đo che khuất từ 160 ghế"
+    }
+  ],
+  "open_issues": [],
+  "verdict": "PASS",
+  "recommendation": "Nghiệm thu. Bục không va cánh cửa (cửa mở ra ngoài), không chắn lối từ cửa vào khu phẳng. Che bảng: mắt cao 1,1 m thì 4/160 ghế bị che, nhiều nhất 4,6% mặt viết (ghe_h1_20); mắt cao 1,2 m thì dưới 0,9%. Góp ý không bắt buộc: rãnh khay bút chỉ sâu 16 mm, hơi hẹp cho bút lông bảng."
+}

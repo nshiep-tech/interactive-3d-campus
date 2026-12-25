@@ -1,0 +1,108 @@
+{
+ "commit": "68771fe",
+ "at": "2026-12-25T14:43:20+07:00",
+ "reviewer": "e02-qa",
+ "areas": [
+  {
+   "area": "Lỗi chặn: lách mời ra",
+   "met": true,
+   "evidence": "qa/a.mjs: reconnect bị từ chối (524), players=1. qa/g.mjs: client không đáp close không gửi chat được, players=1."
+  },
+  {
+   "area": "Lỗi chặn: rò file descriptor",
+   "met": true,
+   "evidence": "qa/fd.mjs ulimit -n 256: 400 lần hủy tải, /health và GET / vẫn 200, 0 fd .glb còn mở."
+  },
+  {
+   "area": "Token voice cũ",
+   "met": true,
+   "evidence": "qa/mute.mjs: token cũ vào lại có canPublish=true, 3,6 s sau bị bỏ quyền; người bị mời ra bị gỡ trong 4 s. Còn cửa sổ khoảng 3 s, tài liệu đã ghi."
+  },
+  {
+   "area": "Micro khi rời; tắt/bật tiếng; nút giảng viên",
+   "met": true,
+   "evidence": "Rời khi đang chờ quyền: không còn track live. Bị tắt tiếng: micro tắt hẳn; bật lại khi đang bị tắt thì nút ghi 'Giảng viên đang tắt tiếng', không gửi audio; Bật tiếng thì nút ghi 'Đang mở micro' và có gửi. Có Mời ra và Bật tiếng."
+  },
+  {
+   "area": "Thẻ bị thay; cổng bận; khóa phiên",
+   "met": true,
+   "evidence": "Thẻ cũ hiện đúng 'vào từ một cửa sổ khác'. Cổng bận: thoát mã 1 có câu báo (xem lỗi mới với LiveKit). TRUST_PROXY=1 thiếu SESSION_SECRET thì không chạy; token ký bằng khóa cũ bị từ chối."
+  },
+  {
+   "area": "Tài liệu M06 và CHAY_THU",
+   "met": true,
+   "evidence": "Đọc diff: đã nói giữ V / Mở liên tục và npm run build."
+  },
+  {
+   "area": "Lỗi nhẹ đã sửa",
+   "met": true,
+   "evidence": "matchmake không token hoặc token giả trả 401/4103, không giữ chỗ; U+061C bị lọc, tên U+3164/U+2800 trả 400; chụp 390x844, 844x390, 1366x768: bảng không còn che nút micro."
+  },
+  {
+   "area": "Hồi quy",
+   "met": true,
+   "evidence": "npm test 49/49, audit 0, build đạt; chat, V, blur, 6 vòng vào-rời không còn AudioContext/PeerConnection mở; tắt LiveKit trước khi vào vẫn vào được."
+  }
+ ],
+ "issues": [
+  {
+   "severity": "nen-sua",
+   "where": "deploy/chay-thu.mjs (start(...).catch -> process.exit) — MỚI",
+   "what": "npm start khi cổng 2567 bận thoát mã 1 nhưng để lại livekit-server mồ côi ở cổng 7880. Lần npm start sau dùng khóa mới nên voice hỏng ('token signature is invalid'). Vòng 1 tiến trình treo nên chưa lộ. Cần await lk?.kill() trước khi thoát.",
+   "repro": "Giữ cổng 2567; npm start (exit 1); curl 127.0.0.1:7880 vẫn OK; nhả cổng; npm start -> /health voice=down."
+  },
+  {
+   "severity": "nhe",
+   "where": "src/ui/index.ts openPeople — MỚI",
+   "what": "Sau 'Mời ra' → 'Chắc chắn?', người đã bị mời ra vẫn nằm trong danh sách của giảng viên: .then(fill) chạy trước khi trạng thái về, còn vòng 2 s bỏ qua vì tiêu điểm đang ở trong danh sách.",
+   "repro": "qa/br1b.mjs: 5 s sau, net.state còn 1 người nhưng danh sách vẫn có dòng 'Tro ... Chắc chắn?'."
+  },
+  {
+   "severity": "nhe",
+   "where": "DOCS/PROTOTYPE_GIAI_DOAN_2.md mục 3",
+   "what": "Ghi 0,4 đến 0,6 m; lần npm test này đo 0,870 m (vẫn dưới 1,5 m).",
+   "repro": "npm test, dòng '# phản hồi'."
+  },
+  {
+   "severity": "nhe",
+   "where": "voice tự nối sau khi LiveKit tắt lâu (không phải hồi quy)",
+   "what": "Mất khoảng 71 s mới nối lại sau khi LiveKit chạy lại; 26bda60 cũng 71,4 s.",
+   "repro": "qa/br3.mjs: kill LiveKit 11 s, vào campus, 4,5 s sau boot lại."
+  }
+ ],
+ "tests": [
+  {
+   "command": "npm run build",
+   "exit_code": 0,
+   "summary": "đạt; package-lock không đổi nên không chạy npm ci"
+  },
+  {
+   "command": "npm test",
+   "exit_code": 0,
+   "summary": "49/49"
+  },
+  {
+   "command": "npm audit",
+   "exit_code": 0,
+   "summary": "0 lỗ hổng"
+  },
+  {
+   "command": "node qa/{a,g,c,b,fd,mute,forge,br1b,br2,br3}.mjs",
+   "exit_code": 0,
+   "summary": "mã 0 là chạy xong; kết quả ở areas và issues"
+  },
+  {
+   "command": "npm start khi cổng 2567 bận",
+   "exit_code": 1,
+   "summary": "thoát mã 1 đúng ý, nhưng để lại LiveKit"
+  }
+ ],
+ "not_checked": [
+  "Toàn bộ e2e (theo yêu cầu)",
+  "Tiếng vọng, thiết bị và trình duyệt thật, HTTPS, hai máy, tải 20 người",
+  "Nối lại LiveKit sau khi token 60 s đã hết hạn giữa phiên dài",
+  "Đọc mã, chưa chạy: giảng viên tải lại trang thì danh sách quên ai đang bị tắt tiếng (bấm Tắt tiếng rồi Bật tiếng là gỡ được)",
+  "Đọc mã: server khởi động lại mà LiveKit chạy tiếp thì guard gỡ mọi người khỏi voice tới khi họ vào lại campus"
+ ],
+ "verdict": "PASS"
+}

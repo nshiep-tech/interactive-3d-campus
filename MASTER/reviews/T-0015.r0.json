@@ -1,0 +1,73 @@
+{
+  "task_id": "T-0015",
+  "revision": 0,
+  "reviewer": "e02-qa",
+  "completed": [
+    "package.json khóa phiên bản, tsconfig strict, Vite phục vụ dữ liệu campus, trang rỗng, npm test",
+    "colyseus được thay bằng @colyseus/core + @colyseus/ws-transport"
+  ],
+  "output_files": [
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "vite.config.ts",
+    "index.html",
+    "src/main.ts"
+  ],
+  "criteria": [
+    {
+      "text": "npm run build và npm test đạt trên bản clone mới",
+      "met": true,
+      "evidence": "git clone bản chụp vào thư mục tạm, dùng liên kết tới node_modules đã npm ci: build mã 0; npm ci --dry-run mã 0. Test 12/12 ở bản chụp. Thêm file .test.ts tạm vào shared, server, src: 15/15, cả ba được chạy. Không chạy lại npm ci thật trên clone."
+    },
+    {
+      "text": "Phiên bản không dùng dấu ^ hoặc ~",
+      "met": true,
+      "evidence": "12 gói trực tiếp đều dạng x.y.z và khớp đúng phiên bản trong package-lock.json; mọi resolved từ registry.npmjs.org."
+    },
+    {
+      "text": "npm audit không có lỗi mức cao",
+      "met": true,
+      "evidence": "npm audit: found 0 vulnerabilities."
+    }
+  ],
+  "test_results": [
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "summary": "tsc + vite build, dist 19 file"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "summary": "12/12"
+    },
+    {
+      "command": "npm audit",
+      "exit_code": 0,
+      "summary": "0 lỗ hổng"
+    },
+    {
+      "command": "máy chủ tĩnh tạm phục vụ dist dưới /sub/deep/ + Chromium",
+      "exit_code": 0,
+      "summary": "Trang hiện đúng tiêu đề; world, map, registry, GLB, module.json đều 200; không lỗi"
+    },
+    {
+      "command": "vite dev: thử ../, %2e%2e, %2f qua /data/",
+      "exit_code": 0,
+      "summary": "Không đọc được file ngoài assets qua /data/ (đều trả index.html)"
+    },
+    {
+      "command": "@colyseus/core Server + ws-transport, @colyseus/sdk join và gửi ping",
+      "exit_code": 0,
+      "summary": "Nhận pong, đóng sạch"
+    }
+  ],
+  "open_issues": [
+    "Nhẹ, chỉ ở dev: /data/constructor, /data/__proto__, /data/toString và /data/%E0%A4%A trả 500 (FIXED[p] đọc khóa prototype, decodeURIComponent không bọc try); server không sập.",
+    "Vite dev (mặc định) vẫn trả /package.json, /MASTER/TASK_BOARD.json ngoài /data/; chỉ nghe 127.0.0.1.",
+    "playwright 1.66.1 cần chromium headless shell 1260, máy này có 1243: test e2e phải truyền executablePath. Script test:e2e trỏ tới tests/run.mjs chưa có."
+  ],
+  "verdict": "PASS",
+  "recommendation": "Nhận. Sửa lỗi 500 bằng Object.hasOwn và try/catch khi tiện."
+}

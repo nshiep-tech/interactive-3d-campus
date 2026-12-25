@@ -10,7 +10,7 @@ export const ACTIVE = ['IN_PROGRESS', 'BLOCKED', 'REVIEW', 'REVISION_REQUIRED'];
 export function walk(dir, root = ROOT, out = []) {
   const d = abs(dir, root); if (!fs.existsSync(d)) return out;
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-    if (['node_modules', '.git', 'dist', 'worktrees', '.lock'].includes(e.name)) continue;
+    if (['node_modules', '.git', 'dist', 'worktrees', '.lock', '.local'].includes(e.name)) continue;
     const rel = toPosix(path.join(dir, e.name));
     if (e.isDirectory()) walk(rel, root, out); else out.push(rel.replace(/^\.\//, ''));
   }

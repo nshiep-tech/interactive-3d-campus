@@ -1,0 +1,200 @@
+{
+ "at_gmt7": "2026-12-25-20-05-06",
+ "commit": "0375b72 + sửa chưa commit",
+ "machine": "2 nhân Intel(R) Xeon(R) Processor @ 2.30GHz, 16 GB, linux",
+ "network": "cùng một máy",
+ "browser": "Chromium",
+ "results": [
+  {
+   "id": "M01",
+   "name": "Một người vào campus ở mạng 20 Mbps",
+   "ok": true,
+   "detail": "4.7 giây, đồ họa phần mềm không có GPU; số lần hỏi micro 0"
+  },
+  {
+   "id": "M02",
+   "name": "Hai người thấy nhau dưới 1 giây",
+   "ok": true,
+   "detail": "An thấy Bình sau 277 ms kể từ lúc Bình vào; Bình thấy An: true"
+  },
+  {
+   "id": "M02",
+   "name": "Đi bằng phím W, máy kia vẽ đúng chỗ khi dừng",
+   "ok": true,
+   "detail": "đi 3.6 m, lệch 0.0 cm"
+  },
+  {
+   "id": "T18",
+   "name": "Chat tới máy kia, thẻ HTML hiện như chữ thường",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "id": "T18",
+   "name": "Voice tự nối sau khi vào, chưa hỏi micro",
+   "ok": true,
+   "detail": "cả hai online"
+  },
+  {
+   "id": "T18",
+   "name": "Bấm nút micro thì người ở gần nghe được",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "id": "M08",
+   "name": "Đi xa thì nhỏ dần, khớp công thức trong 10%, quá 15 m im",
+   "ok": true,
+   "detail": "4.91 m: 0.385 (tính 0.407); 9.89 m: 0.202 (tính 0.202); 12.01 m: 0.107 (tính 0.107); 15.2 m: 0.0000"
+  },
+  {
+   "id": "M08",
+   "name": "Xa hơn 22 m thì ngừng nhận luồng",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "id": "M09",
+   "name": "Bấm M khi đang nói: bên kia im dưới 300 ms, micro dừng hẳn",
+   "ok": true,
+   "detail": "im sau 157, 143, 133, 144, 145 ms; voiceState 0"
+  },
+  {
+   "id": "M09",
+   "name": "Giữ V mới có tiếng, thả V thì im dưới 300 ms",
+   "ok": true,
+   "detail": "chưa giữ 0.0000, đang giữ 0.219, im sau 77, 80, 78, 85, 81 ms"
+  },
+  {
+   "id": "T18",
+   "name": "Tắt LiveKit: vẫn đi và chat, /health báo voice down",
+   "ok": true,
+   "detail": "đi thêm 2.4 m; chat true; health up rồi down"
+  },
+  {
+   "id": "T18",
+   "name": "LiveKit chạy lại: tự nối và nghe lại được",
+   "ok": true,
+   "detail": "nối lại true, độ lớn 0.101"
+  },
+  {
+   "id": "T10",
+   "name": "Trong giảng đường 160 ghế, dưới 60 lệnh vẽ",
+   "ok": true,
+   "detail": "49 lệnh vẽ (gồm bóng đổ), 162138 tam giác, 2 nhân vật"
+  },
+  {
+   "id": "T10",
+   "name": "Chân không trượt khi đi, nam-1",
+   "ok": true,
+   "detail": "ngón chân lúc chạm đất trôi 3 cm/s trên 1.4 m/s (2%)"
+  },
+  {
+   "id": "T10",
+   "name": "Chân không trượt khi chạy, nam-1",
+   "ok": true,
+   "detail": "ngón chân lúc chạm đất trôi 30 cm/s trên 3.2 m/s (9%)"
+  },
+  {
+   "id": "T10",
+   "name": "Chân không trượt khi đi, nu-1",
+   "ok": true,
+   "detail": "ngón chân lúc chạm đất trôi 6 cm/s trên 1.4 m/s (5%)"
+  },
+  {
+   "id": "T10",
+   "name": "Chân không trượt khi chạy, nu-1",
+   "ok": true,
+   "detail": "ngón chân lúc chạm đất trôi 20 cm/s trên 3.2 m/s (6%)"
+  },
+  {
+   "id": "T18",
+   "name": "Điện thoại giả lập: đi bằng cần ảo, thả ra thì dừng",
+   "ok": true,
+   "detail": "đi 9.6 m; cần về giữa: true"
+  },
+  {
+   "id": "T13",
+   "name": "Điện thoại 390 x 844: HUD không tràn, không quá 12% màn hình",
+   "ok": true,
+   "detail": "chiếm 11.4%"
+  },
+  {
+   "id": "T18",
+   "name": "Giảng viên tắt tiếng: micro tắt hẳn, lấy lại quyền trái phép bị gỡ, bật lại thì nút báo đúng",
+   "ok": true,
+   "detail": "tắt true; còn quyền phát false; báo đúng true; mở lại true"
+  },
+  {
+   "id": "T12",
+   "name": "Rời campus khi đang chờ quyền micro: micro không bị bỏ quên",
+   "ok": true,
+   "detail": "còn thu: false"
+  },
+  {
+   "id": "T13",
+   "name": "Điện thoại: mở chat không che nút micro",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "id": "M11",
+   "name": "Bấm rời: biến mất ngay và ra khỏi phòng voice",
+   "ok": true,
+   "detail": "biến mất sau 505 ms; trong LiveKit trước true, sau false"
+  },
+  {
+   "id": "M11",
+   "name": "Đóng thẻ: giữ chỗ 30 giây rồi biến mất",
+   "ok": true,
+   "detail": "còn sau 20 giây: true; biến mất sau 30 giây"
+  },
+  {
+   "id": "M11",
+   "name": "Người rời thì bảng tên cũng mất",
+   "ok": true,
+   "detail": "không còn"
+  },
+  {
+   "id": "M01",
+   "name": "Không có lỗi trên console",
+   "ok": true,
+   "detail": "không; 33 dòng do cố ý tắt LiveKit"
+  }
+ ],
+ "console_errors": [
+  "Bình console: WebSocket connection to 'ws://127.0.0.1:7890/rtc/v1?access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjYW1wdXMiLCJzdWIiOiJ1X3ZmWG5VQVhidDRpaCIsImV4cCI6MTc5ODIwNDUyMCwibmJmIjoxNzk4MjAzOTIwLC",
+  "Bình console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+  "Bình console: Failed to fetch {room: campus, roomID: RM_WxAXZGdF4G8w, participant: u_vfXnUAXbt4ih, participantID: PA_Ewwcim2JLgVo, error: ConnectionError: Failed to fetch\n    at e.serverUnreachable (http://127.0.0.",
+  "An console: WebSocket connection to 'ws://127.0.0.1:7890/rtc/v1?access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjYW1wdXMiLCJzdWIiOiJ1X0RWZkxQNzdZOVNTaSIsImV4cCI6MTc5ODIwNDUxOSwibmJmIjoxNzk4MjAzOTE5LC",
+  "Bình console: WebSocket connection to 'ws://127.0.0.1:7890/rtc/v1?access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjYW1wdXMiLCJzdWIiOiJ1X3ZmWG5VQVhidDRpaCIsImV4cCI6MTc5ODIwNDUyMCwibmJmIjoxNzk4MjAzOTIwLC",
+  "An console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+  "An console: Failed to fetch {room: campus, roomID: RM_WxAXZGdF4G8w, participant: u_DVfLP77Y9SSi, participantID: PA_pMTo8BBzEFCU, error: ConnectionError: Failed to fetch\n    at e.serverUnreachable (http://127.0.0.",
+  "Bình console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+  "Bình console: Failed to fetch {room: campus, roomID: RM_WxAXZGdF4G8w, participant: u_vfXnUAXbt4ih, participantID: PA_Ewwcim2JLgVo, error: ConnectionError: Failed to fetch\n    at e.serverUnreachable (http://127.0.0.",
+  "An console: WebSocket connection to 'ws://127.0.0.1:7890/rtc/v1?access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjYW1wdXMiLCJzdWIiOiJ1X0RWZkxQNzdZOVNTaSIsImV4cCI6MTc5ODIwNDUxOSwibmJmIjoxNzk4MjAzOTE5LC",
+  "An console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+  "An console: Failed to fetch {room: campus, roomID: RM_WxAXZGdF4G8w, participant: u_DVfLP77Y9SSi, participantID: PA_pMTo8BBzEFCU, error: ConnectionError: Failed to fetch\n    at e.serverUnreachable (http://127.0.0.",
+  "Bình console: WebSocket connection to 'ws://127.0.0.1:7890/rtc/v1?access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjYW1wdXMiLCJzdWIiOiJ1X3ZmWG5VQVhidDRpaCIsImV4cCI6MTc5ODIwNDUyMCwibmJmIjoxNzk4MjAzOTIwLC",
+  "Bình console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+  "Bình console: Failed to fetch {room: campus, roomID: RM_WxAXZGdF4G8w, participant: u_vfXnUAXbt4ih, participantID: PA_Ewwcim2JLgVo, error: ConnectionError: Failed to fetch\n    at e.serverUnreachable (http://127.0.0.",
+  "An console: WebSocket connection to 'ws://127.0.0.1:7890/rtc/v1?access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjYW1wdXMiLCJzdWIiOiJ1X0RWZkxQNzdZOVNTaSIsImV4cCI6MTc5ODIwNDUxOSwibmJmIjoxNzk4MjAzOTE5LC",
+  "An console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+  "An console: Failed to fetch {room: campus, roomID: RM_WxAXZGdF4G8w, participant: u_DVfLP77Y9SSi, participantID: PA_pMTo8BBzEFCU, error: ConnectionError: Failed to fetch\n    at e.serverUnreachable (http://127.0.0.",
+  "An console: WebSocket connection to 'ws://127.0.0.1:7890/rtc/v1?access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjYW1wdXMiLCJzdWIiOiJ1X0RWZkxQNzdZOVNTaSIsImV4cCI6MTc5ODIwNDUxOSwibmJmIjoxNzk4MjAzOTE5LC",
+  "An console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+  "An console: Failed to fetch {room: campus, roomID: RM_WxAXZGdF4G8w, participant: u_DVfLP77Y9SSi, participantID: PA_pMTo8BBzEFCU, error: ConnectionError: Failed to fetch\n    at e.serverUnreachable (http://127.0.0.",
+  "Bình console: WebSocket connection to 'ws://127.0.0.1:7890/rtc/v1?access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjYW1wdXMiLCJzdWIiOiJ1X3ZmWG5VQVhidDRpaCIsImV4cCI6MTc5ODIwNDUyMCwibmJmIjoxNzk4MjAzOTIwLC",
+  "Bình console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+  "Bình console: Failed to fetch {room: campus, roomID: RM_WxAXZGdF4G8w, participant: u_vfXnUAXbt4ih, participantID: PA_Ewwcim2JLgVo, error: ConnectionError: Failed to fetch\n    at e.serverUnreachable (http://127.0.0.",
+  "An console: WebSocket connection to 'ws://127.0.0.1:7890/rtc/v1?access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjYW1wdXMiLCJzdWIiOiJ1X0RWZkxQNzdZOVNTaSIsImV4cCI6MTc5ODIwNDUxOSwibmJmIjoxNzk4MjAzOTE5LC",
+  "An console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+  "An console: Failed to fetch {room: campus, roomID: RM_WxAXZGdF4G8w, participant: u_DVfLP77Y9SSi, participantID: PA_pMTo8BBzEFCU, error: ConnectionError: Failed to fetch\n    at e.serverUnreachable (http://127.0.0.",
+  "Bình console: WebSocket connection to 'ws://127.0.0.1:7890/rtc/v1?access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjYW1wdXMiLCJzdWIiOiJ1X3ZmWG5VQVhidDRpaCIsImV4cCI6MTc5ODIwNDUyMCwibmJmIjoxNzk4MjAzOTIwLC",
+  "Bình console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+  "Bình console: Failed to fetch {room: campus, roomID: RM_WxAXZGdF4G8w, participant: u_vfXnUAXbt4ih, participantID: PA_Ewwcim2JLgVo, error: ConnectionError: Failed to fetch\n    at e.serverUnreachable (http://127.0.0.",
+  "An console: Received leave request while trying to (re)connect {room: campus, roomID: RM_WxAXZGdF4G8w, participant: u_DVfLP77Y9SSi, participantID: PA_pMTo8BBzEFCU, error: ConnectionError: Received leave request w",
+  "Bình console: Received leave request while trying to (re)connect {room: campus, roomID: RM_WxAXZGdF4G8w, participant: u_vfXnUAXbt4ih, participantID: PA_Ewwcim2JLgVo, error: ConnectionError: Received leave request w",
+  "Dũng console: cannot send signal request before connected, type: subscriptionPermission {room: undefined, roomID: undefined, participant: undefined, participantID: undefined}"
+ ]
+}

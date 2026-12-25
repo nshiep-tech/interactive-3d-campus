@@ -132,3 +132,11 @@ Lỗi tìm thấy và đã sửa khi thử: bộ đọc GLB lỗi với chỉ s�
 4. B01 dựng giảng đường và khai báo điểm đặt ghế, sau đó đặt ghế theo hàng.
 5. Bốn zone cảnh quan, chạy song song từng cặp.
 6. Nhân vật: xem xét dùng lại kết quả từ AI 3D Character Studio.
+
+## 13. Bổ sung cùng ngày
+
+- Thêm bốn chuyên gia cho phần nhiều người chơi: n01-network, v01-voice, s01-backend, u01-ux. Tổng cộng 1 MASTER và 19 chuyên gia.
+- Task có thêm trường `gate`: bị khóa tới khi anh duyệt mục tương ứng. Có lệnh `ask --revise` để sửa mục chưa duyệt, bản cũ được giữ lại.
+- Thêm `scripts/place.mjs`: đặt tòa nhà và nội thất vào campus theo điểm đã khai báo.
+- Kiểm thử tự động: 12/12 đạt.
+- Vòng sửa lỗi đã chạy thật với T-0004: QA trả lại hai lần, đúng giới hạn 2 lần sửa.

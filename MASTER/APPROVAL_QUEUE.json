@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 3,
+  "next_id": 5,
   "items": [
     {
       "id": "A-001",
@@ -23,6 +23,34 @@
       "task_id": "T-0001",
       "resolved_at": "2026-12-25T12:20:47+07:00",
       "note": "Chủ dự án đồng ý trong hội thoại 25/12/2026"
+    },
+    {
+      "id": "A-003",
+      "status": "APPROVED",
+      "created_at": "2026-12-25T12:35:09+07:00",
+      "title": "Duyệt kiến trúc giai đoạn 1 và cho làm giai đoạn 2",
+      "detail": "Xem DOCS/MASTER_ARCHITECTURE_REVIEW.md. Gồm cài các gói miễn phí three, vite, typescript, @types/node, colyseus, @colyseus/sdk, @colyseus/schema, livekit-client, livekit-server-sdk, playwright (kèm trình duyệt thử) và tải LiveKit server. Không thuê máy chủ.",
+      "action": null,
+      "task_id": "T-0004",
+      "history": [
+        {
+          "at": "2026-12-25T12:42:43+07:00",
+          "detail": "Xem DOCS/MASTER_ARCHITECTURE_REVIEW.md. Gồm cài các gói miễn phí three, vite, typescript, colyseus, @colyseus/sdk, @colyseus/schema, livekit-client, livekit-server-sdk và tải LiveKit server. Không thuê máy chủ."
+        }
+      ],
+      "resolved_at": "2026-12-25T12:56:42+07:00",
+      "note": "Chủ dự án giao làm trong hội thoại 25/12/2026"
+    },
+    {
+      "id": "A-004",
+      "status": "APPROVED",
+      "created_at": "2026-12-25T12:35:09+07:00",
+      "title": "Duyệt bản đồ campus 0.2.0",
+      "detail": "Thêm thư viện, khu sinh hoạt, khu sự kiện, hành lang có mái; giữ nguyên mục đã duyệt. Xem DOCS/CAMPUS_MAP.md.",
+      "action": null,
+      "task_id": "T-0004",
+      "resolved_at": "2026-12-25T12:56:42+07:00",
+      "note": "Chủ dự án giao làm trong hội thoại 25/12/2026"
     }
   ]
 }

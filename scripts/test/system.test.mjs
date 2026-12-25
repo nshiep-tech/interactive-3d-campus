@@ -24,7 +24,7 @@ const hook = (n, i) => { const r = sh(process.execPath, [`.claude/hooks/${n}.mjs
 
 before(() => {
   dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'campus-')));
-  fs.cpSync(SRC, dir, { recursive: true, filter: (s) => !/[\\/](\.git|node_modules|worktrees)$/.test(s) });
+  fs.cpSync(SRC, dir, { recursive: true, filter: (s) => !/[\\/](\.git|node_modules|worktrees|\.lock|\.local|dist)$/.test(s) });
   for (const d of ['evidence', 'reviews', 'plans']) fs.rmSync(path.join(dir, 'MASTER', d), { recursive: true, force: true }); // như vừa clone
   git('init', '-q', '-b', 'main'); git('add', '-A'); git('commit', '-qm', 'goc'); git('switch', '-qc', 'integration');
 });
@@ -121,4 +121,25 @@ test('GLB: bộ ghi tạo file hợp lệ, bộ kiểm tra bắt được file h
   const mod = { id: 'k', name: 'k', version: '1.0.0', owner: 'c02-props', category: 'props', unit: 'm', size_m: [0.5, 1, 0.5], glb: 'k.glb', license: 'MIT', source: 'tự tạo', interactive_nodes: [{ node: 'a', action: 'x' }] };
   put('assets/props/k/module.json', mod); assert.deepEqual(validateModule('assets/props/k/module.json', dir).errors, []);
   put('assets/props/k/module.json', { ...mod, size_m: [0.5, 2, 0.5], interactive_nodes: [{ node: 'zz' }] }); assert.equal(validateModule('assets/props/k/module.json', dir).errors.length, 2);
+});
+
+test('đặt tòa nhà: xoay đúng quy ước, báo thiếu tài sản, từ chối khi không vừa nền', async () => {
+  const { placeBuilding } = await import('../place.mjs'), pad = { id: 'p', zone: 'z', x: [10, 30], z: [-30, -10] };
+  const building = { id: 'n', size_m: [10, 3, 6], anchors: [{ id: 'a', for: 'ghe', position: [1, 0.2, 2], rotation_y_deg: 180 }, { id: 'b', for: 'khong_co', position: [0, 0, 0] }] };
+  const r = placeBuilding({ building, pad, registry: [{ id: 'ghe' }], rotation: 90 });
+  assert.deepEqual(r.missing, ['khong_co']); assert.deepEqual(r.instances[0].position, [20, 0, -20]); assert.deepEqual(r.instances[1].position, [22, 0.2, -21]); assert.equal(r.instances[1].rotation_y_deg, 270);
+  assert.throws(() => placeBuilding({ building: { ...building, size_m: [25, 3, 6] }, pad, registry: [] }), /không vừa/);
+});
+
+test('cổng duyệt: task của giai đoạn sau không chạy khi người dùng chưa duyệt', () => {
+  reset(); no(/cổng duyệt không tồn tại/, 'add', '--file', put('p.json', [T({ gate: 'A-009' })]));
+  ok('ask', '--title', 'giai đoạn 2', '--detail', 'x'); ok('add', '--file', put('p.json', [T({ gate: 'A-001' })]));
+  no(/chờ người dùng duyệt A-001 \(PENDING\)/, 'start', 'T-0001'); ok('resolve', 'A-001', '--decision', 'rejected'); no(/REJECTED/, 'start', 'T-0001');
+  ok('ask', '--title', 'lần 2', '--detail', 'x'); ok('amend', 'T-0001', '--file', put('q.json', { gate: 'A-002' })); ok('resolve', 'A-002', '--decision', 'approved'); ok('start', 'T-0001');
+});
+
+test('sửa mục chờ duyệt: được khi chưa quyết định, bị từ chối khi đã duyệt', () => {
+  reset(); ok('ask', '--title', 'a', '--detail', 'cũ'); ok('ask', '--revise', 'A-001', '--detail', 'mới');
+  const i = get('MASTER/APPROVAL_QUEUE.json').items[0]; assert.equal(i.detail, 'mới'); assert.equal(i.history[0].detail, 'cũ'); assert.equal(i.status, 'PENDING');
+  ok('resolve', 'A-001', '--decision', 'approved'); no(/phải tạo mục mới/, 'ask', '--revise', 'A-001', '--detail', 'lén');
 });

@@ -1,0 +1,105 @@
+{
+  "task_id": "T-0004",
+  "revision": 1,
+  "reviewer": "e02-qa",
+  "completed": [
+    "Lỗi r0 số 1: còn một phần (xem MỚI 1): đã có T-0017, T-0018 và hết vòng tròn",
+    "Lỗi r0 số 2: đã hết",
+    "Lỗi r0 số 3: đã hết (phát sinh MỚI 2 quanh cửa)",
+    "Lỗi r0 số 4: đã hết: mọi mã là userId, identity LiveKit = userId",
+    "Lỗi r0 số 5: đã hết ở HttpApi (previousToken, hostCode); phần thực thi mời ra/tắt tiếng phía HTTP nằm ở MỚI 1",
+    "Lỗi r0 số 6: đã hết",
+    "Lỗi r0 số 7: đã hết",
+    "Lỗi r0 số 8: đã hết",
+    "Lỗi r0 số 9: đã hết",
+    "Lỗi r0 số 10: đã hết",
+    "Lỗi r0 số 11: đã hết",
+    "Lỗi r0 số 12: đã hết",
+    "Lỗi r0 số 13: đã hết",
+    "Lỗi r0 số 14: đã hết",
+    "Lỗi r0 số 15: đã hết",
+    "Lỗi r0 số 16: đã hết trong tài liệu (chưa task nào chuẩn bị HTTPS cho M06 bước 2: góp ý)",
+    "Lỗi r0 số 17: đã hết",
+    "Lỗi r0 số 18: đã hết",
+    "Lỗi r0 số 19: đã hết",
+    "Lỗi r0 số 20: đã hết",
+    "Lỗi r0 số 21: đã hết",
+    "Lỗi r0 số 22: đã hết"
+  ],
+  "output_files": [
+    "DOCS/design/protocol.ts",
+    "DOCS/design/world-schema.ts",
+    "DOCS/design/app-contract.ts",
+    "DOCS/VOICE_ARCHITECTURE.md",
+    "DOCS/INTERACTION_SPEC.md",
+    "DOCS/DEVELOPMENT_ROADMAP.md",
+    "DOCS/COST_ESTIMATION.md",
+    "campus/proposals/campus-map-0.2.0.json"
+  ],
+  "criteria": [
+    {
+      "text": "Đủ 15 tài liệu yêu cầu và sơ đồ hệ thống, dữ liệu, voice, tương tác",
+      "met": true,
+      "evidence": "15 tài liệu và 4 sơ đồ yêu cầu vẫn đủ."
+    },
+    {
+      "text": "Mọi con số trong tài liệu khớp với DOCS/design/protocol.ts, capacity.mjs và khớp nhau giữa các tài liệu",
+      "met": true,
+      "evidence": "32 draw call, 1.659 byte (chạy lại benchmark), 256/633/1262 byte, giá 290.000-420.000, tên miền 50.000/80.000 (.id.vn xem lại ở TND), outfit 4 màu đều khớp."
+    },
+    {
+      "text": "Mỗi lựa chọn công nghệ có lý do, ưu, nhược, chi phí hoặc giấy phép, giới hạn, phương án thay thế",
+      "met": true,
+      "evidence": "MASTER_ARCHITECTURE_REVIEW mục 2 đã thêm bảng ưu, nhược, giới hạn, chi phí; three 0.188.0 là bản có trên npm."
+    },
+    {
+      "text": "Điều chưa kiểm chứng được ghi rõ là chưa; giá có nguồn và ngày kiểm tra",
+      "met": true,
+      "evidence": "Giá NewNet đã bỏ; giá VPS ghi rõ lấy từ tìm kiếm; giới hạn iOS ghi chưa thử máy thật."
+    },
+    {
+      "text": "Bản đồ 0.2.0 giữ nguyên mục đã duyệt và map-check.mjs đạt",
+      "met": true,
+      "evidence": "map-check.mjs thoát 0."
+    },
+    {
+      "text": "Đủ 13 bài kiểm thử, đủ mục đồng bộ và bảo mật mà yêu cầu nêu; giao thức không mâu thuẫn hoặc thiếu để làm các kịch bản A đến F",
+      "met": false,
+      "evidence": "13 bài đủ. Còn thiếu mặt ghép phòng với HTTP, đường đưa cần điều khiển ảo ra ngoài Ui, và cửa giảng đường mặc định đóng mà giai đoạn 2 không mở được (mục 1-3 trong open_issues)."
+    }
+  ],
+  "test_results": [
+    {
+      "command": "node DOCS/design/map-check.mjs",
+      "exit_code": 0,
+      "summary": "ĐẠT"
+    },
+    {
+      "command": "node DOCS/design/capacity.mjs",
+      "exit_code": 0,
+      "summary": "32 draw call, số khác khớp tài liệu"
+    },
+    {
+      "command": "node scripts/check.mjs",
+      "exit_code": 0,
+      "summary": "Đạt 7/7 nhóm"
+    },
+    {
+      "command": "node encoding-benchmark.mjs (bản chép trong mktemp, thư viện có sẵn ở /tmp/lab)",
+      "exit_code": 0,
+      "summary": "1.659 byte, 256,3 / 633,4 / 1261,2"
+    },
+    {
+      "command": "tsc 7.1.2 --noEmit --strict --target esnext --module nodenext --lib esnext,dom --allowImportingTsExtensions protocol.ts world-schema.ts app-contract.ts",
+      "exit_code": 0,
+      "summary": "Qua kiểm tra kiểu"
+    }
+  ],
+  "open_issues": [
+    "[MỚI 1, nặng; phần còn lại của lỗi 1 và 5] design/app-contract.ts, T-0008, T-0009, T-0017: T-0008 'nhận phòng qua tham số theo app-contract.ts' nhưng file không có interface nào cho phòng, cũng không có chữ ký hàm tạo ứng dụng HTTP hay hàm cài phòng. Hệ quả: /api/session không biết userId đang bị mời ra (403), campus đầy (503); /api/voice-token không biết người đó đang trong phòng (409) hay bị tắt tiếng; /health không có số người. VoiceServer không có hàm trạng thái nên /health 'voice down' (T-0017) không làm được. Phòng chỉ nhận token, verify() trả {userId, role, name, jti}, nên không biết characterId và outfit người dùng đã chọn. API_SCHEMA mục 3 cũng không có claim jti. S01 và N01 sẽ tự chế hai kiểu, T-0017 chỉ được ghi server/index.ts, deploy/** nên không sửa được. Sửa: thêm RoomQuery {count, has, isMuted, isKicked}, createHttpApp(deps, room, voice), createRoom(deps, voice), VoiceServer.status(); đưa characterId, outfit vào JWT (hoặc quy định client gửi outfit ngay sau khi vào); thống nhất claim jti.",
+    "[MỚI 2, nặng] design/world-schema.ts ACTION_MAP toggle_door initial 'closed' + protocol.ts 'chưa ai chạm thì là trạng thái ban đầu' + T-0006 (cửa đóng thì cản), trong khi INTERACTION_SPEC mục 2 ghi trước giai đoạn 4 'cửa luôn mở' và không task nào cài điều đó. Làm đúng theo .ts thì hai cánh cửa luôn đóng, không ai vào được giảng đường, trái mục tiêu giai đoạn 2 và lúc đó chưa có lệnh mở. Sửa: initial 'open' cho tới giai đoạn 4, hoặc ghi vào T-0005/T-0009/T-0010 quy tắc coi cửa là mở (cả va chạm và hình).",
+    "[MỚI 3, nặng] design/app-contract.ts Ui, T-0013, T-0018: cần điều khiển ảo nằm trong src/ui nhưng Ui chỉ có typing, không có cách trả hướng đi {x, z, run} cho main.ts để gọi NetClient.frame(). Điện thoại không đi được. Sửa: thêm readonly move: {x, z, run} (hoặc onMove) vào Ui và nêu trong T-0013, T-0018."
+  ],
+  "verdict": "FAIL",
+  "recommendation": "Sửa 3 lỗi mới là đủ (lần sửa 2/2), đều là thêm vài dòng hợp đồng và phiếu. Góp ý nhỏ, không chặn: ObjectKind khai báo hai lần (protocol.ts và world-schema.ts); bảng INTERACTION ghi board chỉ 'use' còn ACTION_MAP có 'release', lab 'set (kèm value)' thiếu key; thứ tự kiểm tra bước 6 OCCUPIED cần loại trừ set/release/stand của người đang giữ; activity.id khi join là mã hoạt động hay mã kịch bản; server chạy kịch bản của D02 nhưng lãnh thổ D02 là src/scenarios; số 8 m của chế độ iOS chưa có trong VOICE; chưa giới hạn tần suất voiceState dù mỗi lần gửi lại cả danh sách; bong bóng chat và vòng sóng trên đầu chưa thuộc task nào ở giai đoạn 2; thêm việc chuẩn bị HTTPS cho M06 bước 2. Giá Vietserver, Hetzner, Oracle vẫn chưa được QA kiểm."
+}

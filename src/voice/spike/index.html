@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Thử voice - NGUYỄN SỸ HIỆP - ICTU</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:16px;color:#1d2530;background:#fff}button,select,input{font:inherit;padding:8px 12px;margin:4px 4px 4px 0}label{display:block;margin:8px 0}pre{background:#f3f5f8;padding:12px;white-space:pre-wrap}</style></head>
+<body><p><b>NGUYỄN SỸ HIỆP</b> - Trường Đại học Công nghệ Thông tin và Truyền thông (ICTU), Đại học Thái Nguyên</p><h1 style="font-size:22px">Thử voice và tiếng vọng</h1>
+<p>Mở trang này trên hai máy, chọn hai tên khác nhau và cùng một cách phát.</p>
+<label>Tên <select id="who"><option>A</option><option>B</option><option>C</option></select></label>
+<label>Cách phát <select id="mode"><option value="webaudio">1. Web Audio</option><option value="loopback">2. Nối vòng WebRTC</option><option value="element">3. Chỉ thẻ audio</option></select></label>
+<label>Khoảng cách tới người kia: <output id="dv">2</output> m<br><input id="d" type="range" min="1" max="16" step="0.5" value="2" style="width:100%"></label>
+<button id="go">Vào nghe</button><button id="mic" disabled>Bật micro</button><button id="out" disabled>Thoát</button><pre id="log"></pre>
+<script type="module" src="./spike.ts"></script></body></html>

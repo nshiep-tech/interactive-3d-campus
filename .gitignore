@@ -7,3 +7,6 @@ MASTER/STOP
 *.log
 .DS_Store
 Thumbs.db
+.local/
+.env
+!.env.example

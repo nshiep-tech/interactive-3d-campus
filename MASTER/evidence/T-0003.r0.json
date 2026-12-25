@@ -1,0 +1,142 @@
+{
+  "task_id": "T-0003",
+  "revision": 0,
+  "at": "2026-12-25T12:23:27+07:00",
+  "workspace": ".",
+  "passed": true,
+  "errors": [],
+  "warnings": [],
+  "files": [
+    {
+      "path": "assets/furniture/lecture-podium/build.mjs",
+      "bytes": 2812,
+      "sha256": "c94fd606919da96b3c9091aa40ecc3cf1a65bfe2919fbe382c7773c06bdb5a24"
+    },
+    {
+      "path": "assets/furniture/lecture-podium/lecture-podium.glb",
+      "bytes": 11580,
+      "sha256": "184315a258983f7c68143e90881ecb2a33f5f712a989c914949a0f6373acb41b",
+      "glb": {
+        "triangles": 96,
+        "meshes": 8,
+        "bbox": {
+          "min": [
+            -0.4,
+            0,
+            -0.293
+          ],
+          "max": [
+            0.4,
+            1.13,
+            0.29
+          ],
+          "size": [
+            0.8,
+            1.13,
+            0.583
+          ]
+        }
+      }
+    },
+    {
+      "path": "assets/furniture/lecture-podium/module.json",
+      "bytes": 316,
+      "sha256": "b8f3c10eebe14c653351ec113fc7c13262c71df589aa64da0c6d483c7bff0040",
+      "glb": {
+        "triangles": 96,
+        "meshes": 8,
+        "bbox": {
+          "min": [
+            -0.4,
+            0,
+            -0.293
+          ],
+          "max": [
+            0.4,
+            1.13,
+            0.29
+          ],
+          "size": [
+            0.8,
+            1.13,
+            0.583
+          ]
+        }
+      }
+    },
+    {
+      "path": "assets/furniture/whiteboard/build.mjs",
+      "bytes": 1489,
+      "sha256": "8a5f291503e3b0cbb50e5b4f8202d84e93eb20bdc8e8a753a1c190d53f960090"
+    },
+    {
+      "path": "assets/furniture/whiteboard/whiteboard.glb",
+      "bytes": 11444,
+      "sha256": "d445f752dabd47a90cb216d100de0f92ae2a4d00be2a3650d0c9eafe1ade5245",
+      "glb": {
+        "triangles": 96,
+        "meshes": 8,
+        "bbox": {
+          "min": [
+            -2,
+            0,
+            -0.03
+          ],
+          "max": [
+            2,
+            1.25,
+            0.03
+          ],
+          "size": [
+            4,
+            1.25,
+            0.06
+          ]
+        }
+      }
+    },
+    {
+      "path": "assets/furniture/whiteboard/module.json",
+      "bytes": 375,
+      "sha256": "c52ae7f0a0d5133fd8205de12f086273bc3a48ef1fbc196d8c497b186b45b56c",
+      "glb": {
+        "triangles": 96,
+        "meshes": 8,
+        "bbox": {
+          "min": [
+            -2,
+            0,
+            -0.03
+          ],
+          "max": [
+            2,
+            1.25,
+            0.03
+          ],
+          "size": [
+            4,
+            1.25,
+            0.06
+          ]
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "command": "node assets/furniture/lecture-podium/build.mjs",
+      "exit_code": 0,
+      "output_tail": "/home/claude/interactive-3d-campus/assets/furniture/lecture-podium/lecture-podium.glb: 11580 byte"
+    },
+    {
+      "command": "node assets/furniture/whiteboard/build.mjs",
+      "exit_code": 0,
+      "output_tail": "/home/claude/interactive-3d-campus/assets/furniture/whiteboard/whiteboard.glb: 11444 byte"
+    },
+    {
+      "command": "node scripts/check.mjs",
+      "exit_code": 0,
+      "output_tail": "ĐẠT  Cấu trúc thư mục\nĐẠT  JSON hợp lệ\nĐẠT  Agent và Skill\nĐẠT  Bản đồ campus\nĐẠT  Bảng nhiệm vụ\nĐẠT  Tài sản 3D\nĐẠT  Sổ tài sản và thế giới\nKết luận: đạt 7/7 nhóm"
+    }
+  ]
+}

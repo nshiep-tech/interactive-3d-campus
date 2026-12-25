@@ -1,0 +1,140 @@
+{
+  "task_id": "T-0004",
+  "revision": 0,
+  "at": "2026-12-25T12:36:21+07:00",
+  "workspace": ".",
+  "passed": true,
+  "errors": [],
+  "warnings": [
+    "File đổi ngoài phạm vi task: .claude/agents/master.md, campus/ownership.json, scripts/campus.mjs, scripts/test/system.test.mjs, .claude/agents/n01-network.md, .claude/agents/s01-backend.md, .claude/agents/u01-ux.md, .claude/agents/v01-voice.md"
+  ],
+  "files": [
+    {
+      "path": "DOCS/WORLD_SPEC.md",
+      "bytes": 3049,
+      "sha256": "c2ea61deda2a2e40ac7e7c2adfb0c19c4ceb92cf31c8404c22ca9cf1061cd4e8"
+    },
+    {
+      "path": "DOCS/CAMPUS_MAP.md",
+      "bytes": 3056,
+      "sha256": "5040af0f75d7ae0d78fbe85b20ea9fa482133ccb7476e485467a9fbba1f365fd"
+    },
+    {
+      "path": "DOCS/MULTIPLAYER_ARCHITECTURE.md",
+      "bytes": 5582,
+      "sha256": "eb9f695c1fe836ca5483a7d1374714736bb5b5889468a26fee4905412489c5b6"
+    },
+    {
+      "path": "DOCS/VOICE_ARCHITECTURE.md",
+      "bytes": 7439,
+      "sha256": "5746b56424c2fa6ea90aa946e105719b333532873d7c96570344ed3435bf349f"
+    },
+    {
+      "path": "DOCS/CHARACTER_SYSTEM.md",
+      "bytes": 3828,
+      "sha256": "bb012d2e5d0e9a2b0893328127801a89dcaeade0c8409da205965baf1d3d35bd"
+    },
+    {
+      "path": "DOCS/INTERACTION_SPEC.md",
+      "bytes": 4481,
+      "sha256": "65f76c50a083ae6263d5d4b455b35f1950669776d356d8e5ad752c87aa7836a5"
+    },
+    {
+      "path": "DOCS/NETWORK_PROTOCOL.md",
+      "bytes": 3616,
+      "sha256": "025da8dcdf6834d03eef2f6007b339ffe9a55182dfe56c2eb37d01a21f9a7ddd"
+    },
+    {
+      "path": "DOCS/API_SCHEMA.md",
+      "bytes": 2395,
+      "sha256": "855a005b77a2d2ada855a144572b2496b1289c083d714093c839ed607818b4bc"
+    },
+    {
+      "path": "DOCS/SECURITY_SPEC.md",
+      "bytes": 2974,
+      "sha256": "94db132710e9c70705aaade32480959fe18bdd2006e247a8a9635067afab1329"
+    },
+    {
+      "path": "DOCS/UI_UX_SPEC.md",
+      "bytes": 3695,
+      "sha256": "65abb0d5b53cb09256960696a31012d5c05a09998f69da750a084178c29bae5e"
+    },
+    {
+      "path": "DOCS/TEST_PLAN.md",
+      "bytes": 3390,
+      "sha256": "9e65251d1020423fcce2bd73b41fe22cb7d00ff38301dcef0e3162d4750e16dc"
+    },
+    {
+      "path": "DOCS/DEPLOYMENT_PLAN.md",
+      "bytes": 3354,
+      "sha256": "04d8b13bf2d23d4799385feb2611a92a4ea21525a69a81caecba0dfff20611b7"
+    },
+    {
+      "path": "DOCS/COST_ESTIMATION.md",
+      "bytes": 3593,
+      "sha256": "9ad65c496bcba6f10c2fa4923e609722fda7ae1a7f280ac2de99c91714fb3e23"
+    },
+    {
+      "path": "DOCS/DEVELOPMENT_ROADMAP.md",
+      "bytes": 4357,
+      "sha256": "bb1906374ccf6dc4a2ad0064b24bf50591f34f7a936c187c159c557c7748f5ac"
+    },
+    {
+      "path": "DOCS/MASTER_ARCHITECTURE_REVIEW.md",
+      "bytes": 5889,
+      "sha256": "8bd9e954490c369a3f8c83baca733654f1a96991f6b703d276d3526bbfce9ed8"
+    },
+    {
+      "path": "DOCS/DIAGRAMS.md",
+      "bytes": 3130,
+      "sha256": "b4e366374ef5ddac5fc6d3ddd8440c0c385f01eaa78c0a49dbdf61f3144fc4dc"
+    },
+    {
+      "path": "DOCS/design/campus-map.svg",
+      "bytes": 4920,
+      "sha256": "bb5e93e284cbe2339ee9bd4f2ac0ee5bf0d15616a1eca009689a2fc29191b560"
+    },
+    {
+      "path": "DOCS/design/capacity.mjs",
+      "bytes": 2510,
+      "sha256": "cbe65fc638fab479dc6c589c13a69850b50531a7dee1fcd8502cc824567d9468"
+    },
+    {
+      "path": "DOCS/design/encoding-benchmark.mjs",
+      "bytes": 2378,
+      "sha256": "9de84c634f5feb4ebf83db006319a137127a275cbafeb3d6cd92f0d2775f5550"
+    },
+    {
+      "path": "DOCS/design/map-check.mjs",
+      "bytes": 5880,
+      "sha256": "74e9153a1065b455952963e32a34294e47f9fe26b52080331f1f473535d72e1d"
+    },
+    {
+      "path": "DOCS/design/protocol.ts",
+      "bytes": 8250,
+      "sha256": "9e1f91405e18253af030f86cc7bb6a68135d3d7c592a3ebd23cb8023e71459cd"
+    },
+    {
+      "path": "campus/proposals/campus-map-0.2.0.json",
+      "bytes": 7246,
+      "sha256": "474fde604c12e4cceabeb5bb6a1a37c52d2839a2d76718885308be0df354a46b"
+    }
+  ],
+  "tests": [
+    {
+      "command": "node DOCS/design/map-check.mjs",
+      "exit_code": 0,
+      "output_tail": "Giảng đường: 138 m từ cổng, đi bộ 99 giây, chạy 43 giây\nKhu sự kiện: 42 m từ cổng, đi bộ 30 giây, chạy 13 giây\nThư viện: 142 m từ cổng, đi bộ 101 giây, chạy 44 giây\nKhu sinh hoạt: 142 m từ cổng, đi bộ 101 giây, chạy 44 giây\nNhà phòng học: 208 m từ cổng, đi bộ 148 giây, chạy 65 giây\nNhà thí nghiệm: 208 m từ cổng, đi bộ 148 giây, chạy 65 giây\nĐẠT: giữ nguyên phần đã duyệt, không chồng lấn, mọi nơi đều có đường tới"
+    },
+    {
+      "command": "node DOCS/design/capacity.mjs",
+      "exit_code": 0,
+      "output_tail": " '50 người, nghe tối đa 8'                          │ 585.6                 │ 29.3           │\n│ 4       │ '100 người, nghe tối đa 8'                         │ 585.6                 │ 58.6           │\n└─────────┴────────────────────────────────────────────────────┴───────────────────────┴────────────────┘\nFull mesh 20 người: mỗi máy phải GỬI 19 luồng = 1.39 Mbps và mã hóa 19 lần; SFU chỉ gửi 1 luồng = 73.2 kbps.\n\nLƯU LƯỢNG THÁNG: 20 người x 2 giờ x 22 ngày = 880 giờ-người. Trạng thái 20.4 GB, voice (nghe trung bình 2 người) 58 GB.\nGói miễn phí LiveKit Cloud 5.000 phút-người = 83.3 giờ-người = 4.2 giờ mỗi tháng cho 20 người.\n\nNHÂN VẬT: 20 x 37.451 tam giác (linh.glb) = 749020; 20 x 14 mesh = 280 draw call. Theo LOD đề xuất: 4 x 15.000 + 8 x 5.000 + 8 x 1.200 = 109600 tam giác, 40 draw call."
+    },
+    {
+      "command": "node scripts/check.mjs",
+      "exit_code": 0,
+      "output_tail": "ĐẠT  Cấu trúc thư mục\nĐẠT  JSON hợp lệ\nĐẠT  Agent và Skill\nĐẠT  Bản đồ campus\nĐẠT  Bảng nhiệm vụ\nĐẠT  Tài sản 3D\nĐẠT  Sổ tài sản và thế giới\nKết luận: đạt 7/7 nhóm"
+    }
+  ]
+}

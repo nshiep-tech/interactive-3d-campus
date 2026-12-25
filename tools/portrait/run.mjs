@@ -1,0 +1,5 @@
+#!/usr/bin/env node
+/** Vẽ ảnh đại diện nhân vật cho màn hình vào: node tools/portrait/run.mjs */
+import fs from 'node:fs'; import path from 'node:path'; import { chromium } from 'playwright'; import { createServer } from 'vite'; import { chromiumPath } from '../../scripts/lib/browser.mjs';
+const root = path.resolve(import.meta.dirname, '../..'), v = await createServer({ root, logLevel: 'error', server: { port: 5190, hmr: false } }); await v.listen(); const b = await chromium.launch({ executablePath: chromiumPath(), args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage(); p.on('pageerror', (e) => console.error(e.message)); await p.goto('http://127.0.0.1:5190/tools/portrait/index.html'); await p.waitForFunction(() => window.portrait, null, { timeout: 60000 });
+fs.mkdirSync(path.join(root, 'public/characters'), { recursive: true }); for (const id of ['nam-1', 'nu-1']) { const d = await p.evaluate((i) => window.portrait(i), id); fs.writeFileSync(path.join(root, `public/characters/${id}.webp`), Buffer.from(d.split(',')[1], 'base64')); console.log(id, d.length); } await b.close(); await v.close();

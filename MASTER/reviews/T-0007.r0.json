@@ -1,0 +1,59 @@
+{
+  "task_id": "T-0007",
+  "revision": 0,
+  "reviewer": "e02-qa",
+  "completed": [
+    "nam-1 và nu-1: GLB 3 LOD, 9 clip, module.json, LICENSE.txt, build.py (chung, ở nam-1)"
+  ],
+  "output_files": [
+    "assets/characters/nam-1/base",
+    "assets/characters/nu-1/base"
+  ],
+  "criteria": [
+    {
+      "text": "Mỗi nhân vật có đủ 9 clip đúng tên, clip Walk và Run đứng tại chỗ, tốc độ gốc ghi trong module.json",
+      "met": true,
+      "evidence": "Idle, Walk, Run, SitDown, Sit, StandUp, Wave, Talk, Look ở cả hai; hông không trôi ngang ở Walk/Run. speed_mps: nam 1,012/2,416, nữ 1,214/2,272, khớp quãng đường FBX nguồn chia thời gian."
+    },
+    {
+      "text": "Có từ 3 mức LOD, mức cao nhất không quá 15.000 tam giác, mức thấp không quá 1.200; file không quá 2,5 MB",
+      "met": true,
+      "evidence": "nam 7364/3000/999, 1.404.452 byte; nữ 8288/2999/1000, 1.599.844 byte."
+    },
+    {
+      "text": "Đứng thẳng, chân chạm y = 0, cao 1,55 đến 1,95 m, mặt về +Z",
+      "met": true,
+      "evidence": "Tư thế nghỉ: y min -0,001 và 0; cao 1,826 và 1,736; mũi và ngón chân ở +Z, đùi phải ở -X. Ảnh dựng bằng three + Chromium xác nhận. Walk lún tối đa 2,3 cm."
+    },
+    {
+      "text": "module.json ghi MIT Microsoft Rocketbox, commit nguồn; có file thông báo giấy phép; node scripts/check.mjs đạt",
+      "met": true,
+      "evidence": "license MIT, commit 0943055db6ec570bcef9f2c8b41c9e5467c808f9, LICENSE.txt ở cả hai; check.mjs 7/7. Không đối chiếu commit với GitHub."
+    }
+  ],
+  "test_results": [
+    {
+      "command": "node scripts/check.mjs",
+      "exit_code": 0,
+      "summary": "đạt 7/7; cảnh báo EXT_texture_webp, nu-1 có 12 tam giác suy biến"
+    },
+    {
+      "command": "dựng GLB bằng three + Chromium, đo 9 clip và chụp ảnh",
+      "exit_code": 0,
+      "summary": "Số đo ở criteria và open_issues"
+    },
+    {
+      "command": "so FBX nguồn /tmp/rbx/an với GLB (SitDown, StandUp, Run)",
+      "exit_code": 0,
+      "summary": "Phép đo chạy xong, phát hiện hai lỗi chuyển động"
+    }
+  ],
+  "open_issues": [
+    "CHẶN: SitDown/StandUp mất dịch chuyển ngang của hông, chân trượt. Nguồn: hông lùi 0,46 m (nữ 0,45), ngón chân gần như đứng yên. GLB: hông luôn z=0, ngón chân nam trượt z 0,12->0,55 m (nữ 0,10->0,46; phải 0,10->0,60), StandUp trượt ngược lại. module.json không ghi độ bù nên runtime không tự sửa được.",
+    "Run cụt một khung: nguồn 23 khung (nữ 25), khung cuối trùng khung đầu; GLB dài 0,733 s (nữ 0,8) thay vì 0,767 (0,833), khớp vòng lặp lệch 11-12 cm, giật mỗi vòng. Nguyên nhân: STEP=2 bỏ khung cuối khi số khung lẻ.",
+    "Nhẹ: mỗi LOD có 3 vật liệu/primitive và 5 ảnh, trong khi CHARACTER_SYSTEM dự tính 1-2 mesh, một atlas (20 người: 60 draw call thay vì 32).",
+    "Nhẹ: build.py chỉ nằm ở nam-1 (dựng được cả hai theo tham số), gọi npx @gltf-transform/cli@4 không khóa bản. three đổi tên xương \"Bip01 Head\" thành \"Bip01_Head\": runtime phải đổi theo khi dùng head_bone. Không dựng lại từ nguồn."
+  ],
+  "verdict": "FAIL",
+  "recommendation": "Trả a01-character: cả 4 tiêu chí của phiếu đạt nhưng SitDown/StandUp dùng sai. Giữ chuyển động ngang của hông sao cho chân đứng yên và Sit đặt hông đúng điểm ghế (dời cả clip theo độ lệch cuối), hoặc ghi độ bù vào module.json; lấy mẫu gồm cả khung cuối cho Run."
+}

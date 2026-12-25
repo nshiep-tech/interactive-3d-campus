@@ -4,11 +4,16 @@ NGUYỄN SỸ HIỆP - Trường Đại học Công nghệ Thông tin và Truy�
 
 Hệ thống nhiều Agent để xây campus đại học 3D. Anh chỉ nói chuyện với MASTER, MASTER tự chia việc, gọi chuyên gia, cho kiểm tra độc lập và tích hợp.
 
+## Xem campus
+
+- Chạy trên một máy: `deploy/CHAY_THU.md`
+- Đưa lên mạng miễn phí: `deploy/MIEN_PHI.md`
+
 ## Cần có
 
 - Claude Code (đã kiểm thử với 2.1.358), đăng nhập bằng gói đang dùng
 - Git (trên Windows cài Git for Windows, có kèm Git Bash). Đặt tên một lần: `git config --global user.name "..."` và `git config --global user.email "..."`
-- Node.js 20 trở lên
+- Node.js 20 trở lên; từ giai đoạn 2 cần 22.18 trở lên để chạy thẳng file .ts
 
 ## Bắt đầu
 

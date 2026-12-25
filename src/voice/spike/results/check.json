@@ -1,0 +1,86 @@
+{
+ "at_gmt7": "2026-12-25T14:29:13.291+07:00",
+ "node": "v22.24.0",
+ "results": [
+  {
+   "name": "Hai trình duyệt nghe nhau, cách webaudio",
+   "ok": true,
+   "detail": "có tiếng hai chiều"
+  },
+  {
+   "name": "Hai trình duyệt nghe nhau, cách loopback",
+   "ok": true,
+   "detail": "có tiếng hai chiều"
+  },
+  {
+   "name": "Hai trình duyệt nghe nhau, cách element",
+   "ok": true,
+   "detail": "có tiếng hai chiều"
+  },
+  {
+   "name": "Không xin micro trước khi bấm",
+   "ok": true,
+   "detail": "số lần gọi getUserMedia khi vào: 0,0,0,0,0,0,0,0,0"
+  },
+  {
+   "name": "Người thứ ba ngoài danh sách không nhận luồng, kể cả luồng đầu tiên",
+   "ok": true,
+   "detail": "B nhận A: true; C nhận: []"
+  },
+  {
+   "name": "Thêm vào danh sách thì nghe được, không phải làm gì thêm",
+   "ok": true,
+   "detail": "C nhận A"
+  },
+  {
+   "name": "Bỏ khỏi danh sách thì mất luồng",
+   "ok": true,
+   "detail": "C hết nhận A"
+  },
+  {
+   "name": "Âm lượng theo khoảng cách khớp công thức trong 10%",
+   "ok": true,
+   "detail": "5 m: 0.385 (tính 0.400); 10 m: 0.200 (tính 0.200); 12 m: 0.103 (tính 0.108); 15 m: 0.0000"
+  },
+  {
+   "name": "Khác vùng âm học còn 0,15",
+   "ok": true,
+   "detail": "0.148"
+  },
+  {
+   "name": "Xa hơn 22 m thì hủy đăng ký",
+   "ok": true,
+   "detail": "B hết nhận A"
+  },
+  {
+   "name": "Giữ phím mới có tiếng, thả phím im dưới 300 ms",
+   "ok": true,
+   "detail": "chưa giữ 0.0000, đang giữ 0.2374, im sau 84 ms"
+  },
+  {
+   "name": "Server bỏ quyền phát thì mất tiếng",
+   "ok": true,
+   "detail": "B hết nhận A"
+  },
+  {
+   "name": "Trả quyền thì tự phát lại",
+   "ok": true,
+   "detail": "B nhận lại A"
+  },
+  {
+   "name": "LiveKit chết rồi sống lại: tự nối, nghe lại được",
+   "ok": true,
+   "detail": "14 giây; status online: true"
+  },
+  {
+   "name": "Tắt micro thì dừng hẳn",
+   "ok": true,
+   "detail": "voiceState 0"
+  },
+  {
+   "name": "Không có lỗi JavaScript",
+   "ok": true,
+   "detail": "không"
+  }
+ ]
+}

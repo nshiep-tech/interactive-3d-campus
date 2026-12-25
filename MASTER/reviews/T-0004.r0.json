@@ -1,0 +1,118 @@
+{
+  "task_id": "T-0004",
+  "revision": 0,
+  "reviewer": "e02-qa",
+  "completed": [
+    "15 tài liệu, sơ đồ, protocol.ts, ba script kiểm chứng, bản đồ đề xuất 0.2.0"
+  ],
+  "output_files": [
+    "DOCS/WORLD_SPEC.md",
+    "DOCS/CAMPUS_MAP.md",
+    "DOCS/MULTIPLAYER_ARCHITECTURE.md",
+    "DOCS/VOICE_ARCHITECTURE.md",
+    "DOCS/CHARACTER_SYSTEM.md",
+    "DOCS/INTERACTION_SPEC.md",
+    "DOCS/NETWORK_PROTOCOL.md",
+    "DOCS/API_SCHEMA.md",
+    "DOCS/SECURITY_SPEC.md",
+    "DOCS/UI_UX_SPEC.md",
+    "DOCS/TEST_PLAN.md",
+    "DOCS/DEPLOYMENT_PLAN.md",
+    "DOCS/COST_ESTIMATION.md",
+    "DOCS/DEVELOPMENT_ROADMAP.md",
+    "DOCS/MASTER_ARCHITECTURE_REVIEW.md",
+    "DOCS/DIAGRAMS.md",
+    "DOCS/design/protocol.ts",
+    "campus/proposals/campus-map-0.2.0.json"
+  ],
+  "criteria": [
+    {
+      "text": "Đủ 15 tài liệu yêu cầu và sơ đồ hệ thống, dữ liệu, voice, tương tác",
+      "met": true,
+      "evidence": "Đọc đủ 15 tài liệu trong DOCS và DIAGRAMS.md mục 1 đến 4 (hệ thống, dữ liệu di chuyển, voice, tương tác), thêm mục 5 vòng đời."
+    },
+    {
+      "text": "Mọi con số trong tài liệu khớp với DOCS/design/protocol.ts, capacity.mjs và khớp nhau giữa các tài liệu",
+      "met": false,
+      "evidence": "Khớp: 41/52 kbps, 1,0/5,6/21,3 Mbps, 73,2 kbps, 2,9/11,7/29,3/58,6 Mbps, 20,4/58 GB, bảng voiceGain, 3,7 m/s, 1.859 byte (chạy lại benchmark), 138/142/208 m. Sai: draw call LOD 40 (đúng 32), outfit 3 màu hay 4 màu, giá VPS."
+    },
+    {
+      "text": "Mỗi lựa chọn công nghệ có lý do, ưu, nhược, chi phí hoặc giấy phép, giới hạn, phương án thay thế",
+      "met": false,
+      "evidence": "Chỉ Colyseus và LiveKit có so sánh. Three.js, Vite, Web Audio, GitHub Pages, Caddy không có ưu, nhược, giới hạn (MASTER_ARCHITECTURE_REVIEW mục 2 chỉ có lý do ngắn và phương án thay thế)."
+    },
+    {
+      "text": "Điều chưa kiểm chứng được ghi rõ là chưa; giá có nguồn và ngày kiểm tra",
+      "met": false,
+      "evidence": "Có nguồn và ngày. Nhưng giá NewNet 254.000/289.000 không thấy ở URL đã dẫn (tải 2 lần); phương án lùi tiếng vọng số 3 được viết như chạy được trên iPhone."
+    },
+    {
+      "text": "Bản đồ 0.2.0 giữ nguyên mục đã duyệt và map-check.mjs đạt",
+      "met": true,
+      "evidence": "node DOCS/design/map-check.mjs thoát 0; zones, connectors k1-k5, building_pads cũ giống bản 0.1.0."
+    },
+    {
+      "text": "Đủ 13 bài kiểm thử, đủ mục đồng bộ và bảo mật mà yêu cầu nêu; giao thức không mâu thuẫn hoặc thiếu để làm các kịch bản A đến F",
+      "met": false,
+      "evidence": "Đủ M01-M13 và đủ đầu mục đồng bộ, bảo mật. Giao thức thiếu định danh người nhận, tham số núm thiết bị, phản hồi lỗi cho social/chat; thứ tự task không chạy được (xem open_issues)."
+    }
+  ],
+  "test_results": [
+    {
+      "command": "node DOCS/design/map-check.mjs",
+      "exit_code": 0,
+      "summary": "ĐẠT"
+    },
+    {
+      "command": "node DOCS/design/capacity.mjs",
+      "exit_code": 0,
+      "summary": "Số in ra khớp tài liệu, trừ cách tính draw call LOD"
+    },
+    {
+      "command": "node scripts/check.mjs",
+      "exit_code": 0,
+      "summary": "Đạt 7/7 nhóm"
+    },
+    {
+      "command": "node encoding-benchmark.mjs (bản chép trong mktemp, @colyseus/schema 5.0.53 có sẵn ở /tmp/lab)",
+      "exit_code": 0,
+      "summary": "1.859 byte, 256,3 / 633,4 / 1261,2 byte"
+    },
+    {
+      "command": "tsc 7.1.2 --noEmit --strict --target esnext --module nodenext protocol.ts",
+      "exit_code": 0,
+      "summary": "Qua kiểm tra kiểu"
+    },
+    {
+      "command": "node g.mjs (gọi voiceGain từ protocol.ts, trong mktemp)",
+      "exit_code": 0,
+      "summary": "Bảng âm lượng mục 5 khớp; 15 m bằng 0"
+    }
+  ],
+  "open_issues": [
+    "[Nặng 1] MASTER/TASK_BOARD.json T-0008..T-0014, DEVELOPMENT_ROADMAP mục 3: không task nào sau T-0010 được sửa src/main.ts hay server/index.ts (T-0010), và không task nào ghép phòng/token vào server. T-0008 phải 'khởi động phòng do N01 cung cấp' khi server/rooms (T-0009, phụ thuộc T-0008) chưa có: vòng tròn. T-0011 (src/net), T-0012 (src/voice, server/voice: route /api/voice-token), T-0013 (src/ui) không gắn được vào ứng dụng, nên T-0014 không thể đạt. T-0013 cũng không phụ thuộc T-0011/T-0012 và không có giao diện hàm nào được định nghĩa. Sửa: thêm task tích hợp (E01 cho src/main.ts, S01 cho server/index.ts) sau T-0009/0011/0012/0013, trước T-0014; định nghĩa trước interface của net, voice, ui.",
+    "[Nặng 2] T-0014 và TEST_PLAN mục 1, 3: cần Playwright, nhưng A-003 và MASTER_ARCHITECTURE_REVIEW mục 7 không liệt kê, T-0015 'không thêm gói khác', T-0014 chỉ ghi tests/**. Cũng thiếu @types/node. Không task nào được giao tải LiveKit server mà T-0016/T-0012 cần. Sửa: thêm playwright (kèm trình duyệt), @types/node vào A-003 và T-0015; ghi rõ task tải LiveKit.",
+    "[Nặng 3] DEVELOPMENT_ROADMAP mục 1 và 4, TEST_PLAN M10/M11/M12: ghế và Interaction Engine ở giai đoạn 4 (INTERACTION_SPEC mục 2 lại ghi seat là 'Đầu tiên'), nhưng cổng giai đoạn 2 đòi M11 'ghế được trả', cổng giai đoạn 3 đòi M10 'về đúng ghế' và M12 200 lần bấm cùng ghế. Không qua được cổng. Sửa: đưa seat tối thiểu (server + client) vào giai đoạn 3 và bỏ phần ghế khỏi M11 ở giai đoạn 2.",
+    "[Nặng 4] protocol.ts ClientMessages (emote.to, chat.to, social.to, hostAction.target, block.userId), ServerMessages (from, with, listeners), VOICE_ARCHITECTURE: không nói các trường này là userId hay sessionId (players đánh khóa theo sessionId), và identity trong token LiveKit là gì. N01, V01, U01 sẽ làm lệch nhau; setTrackSubscriptionPermissions cần đúng identity. Sửa: quy định một loại id cho mọi message và identity LiveKit = id đó.",
+    "[Nặng 5] protocol.ts HttpApi, API_SCHEMA mục 1, 2, 5: POST /api/session không nhận userId hay token cũ, nên 'giữ userId trong trình duyệt để dùng lại', 'thẻ mới thay thẻ cũ' và giữ userId khi nâng tài khoản không làm được; 'khách mời ra không vào lại 10 phút' bị vượt bằng cách xin phiên mới. Cũng không có trường mã host (chỉ có accessCode), nên không có cách cấp role host. Sửa: thêm previousToken (đã ký) và hostCode (hoặc quy định accessCode thứ hai); nêu cách chặn theo IP/thiết bị và giới hạn của nó.",
+    "[Nặng 6] protocol.ts interact, INTERACTION_SPEC mục 2: thiết bị lab có nhiều núm/công tắc (ObjectState.values là Record) nhưng message chỉ có value: number, không có khóa. Không chỉnh được núm nào (kịch bản F). Sửa: thêm key?: string và khai báo key trong dữ liệu vật thể.",
+    "[Nặng 7] protocol.ts ServerMessages, NETWORK_PROTOCOL mục 4 và 5: social có reqId nhưng không message trả nào mang reqId (socialUpdate, notice đều không), trái quy tắc 'không trả lời sau 3 giây thì báo lỗi'; không báo được TOO_FAR, NOT_FOUND, nhóm đầy, RATE_LIMIT cho social, emote.to, chat riêng. Tin chat trả lại người gửi không có 'to' nên không biết thuộc cuộc riêng nào (kịch bản D, E). Sửa: thêm socialResult {reqId, ok, code}, chat.to, mã FULL.",
+    "[Nặng 8] WORLD_SPEC mục 2, campus-map-0.2.0 acoustic_zones: chỉ có tên vùng 0-5, không có hình hộp/đa giác nào xác định người đang ở vùng nào (nền nhà 60 x 30 m lớn hơn nhà 18,6 x 16,6 m). T-0009 ('cùng vùng') và voiceGain không làm được. protocol.ts còn ghi 'hai phòng khác nhau' trong khi WORLD_SPEC gán mỗi tòa một số. Bản 0.2.0 (A-004) cũng không phải điều kiện của task nào. Sửa: khai báo acousticVolumes trong module.json (giao T-0006) hoặc trong bản đồ, chốt theo tòa hay theo phòng.",
+    "[Nặng 9] T-0005 và T-0006: định dạng colliders/floors (WORLD_SPEC mục 4) không được định nghĩa, hai task không phụ thuộc nhau, hai Agent tự chế hai định dạng. Sửa: ghi kiểu TypeScript Collider/Floor (kể cả hệ tọa độ cục bộ, cửa) vào protocol.ts hoặc WORLD_SPEC trước hai task.",
+    "[Nặng 10] CHARACTER_SYSTEM mục 2 (bảng LOD), capacity.mjs dòng cuối: 4 x 2 + 8 x 2 + 8 x 1 = 32 draw call, tài liệu và script ghi 40 (script tính 20 x 2). Sửa: 32, script tính từ bảng LOD.",
+    "[Nặng 11] COST_ESTIMATION mục 3: URL newnet.vn/cloud-vps không có gói 'NewNet Pro' và không có số 254.000 hay 289.000; 2 vCPU/4 GB thấy được là Cloud EPYC 3 470.000 đồng/tháng (QA tải 2 lần ngày 25/12/2026 qua WebFetch, bản lưu; cần mở lại bằng trình duyệt). Ngoài ra 254.000 là giá trả 12 tháng nhưng mục 3 đề xuất 'thuê theo tháng'. Khoảng 254.000-420.000 lặp ở MASTER_ARCHITECTURE_REVIEW mục 2. Vietserver QA không tải được. Sửa: kiểm lại, ghi đúng gói, URL, giá theo tháng.",
+    "[Nặng 12] VOICE_ARCHITECTURE mục 7 phương án 3: Safari iPhone không cho đặt HTMLMediaElement.volume (giới hạn Apple nêu trong tài liệu; QA chưa thử máy thật), nên 'chỉ chỉnh to nhỏ bằng thẻ audio' không giảm được âm theo khoảng cách trên iPhone. Sửa: ghi giới hạn, phương án lùi riêng cho iOS (vd bật/tắt đăng ký theo tầm, hoặc giữ GainNode qua nối vòng).",
+    "[Nặng 13] SECURITY_SPEC mục 2, VOICE_ARCHITECTURE mục 4: (a) LiveKit mặc định cho mọi người đăng ký; không quy định gọi setTrackSubscriptionPermissions(false, []) trước khi phát luồng đầu, nên có khe nghe lén; (b) kick/mute của host và rời campus không quy định state server gọi removeParticipant/updateParticipant, người bị mời ra vẫn ở trong phòng voice (token hết hạn không ngắt kết nối), và voice-token phải từ chối quyền phát khi đang bị mute; (c) không quy định gửi lại voiceAudience sau khi LiveKit nối (lại) nếu danh sách không đổi.",
+    "[Nặng 14] TEST_PLAN M04/M05/M12 với SECURITY_SPEC/API_SCHEMA '10 phiên/phút/IP': 20 client trong 30 giây từ một máy tạo tải bị 429 từ phiên thứ 11. Sửa: danh sách IP được nới, cấu hình bằng biến môi trường, ghi vào T-0008 và cách chạy M04.",
+    "[Vừa 15] SECURITY_SPEC mục 5: tường lửa 'chỉ mở 443, 80, 7881/TCP, 7882/UDP' chặn luôn SSH (cổng 22) mà cùng mục và DEPLOYMENT mục 5 cần; làm theo sẽ tự khóa khỏi VPS. Sửa: thêm SSH (giới hạn IP nếu được).",
+    "[Vừa 16] COST_ESTIMATION mục 3 'giai đoạn 2 không tốn tiền' với cổng giai đoạn 2 M06 (2 máy thật) và T-0016 (Safari iPhone): máy khác ngoài localhost cần HTTPS (DEPLOYMENT A2/A3), tức tên miền 50.000 đồng hoặc LiveKit Cloud + tunnel; không task nào chuẩn bị việc này. Sửa: nêu trong A-003 và thêm vào T-0016.",
+    "[Vừa 17] T-0010 phải chạy dưới đường dẫn con GitHub Pages và phục vụ campus/, assets/, MASTER/ASSET_REGISTRY.json nhưng không được ghi vite.config.ts hay public/**. Sửa: thêm vào output_files của T-0010 hoặc yêu cầu ở T-0015.",
+    "[Vừa 18] T-0005, T-0007, T-0010 cần sao chép từ AI 3D Character Studio nhưng phiếu và CHARACTER_SYSTEM chỉ ghi tên và commit 1eb76ad, không ghi repository hay đường dẫn (bản QA thấy chỉ nằm ở /tmp/studio, sẽ mất). Sửa: ghi URL repository và đường dẫn file nguồn.",
+    "[Vừa 19] Yêu cầu mục 5: UI_UX_SPEC thiếu Interaction panel (chỉ có gợi ý 'E: Ngồi xuống'); không thiết kế màn hình dùng máy tính, thiết bị lab, nội dung biển (nguồn dữ liệu biển cũng không có). Yêu cầu E 'cùng tham gia hoạt động' chỉ có một ví dụ, không có message hay trạng thái hoạt động, không nói kịch bản D02 chạy ở máy nào và đồng bộ ra sao. INTERACTION_SPEC: door dùng open/close còn module.json khai toggle_door, ghế khai toggle_seat còn đặc tả sit/stand, chưa có quy tắc ánh xạ sang ObjectKind.",
+    "[Vừa 20] DIAGRAMS mục 3: server gửi cho Bình 'An đang ở gần', protocol.ts không có message đó (chỉ voiceAudience gửi cho người nói). Sửa: ghi rõ client người nghe tự tính từ vị trí.",
+    "[Vừa 21] VOICE/CHARACTER/API: outfit là '4 màu' (API_SCHEMA mục 2) nhưng CHARACTER_SYSTEM mục 3 chỉ nêu áo, quần/váy, tóc (3). Sửa: nêu màu thứ tư hoặc đổi thành 3.",
+    "[Vừa 22] Công nghệ Three.js, Vite, Web Audio, GitHub Pages, Caddy thiếu ưu, nhược, giới hạn theo yêu cầu mục 13. Sửa: thêm một bảng."
+  ],
+  "verdict": "FAIL",
+  "recommendation": "Trả lại M00 sửa revision 1: ưu tiên lỗi 1-9 (kế hoạch task và giao thức), rồi số liệu và bảo mật. Góp ý nhỏ: đưa vào protocol.ts các số đang nằm ngoài (chat ở gần 15 m, trả vật thể 5 m, hết hạn yêu cầu 3 s, 20 message sai/10 s, 10 phiên/phút); giới hạn tần suất cho social, outfit, block, voice-token; nói rõ expectRev khi vật thể trở về mặc định bị xóa khỏi objects; tên miền '80.000' chưa có nguồn; push-to-talk nên mute/unmute thay vì hủy phát luồng. Chưa kiểm: giá Vietserver, Hetzner, Oracle, các API LiveKit/Colyseus nêu trong tài liệu."
+}
