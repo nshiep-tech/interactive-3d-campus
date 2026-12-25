@@ -1,0 +1,13 @@
+{
+  "id": "lecture-podium",
+  "name": "Bục giảng",
+  "version": "0.1.0",
+  "owner": "c01-furniture",
+  "category": "furniture",
+  "unit": "m",
+  "size_m": [0.8, 1.13, 0.583],
+  "glb": "lecture-podium.glb",
+  "interactive_nodes": [],
+  "license": "CC0-1.0",
+  "source": "Tự tạo bằng tools/glb-writer.mjs"
+}

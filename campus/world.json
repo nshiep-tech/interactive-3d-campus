@@ -1,1 +1,1799 @@
-{ "schema_version": 1, "version": "0.1.0", "instances": [] }
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "instances": [
+    {
+      "id": "lecture-hall",
+      "module": "lecture-hall",
+      "position": [
+        0,
+        0,
+        -70
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h1_01",
+      "module": "lecture-chair",
+      "position": [
+        -6.4,
+        0.02,
+        -68
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h1_02",
+      "module": "lecture-chair",
+      "position": [
+        -5.8,
+        0.02,
+        -68
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h1_03",
+      "module": "lecture-chair",
+      "position": [
+        -5.2,
+        0.02,
+        -68
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h1_04",
+      "module": "lecture-chair",
+      "position": [
+        -4.6,
+        0.02,
+        -68
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h1_05",
+      "module": "lecture-chair",
+      "position": [
+        -4,
+        0.02,
+        -68
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h1_06",
+      "module": "lecture-chair",
+      "position": [
+        -3.4,
+        0.02,
+        -68
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h1_07",
+      "module": "lecture-chair",
+      "position": [
+        -2.8,
+        0.02,
+        -68
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h1_08",
+      "module": "lecture-chair",
+      "position": [
+        -2.2,
+        0.02,
+        -68
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h1_09",
+      "module": "lecture-chair",
+      "position": [
+        -1.6,
+        0.02,
+        -68
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h1_10",
+      "module": "lecture-chair",
+      "position": [
+        -1,
+        0.02,
+        -68
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h1_11",
+      "module": "lecture-chair",
+      "position": [
+        1,
+        0.02,
+        -68
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h1_12",
+      "module": "lecture-chair",
+      "position": [
+        1.6,
+        0.02,
+        -68
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h1_13",
+      "module": "lecture-chair",
+      "position": [
+        2.2,
+        0.02,
+        -68
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h1_14",
+      "module": "lecture-chair",
+      "position": [
+        2.8,
+        0.02,
+        -68
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h1_15",
+      "module": "lecture-chair",
+      "position": [
+        3.4,
+        0.02,
+        -68
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h1_16",
+      "module": "lecture-chair",
+      "position": [
+        4,
+        0.02,
+        -68
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h1_17",
+      "module": "lecture-chair",
+      "position": [
+        4.6,
+        0.02,
+        -68
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h1_18",
+      "module": "lecture-chair",
+      "position": [
+        5.2,
+        0.02,
+        -68
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h1_19",
+      "module": "lecture-chair",
+      "position": [
+        5.8,
+        0.02,
+        -68
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h1_20",
+      "module": "lecture-chair",
+      "position": [
+        6.4,
+        0.02,
+        -68
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h2_01",
+      "module": "lecture-chair",
+      "position": [
+        -6.4,
+        0.17,
+        -69
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h2_02",
+      "module": "lecture-chair",
+      "position": [
+        -5.8,
+        0.17,
+        -69
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h2_03",
+      "module": "lecture-chair",
+      "position": [
+        -5.2,
+        0.17,
+        -69
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h2_04",
+      "module": "lecture-chair",
+      "position": [
+        -4.6,
+        0.17,
+        -69
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h2_05",
+      "module": "lecture-chair",
+      "position": [
+        -4,
+        0.17,
+        -69
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h2_06",
+      "module": "lecture-chair",
+      "position": [
+        -3.4,
+        0.17,
+        -69
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h2_07",
+      "module": "lecture-chair",
+      "position": [
+        -2.8,
+        0.17,
+        -69
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h2_08",
+      "module": "lecture-chair",
+      "position": [
+        -2.2,
+        0.17,
+        -69
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h2_09",
+      "module": "lecture-chair",
+      "position": [
+        -1.6,
+        0.17,
+        -69
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h2_10",
+      "module": "lecture-chair",
+      "position": [
+        -1,
+        0.17,
+        -69
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h2_11",
+      "module": "lecture-chair",
+      "position": [
+        1,
+        0.17,
+        -69
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h2_12",
+      "module": "lecture-chair",
+      "position": [
+        1.6,
+        0.17,
+        -69
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h2_13",
+      "module": "lecture-chair",
+      "position": [
+        2.2,
+        0.17,
+        -69
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h2_14",
+      "module": "lecture-chair",
+      "position": [
+        2.8,
+        0.17,
+        -69
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h2_15",
+      "module": "lecture-chair",
+      "position": [
+        3.4,
+        0.17,
+        -69
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h2_16",
+      "module": "lecture-chair",
+      "position": [
+        4,
+        0.17,
+        -69
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h2_17",
+      "module": "lecture-chair",
+      "position": [
+        4.6,
+        0.17,
+        -69
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h2_18",
+      "module": "lecture-chair",
+      "position": [
+        5.2,
+        0.17,
+        -69
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h2_19",
+      "module": "lecture-chair",
+      "position": [
+        5.8,
+        0.17,
+        -69
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h2_20",
+      "module": "lecture-chair",
+      "position": [
+        6.4,
+        0.17,
+        -69
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h3_01",
+      "module": "lecture-chair",
+      "position": [
+        -6.4,
+        0.32,
+        -70
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h3_02",
+      "module": "lecture-chair",
+      "position": [
+        -5.8,
+        0.32,
+        -70
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h3_03",
+      "module": "lecture-chair",
+      "position": [
+        -5.2,
+        0.32,
+        -70
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h3_04",
+      "module": "lecture-chair",
+      "position": [
+        -4.6,
+        0.32,
+        -70
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h3_05",
+      "module": "lecture-chair",
+      "position": [
+        -4,
+        0.32,
+        -70
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h3_06",
+      "module": "lecture-chair",
+      "position": [
+        -3.4,
+        0.32,
+        -70
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h3_07",
+      "module": "lecture-chair",
+      "position": [
+        -2.8,
+        0.32,
+        -70
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h3_08",
+      "module": "lecture-chair",
+      "position": [
+        -2.2,
+        0.32,
+        -70
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h3_09",
+      "module": "lecture-chair",
+      "position": [
+        -1.6,
+        0.32,
+        -70
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h3_10",
+      "module": "lecture-chair",
+      "position": [
+        -1,
+        0.32,
+        -70
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h3_11",
+      "module": "lecture-chair",
+      "position": [
+        1,
+        0.32,
+        -70
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h3_12",
+      "module": "lecture-chair",
+      "position": [
+        1.6,
+        0.32,
+        -70
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h3_13",
+      "module": "lecture-chair",
+      "position": [
+        2.2,
+        0.32,
+        -70
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h3_14",
+      "module": "lecture-chair",
+      "position": [
+        2.8,
+        0.32,
+        -70
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h3_15",
+      "module": "lecture-chair",
+      "position": [
+        3.4,
+        0.32,
+        -70
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h3_16",
+      "module": "lecture-chair",
+      "position": [
+        4,
+        0.32,
+        -70
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h3_17",
+      "module": "lecture-chair",
+      "position": [
+        4.6,
+        0.32,
+        -70
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h3_18",
+      "module": "lecture-chair",
+      "position": [
+        5.2,
+        0.32,
+        -70
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h3_19",
+      "module": "lecture-chair",
+      "position": [
+        5.8,
+        0.32,
+        -70
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h3_20",
+      "module": "lecture-chair",
+      "position": [
+        6.4,
+        0.32,
+        -70
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h4_01",
+      "module": "lecture-chair",
+      "position": [
+        -6.4,
+        0.47,
+        -71
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h4_02",
+      "module": "lecture-chair",
+      "position": [
+        -5.8,
+        0.47,
+        -71
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h4_03",
+      "module": "lecture-chair",
+      "position": [
+        -5.2,
+        0.47,
+        -71
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h4_04",
+      "module": "lecture-chair",
+      "position": [
+        -4.6,
+        0.47,
+        -71
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h4_05",
+      "module": "lecture-chair",
+      "position": [
+        -4,
+        0.47,
+        -71
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h4_06",
+      "module": "lecture-chair",
+      "position": [
+        -3.4,
+        0.47,
+        -71
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h4_07",
+      "module": "lecture-chair",
+      "position": [
+        -2.8,
+        0.47,
+        -71
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h4_08",
+      "module": "lecture-chair",
+      "position": [
+        -2.2,
+        0.47,
+        -71
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h4_09",
+      "module": "lecture-chair",
+      "position": [
+        -1.6,
+        0.47,
+        -71
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h4_10",
+      "module": "lecture-chair",
+      "position": [
+        -1,
+        0.47,
+        -71
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h4_11",
+      "module": "lecture-chair",
+      "position": [
+        1,
+        0.47,
+        -71
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h4_12",
+      "module": "lecture-chair",
+      "position": [
+        1.6,
+        0.47,
+        -71
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h4_13",
+      "module": "lecture-chair",
+      "position": [
+        2.2,
+        0.47,
+        -71
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h4_14",
+      "module": "lecture-chair",
+      "position": [
+        2.8,
+        0.47,
+        -71
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h4_15",
+      "module": "lecture-chair",
+      "position": [
+        3.4,
+        0.47,
+        -71
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h4_16",
+      "module": "lecture-chair",
+      "position": [
+        4,
+        0.47,
+        -71
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h4_17",
+      "module": "lecture-chair",
+      "position": [
+        4.6,
+        0.47,
+        -71
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h4_18",
+      "module": "lecture-chair",
+      "position": [
+        5.2,
+        0.47,
+        -71
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h4_19",
+      "module": "lecture-chair",
+      "position": [
+        5.8,
+        0.47,
+        -71
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h4_20",
+      "module": "lecture-chair",
+      "position": [
+        6.4,
+        0.47,
+        -71
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h5_01",
+      "module": "lecture-chair",
+      "position": [
+        -6.4,
+        0.62,
+        -72
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h5_02",
+      "module": "lecture-chair",
+      "position": [
+        -5.8,
+        0.62,
+        -72
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h5_03",
+      "module": "lecture-chair",
+      "position": [
+        -5.2,
+        0.62,
+        -72
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h5_04",
+      "module": "lecture-chair",
+      "position": [
+        -4.6,
+        0.62,
+        -72
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h5_05",
+      "module": "lecture-chair",
+      "position": [
+        -4,
+        0.62,
+        -72
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h5_06",
+      "module": "lecture-chair",
+      "position": [
+        -3.4,
+        0.62,
+        -72
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h5_07",
+      "module": "lecture-chair",
+      "position": [
+        -2.8,
+        0.62,
+        -72
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h5_08",
+      "module": "lecture-chair",
+      "position": [
+        -2.2,
+        0.62,
+        -72
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h5_09",
+      "module": "lecture-chair",
+      "position": [
+        -1.6,
+        0.62,
+        -72
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h5_10",
+      "module": "lecture-chair",
+      "position": [
+        -1,
+        0.62,
+        -72
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h5_11",
+      "module": "lecture-chair",
+      "position": [
+        1,
+        0.62,
+        -72
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h5_12",
+      "module": "lecture-chair",
+      "position": [
+        1.6,
+        0.62,
+        -72
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h5_13",
+      "module": "lecture-chair",
+      "position": [
+        2.2,
+        0.62,
+        -72
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h5_14",
+      "module": "lecture-chair",
+      "position": [
+        2.8,
+        0.62,
+        -72
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h5_15",
+      "module": "lecture-chair",
+      "position": [
+        3.4,
+        0.62,
+        -72
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h5_16",
+      "module": "lecture-chair",
+      "position": [
+        4,
+        0.62,
+        -72
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h5_17",
+      "module": "lecture-chair",
+      "position": [
+        4.6,
+        0.62,
+        -72
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h5_18",
+      "module": "lecture-chair",
+      "position": [
+        5.2,
+        0.62,
+        -72
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h5_19",
+      "module": "lecture-chair",
+      "position": [
+        5.8,
+        0.62,
+        -72
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h5_20",
+      "module": "lecture-chair",
+      "position": [
+        6.4,
+        0.62,
+        -72
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h6_01",
+      "module": "lecture-chair",
+      "position": [
+        -6.4,
+        0.77,
+        -73
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h6_02",
+      "module": "lecture-chair",
+      "position": [
+        -5.8,
+        0.77,
+        -73
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h6_03",
+      "module": "lecture-chair",
+      "position": [
+        -5.2,
+        0.77,
+        -73
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h6_04",
+      "module": "lecture-chair",
+      "position": [
+        -4.6,
+        0.77,
+        -73
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h6_05",
+      "module": "lecture-chair",
+      "position": [
+        -4,
+        0.77,
+        -73
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h6_06",
+      "module": "lecture-chair",
+      "position": [
+        -3.4,
+        0.77,
+        -73
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h6_07",
+      "module": "lecture-chair",
+      "position": [
+        -2.8,
+        0.77,
+        -73
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h6_08",
+      "module": "lecture-chair",
+      "position": [
+        -2.2,
+        0.77,
+        -73
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h6_09",
+      "module": "lecture-chair",
+      "position": [
+        -1.6,
+        0.77,
+        -73
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h6_10",
+      "module": "lecture-chair",
+      "position": [
+        -1,
+        0.77,
+        -73
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h6_11",
+      "module": "lecture-chair",
+      "position": [
+        1,
+        0.77,
+        -73
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h6_12",
+      "module": "lecture-chair",
+      "position": [
+        1.6,
+        0.77,
+        -73
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h6_13",
+      "module": "lecture-chair",
+      "position": [
+        2.2,
+        0.77,
+        -73
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h6_14",
+      "module": "lecture-chair",
+      "position": [
+        2.8,
+        0.77,
+        -73
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h6_15",
+      "module": "lecture-chair",
+      "position": [
+        3.4,
+        0.77,
+        -73
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h6_16",
+      "module": "lecture-chair",
+      "position": [
+        4,
+        0.77,
+        -73
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h6_17",
+      "module": "lecture-chair",
+      "position": [
+        4.6,
+        0.77,
+        -73
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h6_18",
+      "module": "lecture-chair",
+      "position": [
+        5.2,
+        0.77,
+        -73
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h6_19",
+      "module": "lecture-chair",
+      "position": [
+        5.8,
+        0.77,
+        -73
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h6_20",
+      "module": "lecture-chair",
+      "position": [
+        6.4,
+        0.77,
+        -73
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h7_01",
+      "module": "lecture-chair",
+      "position": [
+        -6.4,
+        0.92,
+        -74
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h7_02",
+      "module": "lecture-chair",
+      "position": [
+        -5.8,
+        0.92,
+        -74
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h7_03",
+      "module": "lecture-chair",
+      "position": [
+        -5.2,
+        0.92,
+        -74
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h7_04",
+      "module": "lecture-chair",
+      "position": [
+        -4.6,
+        0.92,
+        -74
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h7_05",
+      "module": "lecture-chair",
+      "position": [
+        -4,
+        0.92,
+        -74
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h7_06",
+      "module": "lecture-chair",
+      "position": [
+        -3.4,
+        0.92,
+        -74
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h7_07",
+      "module": "lecture-chair",
+      "position": [
+        -2.8,
+        0.92,
+        -74
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h7_08",
+      "module": "lecture-chair",
+      "position": [
+        -2.2,
+        0.92,
+        -74
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h7_09",
+      "module": "lecture-chair",
+      "position": [
+        -1.6,
+        0.92,
+        -74
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h7_10",
+      "module": "lecture-chair",
+      "position": [
+        -1,
+        0.92,
+        -74
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h7_11",
+      "module": "lecture-chair",
+      "position": [
+        1,
+        0.92,
+        -74
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h7_12",
+      "module": "lecture-chair",
+      "position": [
+        1.6,
+        0.92,
+        -74
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h7_13",
+      "module": "lecture-chair",
+      "position": [
+        2.2,
+        0.92,
+        -74
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h7_14",
+      "module": "lecture-chair",
+      "position": [
+        2.8,
+        0.92,
+        -74
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h7_15",
+      "module": "lecture-chair",
+      "position": [
+        3.4,
+        0.92,
+        -74
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h7_16",
+      "module": "lecture-chair",
+      "position": [
+        4,
+        0.92,
+        -74
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h7_17",
+      "module": "lecture-chair",
+      "position": [
+        4.6,
+        0.92,
+        -74
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h7_18",
+      "module": "lecture-chair",
+      "position": [
+        5.2,
+        0.92,
+        -74
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h7_19",
+      "module": "lecture-chair",
+      "position": [
+        5.8,
+        0.92,
+        -74
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h7_20",
+      "module": "lecture-chair",
+      "position": [
+        6.4,
+        0.92,
+        -74
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h8_01",
+      "module": "lecture-chair",
+      "position": [
+        -6.4,
+        1.07,
+        -75
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h8_02",
+      "module": "lecture-chair",
+      "position": [
+        -5.8,
+        1.07,
+        -75
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h8_03",
+      "module": "lecture-chair",
+      "position": [
+        -5.2,
+        1.07,
+        -75
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h8_04",
+      "module": "lecture-chair",
+      "position": [
+        -4.6,
+        1.07,
+        -75
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h8_05",
+      "module": "lecture-chair",
+      "position": [
+        -4,
+        1.07,
+        -75
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h8_06",
+      "module": "lecture-chair",
+      "position": [
+        -3.4,
+        1.07,
+        -75
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h8_07",
+      "module": "lecture-chair",
+      "position": [
+        -2.8,
+        1.07,
+        -75
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h8_08",
+      "module": "lecture-chair",
+      "position": [
+        -2.2,
+        1.07,
+        -75
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h8_09",
+      "module": "lecture-chair",
+      "position": [
+        -1.6,
+        1.07,
+        -75
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h8_10",
+      "module": "lecture-chair",
+      "position": [
+        -1,
+        1.07,
+        -75
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h8_11",
+      "module": "lecture-chair",
+      "position": [
+        1,
+        1.07,
+        -75
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h8_12",
+      "module": "lecture-chair",
+      "position": [
+        1.6,
+        1.07,
+        -75
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h8_13",
+      "module": "lecture-chair",
+      "position": [
+        2.2,
+        1.07,
+        -75
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h8_14",
+      "module": "lecture-chair",
+      "position": [
+        2.8,
+        1.07,
+        -75
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h8_15",
+      "module": "lecture-chair",
+      "position": [
+        3.4,
+        1.07,
+        -75
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h8_16",
+      "module": "lecture-chair",
+      "position": [
+        4,
+        1.07,
+        -75
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h8_17",
+      "module": "lecture-chair",
+      "position": [
+        4.6,
+        1.07,
+        -75
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h8_18",
+      "module": "lecture-chair",
+      "position": [
+        5.2,
+        1.07,
+        -75
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h8_19",
+      "module": "lecture-chair",
+      "position": [
+        5.8,
+        1.07,
+        -75
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/ghe_h8_20",
+      "module": "lecture-chair",
+      "position": [
+        6.4,
+        1.07,
+        -75
+      ],
+      "rotation_y_deg": 0,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/buc_giang",
+      "module": "lecture-podium",
+      "position": [
+        3.6,
+        0.02,
+        -64.8
+      ],
+      "rotation_y_deg": 180,
+      "zone": "z2-plaza"
+    },
+    {
+      "id": "lecture-hall/bang_trang",
+      "module": "whiteboard",
+      "position": [
+        0,
+        1.02,
+        -62.23
+      ],
+      "rotation_y_deg": 180,
+      "zone": "z2-plaza"
+    }
+  ]
+}

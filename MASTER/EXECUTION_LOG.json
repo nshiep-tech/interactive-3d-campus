@@ -75,6 +75,108 @@
       "type": "approval",
       "id": "A-002",
       "decision": "APPROVED"
+    },
+    {
+      "at": "2026-12-25T12:20:53+07:00",
+      "type": "task",
+      "task_id": "T-0002",
+      "agent": "b01-architecture",
+      "from": null,
+      "to": "NOT_STARTED",
+      "title": "Vỏ giảng đường 160 chỗ và điểm đặt nội thất"
+    },
+    {
+      "at": "2026-12-25T12:20:53+07:00",
+      "type": "task",
+      "task_id": "T-0003",
+      "agent": "c01-furniture",
+      "from": null,
+      "to": "NOT_STARTED",
+      "title": "Bục giảng và bảng trắng"
+    },
+    {
+      "at": "2026-12-25T12:20:53+07:00",
+      "type": "task",
+      "task_id": "T-0002",
+      "agent": "b01-architecture",
+      "from": "NOT_STARTED",
+      "to": "IN_PROGRESS"
+    },
+    {
+      "at": "2026-12-25T12:20:53+07:00",
+      "type": "task",
+      "task_id": "T-0003",
+      "agent": "c01-furniture",
+      "from": "NOT_STARTED",
+      "to": "IN_PROGRESS"
+    },
+    {
+      "at": "2026-12-25T12:23:27+07:00",
+      "type": "check",
+      "task_id": "T-0002",
+      "passed": true,
+      "evidence": "MASTER/evidence/T-0002.r0.json"
+    },
+    {
+      "at": "2026-12-25T12:23:27+07:00",
+      "type": "task",
+      "task_id": "T-0002",
+      "agent": "b01-architecture",
+      "from": "IN_PROGRESS",
+      "to": "REVIEW"
+    },
+    {
+      "at": "2026-12-25T12:23:27+07:00",
+      "type": "check",
+      "task_id": "T-0003",
+      "passed": true,
+      "evidence": "MASTER/evidence/T-0003.r0.json"
+    },
+    {
+      "at": "2026-12-25T12:23:27+07:00",
+      "type": "task",
+      "task_id": "T-0003",
+      "agent": "c01-furniture",
+      "from": "IN_PROGRESS",
+      "to": "REVIEW"
+    },
+    {
+      "at": "2026-12-25T12:29:38+07:00",
+      "type": "task",
+      "task_id": "T-0002",
+      "agent": "b01-architecture",
+      "from": "REVIEW",
+      "to": "APPROVED",
+      "review": "MASTER/reviews/T-0002.r0.json",
+      "verdict": "PASS",
+      "qa_run_logged": false
+    },
+    {
+      "at": "2026-12-25T12:29:39+07:00",
+      "type": "task",
+      "task_id": "T-0002",
+      "agent": "b01-architecture",
+      "from": "APPROVED",
+      "to": "INTEGRATED"
+    },
+    {
+      "at": "2026-12-25T12:29:39+07:00",
+      "type": "task",
+      "task_id": "T-0003",
+      "agent": "c01-furniture",
+      "from": "REVIEW",
+      "to": "APPROVED",
+      "review": "MASTER/reviews/T-0003.r0.json",
+      "verdict": "PASS",
+      "qa_run_logged": false
+    },
+    {
+      "at": "2026-12-25T12:29:39+07:00",
+      "type": "task",
+      "task_id": "T-0003",
+      "agent": "c01-furniture",
+      "from": "APPROVED",
+      "to": "INTEGRATED"
     }
   ]
 }

@@ -1,0 +1,40 @@
+{
+  "goal": "Giảng đường 160 chỗ có vỏ nhà, bục giảng, bảng và ghế đặt theo hàng",
+  "analysis": "Hai lãnh thổ tách nhau (assets/buildings và assets/furniture), không phụ thuộc nhau vì điểm đặt đã thống nhất trong phiếu: B01 và C01 chạy song song trong thư mục chính. MASTER đặt đồ vào campus/world.json sau khi cả hai được duyệt.",
+  "tasks": [
+    {
+      "key": "nha",
+      "title": "Vỏ giảng đường 160 chỗ và điểm đặt nội thất",
+      "description": "Giảng đường một phòng, rộng 18 m (X), sâu 16 m (Z), đo theo mép ngoài tường ngoài dày 0,2 m; mái đua nếu có phải đối xứng và không quá 0,5 m mỗi phía. Mặt trước +Z quay ra sân trường. BÊN TRONG: bảng gắn mặt trong tường +Z ở giữa, khu giảng viên phẳng sát tường +Z, khán giả ngồi nhìn về +Z, nền bậc cao dần về phía -Z. Người vào từ sân bằng HAI cửa hai cánh trên tường +Z, đặt hai bên bảng, mỗi cửa thông thủy ít nhất 1,6 x 2,1 m, vào thẳng khu phẳng, không qua bậc. Mặt sàn phẳng ở y = 0,02. 8 hàng ghế cách nhau 1,0 m: hàng 1 trên sàn phẳng (z = 2,0), hàng 2 đến 8 mỗi hàng cao thêm 0,15 m (z = 1,0 đến -5,0); mỗi bậc sâu 1,0 m và chạy hết bề ngang phòng, sau hàng 8 còn lối đi sau. Mỗi hàng 20 ghế chia hai khối 10 ghế, bước ghế 0,60 m, lối giữa rộng 1,4 m: tâm ghế ở x = +/-(1,0 + 0,6*i), i = 0..9. Trần cao ít nhất 3,0 m tính từ bậc cao nhất. Cửa sổ có kính trong suốt ở hai tường bên. Node tách riêng: mai (nhóm mái và trần, để ẩn khi nhìn từ trên), tuong, san_bac, và mỗi cánh cửa một nhóm có gốc ở trục bản lề, tên canh_cua_<trai|phai>_<1|2>. Khai báo interactive_nodes cho 4 cánh cửa (action toggle_door, axis, angle_deg mở ra ngoài về phía +Z). module.json có thêm mảng anchors, mỗi mục {id, for, position [x,y,z], rotation_y_deg} theo tọa độ của module: 160 mục for lecture-chair (id ghe_h<1-8>_<01-20>, y đúng mặt bậc, rotation 0), 1 mục for lecture-podium (z khoảng 5,2, rotation 180, đặt lệch để không che bảng), 1 mục for whiteboard (đáy bảng cao 1,0 m so với sàn, lưng bảng sát mặt trong tường +Z, rotation 180; bảng dày 0,06 m, gốc ở giữa đáy). Giấy phép CC0-1.0, tự tạo bằng tools/glb-writer.mjs.",
+      "assigned_agent": "b01-architecture",
+      "priority": "HIGH",
+      "input_files": ["tools/glb-writer.mjs", "scripts/lib/validate.mjs", "campus/campus-map.json", "assets/furniture/lecture-chair/module.json"],
+      "output_files": ["assets/buildings/lecture-hall/build.mjs", "assets/buildings/lecture-hall/lecture-hall.glb", "assets/buildings/lecture-hall/module.json"],
+      "acceptance_criteria": [
+        "Đủ 162 anchors đúng loại, đúng tọa độ trong phiếu; y của ghế trùng mặt bậc (sai số 2 mm)",
+        "Đặt lecture-chair (0,568 x 0,860 x 0,522 m) vào mọi điểm ghế: không ghế nào chạm nhau, chạm tường hay lấn mép bậc; lối giữa thông thủy ít nhất 1,2 m, hai lối bên ít nhất 1,2 m",
+        "Hai cửa thông thủy ít nhất 1,6 x 2,1 m, lỗ mở thật trên tường; cánh cửa quay quanh bản lề mở ra ngoài không xuyên tường; bốn cánh khai báo trong interactive_nodes",
+        "Tường kín, không hở góc, mái phủ kín phòng; không có khối lơ lửng; không có hai mặt trùng khít cùng hướng nhìn thấy được",
+        "Dưới 6.000 tam giác, không quá 6 vật liệu; build lại giống hệt; node scripts/check.mjs đạt"
+      ],
+      "test_commands": ["node assets/buildings/lecture-hall/build.mjs", "node scripts/check.mjs"]
+    },
+    {
+      "key": "bucbang",
+      "title": "Bục giảng và bảng trắng",
+      "description": "Hai module. (1) lecture-podium: bục đứng cho giảng viên, rộng 0,70 đến 0,90 m, sâu 0,50 đến 0,65 m, cao 1,05 đến 1,20 m; mặt trước (+Z) kín hướng về khán giả, mặt sau hở có một kệ trong; mặt bàn nghiêng về phía giảng viên (-Z) 5 đến 12 độ, có gờ chặn giấy ở mép thấp. (2) whiteboard: bảng trắng treo tường 4,0 x 1,25 m, dày đúng 0,06 m kể cả khung, mặt viết quay về +Z, khung nhôm, khay bút ở mép dưới nằm trong bề dày hoặc nhô ra phía +Z không quá 0,08 m (nếu nhô thì dùng allow_offset và giữ lưng bảng tại z = -0,03); mặt viết là mesh phẳng hoặc khối mỏng riêng tên mat_bang. Gốc bảng ở giữa đáy, lưng tại z = -0,03. Không ghi chữ hay logo. Bảng khai báo interactive_nodes: node mat_bang, action use_board. Bục không cần phần động, interactive_nodes để rỗng. Giấy phép CC0-1.0, tự tạo bằng tools/glb-writer.mjs.",
+      "assigned_agent": "c01-furniture",
+      "priority": "MEDIUM",
+      "input_files": ["tools/glb-writer.mjs", "scripts/lib/validate.mjs", "assets/furniture/lecture-chair/build.mjs"],
+      "output_files": ["assets/furniture/lecture-podium/build.mjs", "assets/furniture/lecture-podium/lecture-podium.glb", "assets/furniture/lecture-podium/module.json", "assets/furniture/whiteboard/build.mjs", "assets/furniture/whiteboard/whiteboard.glb", "assets/furniture/whiteboard/module.json"],
+      "acceptance_criteria": [
+        "Kích thước hai module nằm trong khoảng nêu ở phiếu; lưng bảng tại z = -0,03 (sai số 1 mm)",
+        "Mặt bàn bục nghiêng 5 đến 12 độ về phía -Z, có gờ chặn ở mép thấp; mặt trước kín, mặt sau hở",
+        "Mỗi module không quá 600 tam giác, không quá 3 vật liệu",
+        "Không có khối lơ lửng, không có hai mặt trùng khít cùng hướng nhìn thấy được",
+        "Build lại giống hệt; node scripts/check.mjs đạt"
+      ],
+      "test_commands": ["node assets/furniture/lecture-podium/build.mjs", "node assets/furniture/whiteboard/build.mjs", "node scripts/check.mjs"]
+    }
+  ]
+}

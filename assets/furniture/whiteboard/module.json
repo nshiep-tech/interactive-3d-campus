@@ -1,0 +1,15 @@
+{
+  "id": "whiteboard",
+  "name": "Bảng trắng treo tường",
+  "version": "0.1.0",
+  "owner": "c01-furniture",
+  "category": "furniture",
+  "unit": "m",
+  "size_m": [4.0, 1.25, 0.06],
+  "glb": "whiteboard.glb",
+  "interactive_nodes": [
+    { "node": "mat_bang", "action": "use_board" }
+  ],
+  "license": "CC0-1.0",
+  "source": "Tự tạo bằng tools/glb-writer.mjs"
+}

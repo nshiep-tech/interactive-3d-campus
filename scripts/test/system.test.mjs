@@ -122,3 +122,11 @@ test('GLB: bộ ghi tạo file hợp lệ, bộ kiểm tra bắt được file h
   put('assets/props/k/module.json', mod); assert.deepEqual(validateModule('assets/props/k/module.json', dir).errors, []);
   put('assets/props/k/module.json', { ...mod, size_m: [0.5, 2, 0.5], interactive_nodes: [{ node: 'zz' }] }); assert.equal(validateModule('assets/props/k/module.json', dir).errors.length, 2);
 });
+
+test('đặt tòa nhà: xoay đúng quy ước, báo thiếu tài sản, từ chối khi không vừa nền', async () => {
+  const { placeBuilding } = await import('../place.mjs'), pad = { id: 'p', zone: 'z', x: [10, 30], z: [-30, -10] };
+  const building = { id: 'n', size_m: [10, 3, 6], anchors: [{ id: 'a', for: 'ghe', position: [1, 0.2, 2], rotation_y_deg: 180 }, { id: 'b', for: 'khong_co', position: [0, 0, 0] }] };
+  const r = placeBuilding({ building, pad, registry: [{ id: 'ghe' }], rotation: 90 });
+  assert.deepEqual(r.missing, ['khong_co']); assert.deepEqual(r.instances[0].position, [20, 0, -20]); assert.deepEqual(r.instances[1].position, [22, 0.2, -21]); assert.equal(r.instances[1].rotation_y_deg, 270);
+  assert.throws(() => placeBuilding({ building: { ...building, size_m: [25, 3, 6] }, pad, registry: [] }), /không vừa/);
+});

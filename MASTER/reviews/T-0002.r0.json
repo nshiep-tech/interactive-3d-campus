@@ -1,0 +1,67 @@
+{
+  "task_id": "T-0002",
+  "revision": 0,
+  "reviewer": "e02-qa",
+  "completed": [
+    "Vỏ giảng đường 18 x 16 m, sàn phẳng và 7 bậc, hai cửa hai cánh, cửa sổ kính, nhóm mái",
+    "162 anchors trong module.json",
+    "Đã lắp thử ghế, bảng, bục thật vào anchors; bắn tia kiểm tra hở; quét góc mở cửa"
+  ],
+  "output_files": [
+    "assets/buildings/lecture-hall/build.mjs",
+    "assets/buildings/lecture-hall/lecture-hall.glb",
+    "assets/buildings/lecture-hall/module.json"
+  ],
+  "criteria": [
+    {
+      "text": "Đủ 162 anchors đúng loại, đúng tọa độ trong phiếu; y của ghế trùng mặt bậc (sai số 2 mm)",
+      "met": true,
+      "evidence": "162 id không trùng: 160 lecture-chair, 1 lecture-podium, 1 whiteboard. 160/160 ghế khớp tọa độ tính lại từ phiếu, rotation 0. Tia bắn xuống san_bac dưới 9 điểm của mỗi chân đế: lệch y tối đa 0,00000 m. Bảng [0; 1,02; 7,77] rot 180; bục [3,6; 0,02; 5,2] rot 180."
+    },
+    {
+      "text": "Đặt lecture-chair (0,568 x 0,860 x 0,522 m) vào mọi điểm ghế: không ghế nào chạm nhau, chạm tường hay lấn mép bậc; lối giữa thông thủy ít nhất 1,2 m, hai lối bên ít nhất 1,2 m",
+      "met": true,
+      "evidence": "GLB ghế thật tại 160 điểm: 0 cặp chồng, khe nhỏ nhất 32 mm, 0 va tường/cửa, cả chân đế nằm trên đúng một mặt bậc. Lối giữa 1,432 m, hai lối bên 2,116 m, lối sau 2,540 m."
+    },
+    {
+      "text": "Hai cửa thông thủy ít nhất 1,6 x 2,1 m, lỗ mở thật trên tường; cánh cửa quay quanh bản lề mở ra ngoài không xuyên tường; bốn cánh khai báo trong interactive_nodes",
+      "met": true,
+      "evidence": "Lưới tia 1,9 x 2,23 m qua mỗi cửa (bỏ cánh): 0/10640 bị chặn. Quét 0-90 độ từng 1 độ (SAT): không cánh nào xuyên tường, khuôn hay ngưỡng; hai cánh cùng cửa không va nhau. Khi mở, cả bốn cánh ở z 8,003-8,949 (ra ngoài). interactive_nodes đủ 4, axis y, angle_deg -90/90."
+    },
+    {
+      "text": "Tường kín, không hở góc, mái phủ kín phòng; không có khối lơ lửng; không có hai mặt trùng khít cùng hướng nhìn thấy được",
+      "met": true,
+      "evidence": "75000 tia từ trong phòng (ngẫu nhiên và nhắm vào góc đứng, mép tường-mái, tường-sàn), chỉ bịt lỗ cửa và lỗ cửa sổ, bỏ kính: 0 tia lọt. Đối chứng: bỏ tấm bịt hoặc bỏ mái thì có tia thoát. Khối lơ lửng: chỉ 4 cánh cửa và tay nắm tách ở dung sai 2 mm do khe cửa 3-5 mm; dung sai 6 mm thì không còn khối nào. Mặt trùng cùng hướng chỉ là dải sai số float32 dưới 5e-6 m2, ở mặt đáy/đỉnh bị che. Không có pháp tuyến ngược."
+    },
+    {
+      "text": "Dưới 6.000 tam giác, không quá 6 vật liệu; build lại giống hệt; node scripts/check.mjs đạt",
+      "met": true,
+      "evidence": "1304 tam giác, 6 vật liệu; sha256 toàn bộ assets trước và sau build giống nhau; check.mjs đạt 7/7."
+    }
+  ],
+  "test_results": [
+    {
+      "command": "node assets/buildings/lecture-hall/build.mjs",
+      "exit_code": 0,
+      "summary": "Xuất 146668 byte, sha256 không đổi"
+    },
+    {
+      "command": "node scripts/check.mjs",
+      "exit_code": 0,
+      "summary": "Kết luận: đạt 7/7 nhóm"
+    },
+    {
+      "command": "node /tmp/tmp.NhgDQSjEGF/basic.mjs",
+      "exit_code": 0,
+      "summary": "Phép đo riêng từ GLB: kích thước, tam giác, vật liệu, khối lơ lửng, pháp tuyến ngược, mặt trùng khít"
+    },
+    {
+      "command": "node /tmp/tmp.NhgDQSjEGF/fit.mjs",
+      "exit_code": 0,
+      "summary": "Anchors, lắp ghế/bảng/bục, 75000 tia, quét cửa: đạt"
+    }
+  ],
+  "open_issues": [],
+  "verdict": "PASS",
+  "recommendation": "Nghiệm thu. Lưu ý khi ghép: cánh cửa mở vươn tới z = 8,95 (ngoài bbox 8,3) nên cần chừa khoảng trống trước mặt nhà. Có thể bổ sung bản lề để cánh cửa không tách khỏi khuôn (không bắt buộc)."
+}
