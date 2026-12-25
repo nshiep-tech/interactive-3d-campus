@@ -104,9 +104,9 @@ Lỗi tìm thấy và đã sửa khi thử: bộ đọc GLB lỗi với chỉ s�
 - Chưa chạy trên Windows. Mã tránh lệnh riêng của Linux và hook gọi Node trực tiếp, nhưng vẫn phải thử thật.
 - Chưa có một vòng MASTER thật với tài khoản đăng nhập. Lần chạy đầu nên là một module nhỏ, theo dõi rồi mới giao việc lớn.
 - Hook ngăn nhầm lẫn, không phải hộp cát bảo mật. Một script vẫn có thể ghi file mà hook không thấy; lệnh submit sẽ cảnh báo file lạ.
-- Mặt bằng campus là đề xuất, chờ anh duyệt (A-001).
+- Mặt bằng campus đã được anh duyệt ngày 25/12/2026 (A-001).
 - Chưa có runtime Three.js nên chưa xem được campus trên trình duyệt.
-- `main` đang ở bản khởi tạo, chưa có hai bản sửa nhỏ và module ghế; chờ anh duyệt merge (A-002).
+- Bản 0.1.0 đã merge vào `main` ngày 25/12/2026 theo A-002.
 
 ## 10. Hướng dẫn sử dụng
 
@@ -126,7 +126,7 @@ Lỗi tìm thấy và đã sửa khi thử: bộ đọc GLB lỗi với chỉ s�
 
 ## 12. Bước mở rộng tiếp theo
 
-1. Anh duyệt mặt bằng (A-001).
+1. Mặt bằng: đã duyệt (A-001).
 2. E01 dựng runtime tối thiểu; sẽ xin phép cài three, vite, typescript (đều miễn phí).
 3. Bàn, bục giảng, bảng (C01).
 4. B01 dựng giảng đường và khai báo điểm đặt ghế, sau đó đặt ghế theo hàng.
