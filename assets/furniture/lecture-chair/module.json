@@ -1,0 +1,15 @@
+{
+  "id": "lecture-chair",
+  "name": "Ghế giảng đường mặt gập",
+  "version": "0.1.0",
+  "owner": "c01-furniture",
+  "category": "furniture",
+  "unit": "m",
+  "size_m": [0.568, 0.86, 0.522],
+  "glb": "lecture-chair.glb",
+  "interactive_nodes": [
+    { "node": "seat_pivot", "action": "toggle_seat", "axis": "x", "angle_deg": -75 }
+  ],
+  "license": "CC0-1.0",
+  "source": "Tự tạo bằng tools/glb-writer.mjs"
+}

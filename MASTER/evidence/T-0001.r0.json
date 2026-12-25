@@ -1,0 +1,80 @@
+{
+  "task_id": "T-0001",
+  "revision": 0,
+  "at": "2026-12-25T12:07:57+07:00",
+  "workspace": ".",
+  "passed": true,
+  "errors": [],
+  "warnings": [],
+  "files": [
+    {
+      "path": "assets/furniture/lecture-chair/build.mjs",
+      "bytes": 3439,
+      "sha256": "39a6b73f5756256973ca63ed6aa6465e11f5563d6157cb95f2c3d79107eebb71"
+    },
+    {
+      "path": "assets/furniture/lecture-chair/lecture-chair.glb",
+      "bytes": 34692,
+      "sha256": "caeed4f293ad6bafe3b6b66c4b5d11cd9dd357405139ec7d568fac01f6e57478",
+      "glb": {
+        "triangles": 424,
+        "meshes": 22,
+        "bbox": {
+          "min": [
+            -0.284,
+            0,
+            -0.26
+          ],
+          "max": [
+            0.284,
+            0.86,
+            0.261
+          ],
+          "size": [
+            0.568,
+            0.86,
+            0.521
+          ]
+        }
+      }
+    },
+    {
+      "path": "assets/furniture/lecture-chair/module.json",
+      "bytes": 426,
+      "sha256": "4b902195c06b55bbe3a47e80611fdd9ce4f3ebe425adc1da6388b196ccd9d5e7",
+      "glb": {
+        "triangles": 424,
+        "meshes": 22,
+        "bbox": {
+          "min": [
+            -0.284,
+            0,
+            -0.26
+          ],
+          "max": [
+            0.284,
+            0.86,
+            0.261
+          ],
+          "size": [
+            0.568,
+            0.86,
+            0.521
+          ]
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "command": "node assets/furniture/lecture-chair/build.mjs",
+      "exit_code": 0,
+      "output_tail": "/home/claude/interactive-3d-campus/assets/furniture/lecture-chair/lecture-chair.glb: 34692 byte"
+    },
+    {
+      "command": "node scripts/check.mjs",
+      "exit_code": 0,
+      "output_tail": "ĐẠT  Cấu trúc thư mục\nĐẠT  JSON hợp lệ\nĐẠT  Agent và Skill\nĐẠT  Bản đồ campus\nĐẠT  Bảng nhiệm vụ\nĐẠT  Tài sản 3D\nĐẠT  Sổ tài sản và thế giới\nKết luận: đạt 7/7 nhóm"
+    }
+  ]
+}

@@ -1,1 +1,26 @@
-{ "schema_version": 1, "assets": [] }
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "id": "lecture-chair",
+      "name": "Ghế giảng đường mặt gập",
+      "category": "furniture",
+      "version": "0.1.0",
+      "path": "assets/furniture/lecture-chair",
+      "glb": "assets/furniture/lecture-chair/lecture-chair.glb",
+      "sha256": "caeed4f293ad6bafe3b6b66c4b5d11cd9dd357405139ec7d568fac01f6e57478",
+      "bytes": 34692,
+      "triangles": 424,
+      "size_m": [
+        0.568,
+        0.86,
+        0.522
+      ],
+      "owner": "c01-furniture",
+      "task_id": "T-0001",
+      "license": "CC0-1.0",
+      "source": "Tự tạo bằng tools/glb-writer.mjs",
+      "registered_at": "2026-12-25T12:09:53+07:00"
+    }
+  ]
+}

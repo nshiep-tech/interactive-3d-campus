@@ -1,1 +1,56 @@
-{ "schema_version": 1, "limits": { "max_parallel": 2, "max_revisions": 2, "max_blocked": 1 }, "next_id": 1, "tasks": [], "dropped": [] }
+{
+  "schema_version": 1,
+  "limits": {
+    "max_parallel": 2,
+    "max_revisions": 2,
+    "max_blocked": 1
+  },
+  "next_id": 2,
+  "tasks": [
+    {
+      "task_id": "T-0001",
+      "title": "Ghế giảng đường mặt gập",
+      "description": "Ghế đơn cho giảng đường, bắt cố định xuống sàn, mặt ghế gập lên được, có tay vịn hai bên. Phần chính: đế và chân trụ kim loại, mặt ghế gỗ, tựa lưng gỗ nghiêng về sau, hai tay vịn. Mặt ghế là nhóm riêng tên seat_pivot, gốc nhóm nằm trên trục quay ở mép sau mặt ghế; quay seat_pivot quanh trục X một góc âm khoảng 75 độ thì mép trước mặt ghế nâng lên và không xuyên tựa lưng quá 1 cm. File GLB xuất ở tư thế mặt ghế hạ xuống (đang ngồi). Khai báo interactive_nodes với node seat_pivot, action toggle_seat và góc gập trong module.json. Giấy phép CC0-1.0, nguồn: tự tạo bằng tools/glb-writer.mjs.",
+      "assigned_agent": "c01-furniture",
+      "priority": "HIGH",
+      "dependencies": [],
+      "input_files": [
+        "tools/glb-writer.mjs",
+        "scripts/lib/validate.mjs"
+      ],
+      "output_files": [
+        "assets/furniture/lecture-chair/build.mjs",
+        "assets/furniture/lecture-chair/lecture-chair.glb",
+        "assets/furniture/lecture-chair/module.json"
+      ],
+      "acceptance_criteria": [
+        "Kích thước tổng: rộng 0,50 đến 0,62 m; cao 0,78 đến 0,95 m; sâu 0,48 đến 0,65 m",
+        "Mặt trên của mặt ghế cao 0,42 đến 0,46 m; tựa lưng nghiêng về sau 5 đến 12 độ",
+        "Không quá 1.500 tam giác và không quá 3 vật liệu",
+        "Node seat_pivot nằm đúng trục quay; gập 75 độ không xuyên tựa lưng quá 1 cm và không chạm tay vịn",
+        "Mọi khối được nối với nhau xuống sàn, không có khối lơ lửng, không có hai mặt trùng khít cùng hướng",
+        "Chạy lại build.mjs cho ra file GLB giống hệt; node scripts/check.mjs đạt"
+      ],
+      "test_commands": [
+        "node assets/furniture/lecture-chair/build.mjs",
+        "node scripts/check.mjs"
+      ],
+      "status": "INTEGRATED",
+      "review_result": {
+        "verdict": "PASS",
+        "reviewer": "e02-qa",
+        "file": "MASTER/reviews/T-0001.r0.json",
+        "at": "2026-12-25T12:09:53+07:00",
+        "qa_run_logged": false
+      },
+      "revision": 0,
+      "blocked_count": 0,
+      "workspace": ".",
+      "created_at": "2026-12-25T12:06:11+07:00",
+      "updated_at": "2026-12-25T12:09:53+07:00",
+      "evidence": "MASTER/evidence/T-0001.r0.json",
+      "submitted_at": "2026-12-25T12:07:57+07:00"
+    }
+  ],
+  "dropped": []
+}
