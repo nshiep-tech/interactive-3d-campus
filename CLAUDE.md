@@ -2,7 +2,7 @@
 
 Chủ dự án: NGUYỄN SỸ HIỆP - Trường Đại học Công nghệ Thông tin và Truyền thông (ICTU), Đại học Thái Nguyên.
 
-Campus đại học 3D tương tác chạy trên trình duyệt (Three.js, TypeScript), miễn phí, không API trả phí, không máy chủ riêng.
+Campus đại học 3D tương tác chạy trên trình duyệt (Three.js, TypeScript), miễn phí, không API trả phí. Thế giới nhiều người chơi có server riêng do dự án tự chạy (Colyseus và LiveKit, đều miễn phí), đã duyệt ở A-003.
 
 ## Quy ước chung
 

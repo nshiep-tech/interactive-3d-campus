@@ -1,6 +1,6 @@
 # Sơ đồ
 
-Trạng thái: ĐỀ XUẤT, chờ chủ dự án duyệt (A-003). Mặt bằng xem `CAMPUS_MAP.md`.
+Trạng thái: ĐÃ DUYỆT (A-003), ngày 25/12/2026. Mặt bằng xem `CAMPUS_MAP.md`.
 
 ## 1. Kiến trúc hệ thống
 

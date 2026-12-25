@@ -1,6 +1,6 @@
 # Ước tính chi phí
 
-Trạng thái: ĐỀ XUẤT, chờ chủ dự án duyệt (A-003). Ngày 25/12/2026. Giá kiểm tra ngày 25/12/2026 trên trang công khai, chưa hỏi báo giá. Giá VPS lấy từ kết quả tìm kiếm, trang có thể đã đổi: lần đọc chéo cho thấy một nhà cung cấp khác đã đổi giá so với kết quả tìm kiếm nên đã bị loại khỏi bảng. Mở lại trang trước khi thuê. Khuyến mãi, VAT và kỳ thanh toán có thể làm giá thật khác đi.
+Trạng thái: ĐÃ DUYỆT (A-003), ngày 25/12/2026. Giá kiểm tra ngày 25/12/2026 trên trang công khai, chưa hỏi báo giá. Giá VPS lấy từ kết quả tìm kiếm, trang có thể đã đổi: lần đọc chéo cho thấy một nhà cung cấp khác đã đổi giá so với kết quả tìm kiếm nên đã bị loại khỏi bảng. Mở lại trang trước khi thuê. Khuyến mãi, VAT và kỳ thanh toán có thể làm giá thật khác đi.
 
 ## 1. Phần mềm: 0 đồng
 

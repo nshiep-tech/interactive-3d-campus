@@ -1,0 +1,8 @@
+/** Tạo phần tử bằng DOM, không bao giờ dùng innerHTML với dữ liệu người dùng. */
+type Props = Record<string, unknown>;
+export function h<K extends keyof HTMLElementTagNameMap>(tag: K, props: Props = {}, ...kids: (Node | string | null | false)[]): HTMLElementTagNameMap[K] {
+  const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) { if (v === undefined || v === false) continue; if (k.startsWith('on')) e.addEventListener(k.slice(2), v as EventListener); else if (k === 'class') e.className = String(v); else if (k in e && k !== 'list' && !k.includes('-')) (e as unknown as Props)[k] = v; else e.setAttribute(k, String(v)); }
+  for (const c of kids) if (c) e.append(c); return e;
+}
+const ICONS = { mic: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3', off: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3M4 4l16 16', wait: 'M12 3a9 9 0 1 0 9 9', lost: 'M12 4 2.5 20h19zM12 10v4M12 17v.01', chat: 'M4 5h16v11H9l-5 4z', wave: 'M7 12V6a1.5 1.5 0 0 1 3 0v5V4.5a1.5 1.5 0 0 1 3 0V11V5.500a1.500 1.500 0 0 1 3 0V13v-3a1.500 1.500 0 0 1 3 0v4a7 7 0 0 1-7 7c-3 0-4.500-1.500-6-4l-2.500-4c-.7-1.400 1-2.500 2-1.300z', gear: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4', x: 'M6 6l12 12M18 6 6 18', send: 'M4 12h15M13 6l6 6-6 6' } as const;
+export function icon(n: keyof typeof ICONS): SVGSVGElement { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', ICONS[n]); s.append(p); return s; }

@@ -1,6 +1,6 @@
 # Kế hoạch kiểm thử
 
-Trạng thái: ĐỀ XUẤT, chờ chủ dự án duyệt (A-003). Ngày 25/12/2026. CHƯA bài nào ở đây được chạy. Các ngưỡng là MỤC TIÊU, không phải kết quả.
+Trạng thái: ĐÃ DUYỆT (A-003), ngày 25/12/2026. M01, M02, M08, M09, M11 đã chạy ở giai đoạn 2 (kết quả thô trong `tests/results/`); các bài còn lại CHƯA chạy. Các ngưỡng là MỤC TIÊU, không phải kết quả.
 
 ## 1. Mười ba bài bắt buộc
 

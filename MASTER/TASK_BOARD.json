@@ -269,13 +269,19 @@
         "node scripts/check.mjs"
       ],
       "gate": "A-003",
-      "status": "REVIEW",
-      "review_result": null,
+      "status": "INTEGRATED",
+      "review_result": {
+        "verdict": "PASS",
+        "reviewer": "e02-qa",
+        "file": "MASTER/reviews/T-0006.r0.json",
+        "at": "2026-12-25T13:28:50+07:00",
+        "qa_run_logged": false
+      },
       "revision": 0,
       "blocked_count": 0,
       "workspace": ".",
       "created_at": "2026-12-25T12:35:09+07:00",
-      "updated_at": "2026-12-25T13:00:28+07:00",
+      "updated_at": "2026-12-25T13:28:50+07:00",
       "evidence": "MASTER/evidence/T-0006.r0.json",
       "submitted_at": "2026-12-25T13:00:28+07:00"
     },

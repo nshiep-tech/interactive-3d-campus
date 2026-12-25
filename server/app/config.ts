@@ -15,5 +15,5 @@ export function readConfig(env: Record<string, string | undefined>): Config {
   if (!local && env.LIVEKIT_API_SECRET === 'secret') throw new Error('Không dùng khóa LiveKit mặc định của chế độ --dev ngoài localhost');
   const origins = list(env.ALLOWED_ORIGINS); if (!local && !origins.length) throw new Error('Thiếu ALLOWED_ORIGINS');
   const sp = env.CAMPUS_SPAWN ? env.CAMPUS_SPAWN.split(',').map(Number) : null; if (sp && (sp.length !== 2 || sp.some((v) => !Number.isFinite(v)))) throw new Error('CAMPUS_SPAWN phải có dạng x,z');
-  return { host, port, secret, accessCode: env.ACCESS_CODE ?? '', hostCode: env.HOST_CODE ?? '', origins: origins.length ? origins : ['http://localhost:5173', 'http://127.0.0.1:5173', 'http://localhost:4173', 'http://127.0.0.1:4173'], trustedIps: list(env.RATE_LIMIT_TRUSTED_IPS), trustProxy: env.TRUST_PROXY === '1', spawn: sp as [number, number] | null };
+  return { host, port, secret, accessCode: env.ACCESS_CODE ?? '', hostCode: env.HOST_CODE ?? '', origins: origins.length ? origins : ['localhost', '127.0.0.1'].flatMap((h) => [port, 5173, 4173].map((p) => `http://${h}:${p}`)), trustedIps: list(env.RATE_LIMIT_TRUSTED_IPS), trustProxy: env.TRUST_PROXY === '1', spawn: sp as [number, number] | null };
 }

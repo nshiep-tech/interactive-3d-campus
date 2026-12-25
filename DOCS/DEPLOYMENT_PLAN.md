@@ -1,6 +1,6 @@
 # Kế hoạch triển khai
 
-Trạng thái: ĐỀ XUẤT, chờ chủ dự án duyệt (A-003). Ngày 25/12/2026. Giai đoạn 1 không triển khai gì. Đây là thiết kế cho giai đoạn 2 trở đi.
+Trạng thái: ĐÃ DUYỆT (A-003), ngày 25/12/2026. Giai đoạn 1 không triển khai gì. Đây là thiết kế cho giai đoạn 2 trở đi.
 
 ## 1. Thành phần
 

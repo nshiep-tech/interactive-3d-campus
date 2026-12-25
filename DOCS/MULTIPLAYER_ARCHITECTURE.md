@@ -1,6 +1,6 @@
 # Kiến trúc nhiều người chơi
 
-Trạng thái: ĐỀ XUẤT, chờ chủ dự án duyệt (A-003). Ngày 25/12/2026. Hợp đồng: `design/protocol.ts`.
+Trạng thái: ĐÃ DUYỆT (A-003), ngày 25/12/2026. Hợp đồng: `design/protocol.ts`.
 
 ## 1. Lựa chọn: Colyseus 0.18, server giữ quyền quyết định
 

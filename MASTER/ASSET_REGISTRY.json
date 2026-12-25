@@ -23,27 +23,6 @@
       "registered_at": "2026-12-25T12:09:53+07:00"
     },
     {
-      "id": "lecture-hall",
-      "name": "Giảng đường 160 chỗ",
-      "category": "buildings",
-      "version": "0.1.0",
-      "path": "assets/buildings/lecture-hall",
-      "glb": "assets/buildings/lecture-hall/lecture-hall.glb",
-      "sha256": "882a150b8d714bfdcbd99be1532a608ab610f1965bd206ce42ab927d6d59774a",
-      "bytes": 146668,
-      "triangles": 1304,
-      "size_m": [
-        18.6,
-        5,
-        16.6
-      ],
-      "owner": "b01-architecture",
-      "task_id": "T-0002",
-      "license": "CC0-1.0",
-      "source": "Tự tạo bằng tools/glb-writer.mjs",
-      "registered_at": "2026-12-25T12:29:39+07:00"
-    },
-    {
       "id": "lecture-podium",
       "name": "Bục giảng",
       "category": "furniture",
@@ -84,6 +63,27 @@
       "license": "CC0-1.0",
       "source": "Tự tạo bằng tools/glb-writer.mjs",
       "registered_at": "2026-12-25T12:29:39+07:00"
+    },
+    {
+      "id": "lecture-hall",
+      "name": "Giảng đường 160 chỗ",
+      "category": "buildings",
+      "version": "0.2.0",
+      "path": "assets/buildings/lecture-hall",
+      "glb": "assets/buildings/lecture-hall/lecture-hall.glb",
+      "sha256": "882a150b8d714bfdcbd99be1532a608ab610f1965bd206ce42ab927d6d59774a",
+      "bytes": 146668,
+      "triangles": 1304,
+      "size_m": [
+        18.6,
+        5,
+        16.6
+      ],
+      "owner": "b01-architecture",
+      "task_id": "T-0006",
+      "license": "CC0-1.0",
+      "source": "Tự tạo bằng tools/glb-writer.mjs",
+      "registered_at": "2026-12-25T13:28:50+07:00"
     }
   ]
 }

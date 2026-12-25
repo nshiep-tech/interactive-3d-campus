@@ -71,8 +71,8 @@ test('danh sách người nghe voice: bật dưới 18 m, tắt trên 22 m, có 
   await b.go(6, -35); await until(() => !a.audience.length, 'ra xa thì hết nghe'); await b.go(6, -50); await until(() => a.audience.includes(b.id), 'lại gần'); await ask(b, 'block', { userId: a.id, blocked: true }); await until(() => !a.audience.length, 'chặn'); await out(a, b);
 });
 test('giảng viên tắt tiếng và mời ra; khách không làm được', async () => {
-  const h = await enter('thay', 'host'), g = await enter(); assert.equal((await ask(g, 'hostAction', { kind: 'kick', target: h.id })).code, 'FORBIDDEN'); g.room.send('voiceState', { voice: VoiceState.Open, profile: 'normal' }); await until(() => h.seen(g.id)!.voice === 2, 'mở micro');
-  assert.ok((await ask(h, 'hostAction', { kind: 'mute', target: g.id })).ok); assert.ok(calls.includes(`publish ${g.id} false`)); await until(() => h.seen(g.id)!.voice === VoiceState.Muted, 'bị tắt tiếng'); assert.equal((await ask(g, 'chat', { scope: 'campus', text: 'x' })).code, 'FORBIDDEN'); assert.ok(campus.query.isMuted(g.id));
+  const h = await enter('thay', 'host'), g = await enter(); assert.equal((await ask(g, 'hostAction', { kind: 'kick', target: h.id })).code, 'FORBIDDEN'); g.room.send('voiceState', { voice: VoiceState.Open, profile: 'normal' }); await until(() => h.seen(g.id)?.voice === 2, 'mở micro');
+  assert.ok((await ask(h, 'hostAction', { kind: 'mute', target: g.id })).ok); assert.ok(calls.includes(`publish ${g.id} false`)); await until(() => h.seen(g.id)?.voice === VoiceState.Muted, 'bị tắt tiếng'); assert.equal((await ask(g, 'chat', { scope: 'campus', text: 'x' })).code, 'FORBIDDEN'); assert.ok(campus.query.isMuted(g.id));
   assert.ok((await ask(h, 'hostAction', { kind: 'kick', target: g.id })).ok); await until(() => g.left === CLOSE.KICKED, 'bị mời ra'); assert.ok(campus.query.isKicked(g.id)); await assert.rejects(enter(g.id)); assert.equal(campus.query.count(), 1); await out(h);
 });
 test('kết nối mới cùng userId thay kết nối cũ, giữ vị trí; rớt mạng giữ chỗ rồi mới mất', async () => {

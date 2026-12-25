@@ -17,7 +17,8 @@ export function createVoiceClient(o: { mode?: PlaybackMode; rawMic?: boolean } =
   const safe = async (f: () => unknown) => { try { await f(); } catch (e) { console.warn('voice', e); } };
   /** Người nói quyết định ai được nghe mình. Phải gọi trước khi có luồng nào được phát. */
   const lock = () => { try { room?.localParticipant.setTrackSubscriptionPermissions(false, audience.map((u) => ({ participantIdentity: u, allowAll: true }))); } catch (e) { console.warn('voice', e); } };
-  async function applyMute(): Promise<void> { const t = track; if (!t) return; if (live()) { if (t.isMuted) await t.unmute(); } else if (!t.isMuted) await t.mute(); if (track === t && live() === t.isMuted) await applyMute(); }
+  async function applyMute(): Promise<void> { const t = track; if (!t) return; t.mediaStreamTrack.enabled = live(); // im ngay lập tức, không chờ LiveKit
+    if (live()) { if (t.isMuted) await t.unmute(); } else if (!t.isMuted) await t.mute(); if (track === t && live() === t.isMuted) await applyMute(); }
   async function publish(): Promise<void> {
     const r = room, t = track; if (!r || !t || published || status !== 'online' || r.localParticipant.permissions?.canPublish === false) return; published = true;
     try { await applyMute(); lock(); await r.localParticipant.publishTrack(t, { source: Track.Source.Microphone, audioPreset: AudioPresets.speech, dtx: true, red: true, stopMicTrackOnMute: false }); } catch (e) { published = false; console.warn('voice: chưa phát được micro', e); }
@@ -35,7 +36,7 @@ export function createVoiceClient(o: { mode?: PlaybackMode; rawMic?: boolean } =
     if (!wanted) { void r.disconnect(); return; } lock(); set('online'); await publish();
   }
   async function retry(getToken: () => Promise<{ url: string; token: string }>): Promise<void> {
-    set('reconnecting'); for (let wait = 1500; wanted; wait = Math.min(wait * 1.6, 15_000)) { await new Promise((r) => setTimeout(r, wait)); if (!wanted) return; try { await open(getToken); return; } catch (e) { console.warn('voice: chưa nối được', (e as Error).message); set('reconnecting'); } }
+    set('reconnecting'); for (let wait = 3000; wanted; wait = Math.min(wait * 1.8, 20_000)) { await new Promise((r) => setTimeout(r, wait)); if (!wanted) return; try { await open(getToken); return; } catch (e) { console.warn('voice: chưa nối được', (e as Error).message); set('reconnecting'); } }
   }
   const wake = () => play?.resume();
 
@@ -46,7 +47,7 @@ export function createVoiceClient(o: { mode?: PlaybackMode; rawMic?: boolean } =
     get voiceState() { return !track ? VoiceState.Off : live() ? VoiceState.Open : VoiceState.Muted; },
     setMic(m) {
       const run = async (): Promise<'ok' | 'denied' | 'no-device'> => {
-        if (m === 'off') { mic = 'off'; talking = false; const t = track; track = null; changed(); if (t) { if (published && room) await safe(() => room!.localParticipant.unpublishTrack(t, true)); published = false; t.stop(); } return 'ok'; }
+        if (m === 'off') { mic = 'off'; talking = false; const t = track; track = null; if (t) t.mediaStreamTrack.enabled = false; changed(); if (t) { if (published && room) await new Promise((r) => setTimeout(r, 250)); /* gửi nốt khoảng lặng, nếu cắt ngay bên nghe sẽ kéo dài âm cuối */ if (published && room) await safe(() => room!.localParticipant.unpublishTrack(t, true)); published = false; t.stop(); } return 'ok'; }
         if (!track) {
           const raw = o.rawMic ? { echoCancellation: false, noiseSuppression: false, autoGainControl: false } : { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
           try { track = await createLocalAudioTrack(raw); } catch (e) { const n = (e as DOMException).name; console.warn('voice: không mở được micro', n); changed(); return n === 'NotFoundError' || n === 'NotReadableError' || !navigator.mediaDevices ? 'no-device' : 'denied'; }

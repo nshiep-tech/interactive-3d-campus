@@ -38,5 +38,5 @@ export default defineConfig({
   base: './', // chạy được dưới đường dẫn con của GitHub Pages
   plugins: [campusData()],
   build: { target: 'es2022', chunkSizeWarningLimit: 1500 },
-  server: { host: '127.0.0.1', port: 5173, strictPort: true, proxy: { '/api': 'http://127.0.0.1:2567', '/health': 'http://127.0.0.1:2567' } },
+  server: { host: '127.0.0.1', port: 5173, strictPort: true },
 });

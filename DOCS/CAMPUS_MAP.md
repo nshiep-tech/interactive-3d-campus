@@ -1,6 +1,6 @@
 # Quy hoạch mặt bằng
 
-Trạng thái: ĐỀ XUẤT, chờ chủ dự án duyệt (A-003). Ngày 25/12/2026.
+Trạng thái: ĐÃ DUYỆT (A-003), ngày 25/12/2026.
 
 Dữ liệu: `campus/proposals/campus-map-0.2.0.json`. Bản đang có hiệu lực vẫn là `campus/campus-map.json` 0.1.0 (đã duyệt); 0.2.0 chỉ THÊM, không sửa mục nào đã duyệt. Kiểm tra bằng `node DOCS/design/map-check.mjs`.
 

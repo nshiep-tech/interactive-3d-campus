@@ -1,6 +1,6 @@
 # Giao thức mạng
 
-Trạng thái: ĐỀ XUẤT, chờ chủ dự án duyệt (A-003). Ngày 25/12/2026. Định nghĩa đầy đủ bằng TypeScript: `design/protocol.ts` cùng `design/world-schema.ts` và `design/app-contract.ts` (đã qua kiểm tra kiểu với TypeScript 7.1.2). Tài liệu này giải thích cách dùng; khác nhau thì file .ts đúng.
+Trạng thái: ĐÃ DUYỆT (A-003), ngày 25/12/2026. Định nghĩa đầy đủ bằng TypeScript: `design/protocol.ts` cùng `design/world-schema.ts` và `design/app-contract.ts` (đã qua kiểm tra kiểu với TypeScript 7.1.2). Tài liệu này giải thích cách dùng; khác nhau thì file .ts đúng.
 
 ## 1. Kênh
 
