@@ -28,7 +28,7 @@ Nên đeo tai nghe khi thử voice, vì hai cửa sổ trên cùng một máy s�
 
 | Môi trường | Kết quả |
 | --- | --- |
-| Linux, Node 22.24, Chromium, đồ họa phần mềm | Đã chạy, 25/25 bài trong `tests/run.mjs` đạt |
+| Linux, Node 22.24, Chromium, đồ họa phần mềm | Đã chạy, 26/26 bài trong `tests/run.mjs` đạt |
 | Windows 10 | CHƯA THỬ. Tường lửa có thể hỏi quyền cho livekit-server.exe |
 | macOS | CHƯA THỬ. LiveKit cài bằng `brew install livekit`, rồi đặt `LIVEKIT_BIN` |
 | Điện thoại thật, Safari | CHƯA THỬ |
