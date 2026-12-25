@@ -19,8 +19,8 @@ export const createVoiceServer = ({ env, log }: Pick<ServerDeps, 'env' | 'log'>)
   const safe = async (name: string, f: () => Promise<unknown>) => { try { await f(); return true; } catch (e) { log('voice_error', { name, reason: (e as Error).message }); return false; } };
   return {
     guard(room) {
-      let running = false; const t = setInterval(async () => {
-        if (running || up === 'down') return; running = true;
+      let running = false, empty = false; const t = setInterval(async () => {
+        if (running || up === 'down' || (empty && !room.count())) return; empty = !room.count(); running = true; // không có ai thì chỉ quét thêm một lần rồi nghỉ
         try { for (const p of await api.listParticipants(ROOM)) { if (!room.has(p.identity)) await api.removeParticipant(ROOM, p.identity); else if (room.isMuted(p.identity) && p.permission?.canPublish) await api.updateParticipant(ROOM, p.identity, undefined, { canSubscribe: true, canPublish: false, canPublishData: false, canPublishSources: [TrackSource.MICROPHONE] }); } } catch { /* chưa có phòng voice hoặc LiveKit vừa tắt: lần sau kiểm lại */ } finally { running = false; }
       }, SWEEP_MS); t.unref(); return () => clearInterval(t);
     },

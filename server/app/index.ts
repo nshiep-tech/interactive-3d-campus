@@ -30,7 +30,7 @@ async function readBody(req: IncomingMessage): Promise<unknown> {
 }
 
 export function createHandler(cfg: Config, deps: ServerDeps, room: RoomQuery, voice: VoiceServer): Handler {
-  const sessions = new PerMinute(LIMITS.sessionsPerMinutePerIp), tokens = new PerMinute(LIMITS.voiceTokensPerMinute);
+  const sessions = new PerMinute(cfg.sessionsPerMinute), tokens = new PerMinute(LIMITS.voiceTokensPerMinute);
   const ipOf = (req: IncomingMessage) => ((cfg.trustProxy && String(req.headers['x-forwarded-for'] ?? '').split(',').at(-1)!.trim()) || req.socket.remoteAddress || '?').replace(/^::ffff:/, '');
   return (req, res, next) => {
     const path = (req.url ?? '').split('?')[0];

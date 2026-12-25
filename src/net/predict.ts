@@ -27,6 +27,9 @@ export class Predictor {
     return out;
   }
 
+  /** Không có server (tham quan một mình): coi như đã xác nhận. */
+  acknowledge(seq: number): void { while (this.pending.length && !seqNewer(this.pending[0]!.i.seq, seq)) this.pending.shift(); }
+
   /** x, y, z của server là cm, tính tới hết input lastInput. */
   confirm(s: { x: number; y: number; z: number; yaw: number; lastInput: number }): void {
     let hit: Pending | undefined; while (this.pending.length && !seqNewer(this.pending[0]!.i.seq, s.lastInput)) hit = this.pending.shift();
