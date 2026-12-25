@@ -1,6 +1,6 @@
 # Kiến trúc tổng thể
 
-Phiên bản 0.1.0. Trạng thái: ĐỀ XUẤT, chờ chủ dự án duyệt (xem `MASTER/APPROVAL_QUEUE.json`).
+Phiên bản 0.1.0. Trạng thái: ĐÃ DUYỆT ngày 25/12/2026 (A-001).
 
 ## 1. Hệ thống gồm bốn lớp
 

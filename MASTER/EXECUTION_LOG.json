@@ -1,1 +1,80 @@
-{ "schema_version": 1, "events": [] }
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "at": "2026-12-25T12:06:11+07:00",
+      "type": "task",
+      "task_id": "T-0001",
+      "agent": "c01-furniture",
+      "from": null,
+      "to": "NOT_STARTED",
+      "title": "Ghế giảng đường mặt gập"
+    },
+    {
+      "at": "2026-12-25T12:06:11+07:00",
+      "type": "task",
+      "task_id": "T-0001",
+      "agent": "c01-furniture",
+      "from": "NOT_STARTED",
+      "to": "IN_PROGRESS"
+    },
+    {
+      "at": "2026-12-25T12:07:57+07:00",
+      "type": "check",
+      "task_id": "T-0001",
+      "passed": true,
+      "evidence": "MASTER/evidence/T-0001.r0.json"
+    },
+    {
+      "at": "2026-12-25T12:07:57+07:00",
+      "type": "task",
+      "task_id": "T-0001",
+      "agent": "c01-furniture",
+      "from": "IN_PROGRESS",
+      "to": "REVIEW"
+    },
+    {
+      "at": "2026-12-25T12:09:53+07:00",
+      "type": "task",
+      "task_id": "T-0001",
+      "agent": "c01-furniture",
+      "from": "REVIEW",
+      "to": "APPROVED",
+      "review": "MASTER/reviews/T-0001.r0.json",
+      "verdict": "PASS",
+      "qa_run_logged": false
+    },
+    {
+      "at": "2026-12-25T12:09:53+07:00",
+      "type": "task",
+      "task_id": "T-0001",
+      "agent": "c01-furniture",
+      "from": "APPROVED",
+      "to": "INTEGRATED"
+    },
+    {
+      "at": "2026-12-25T12:09:53+07:00",
+      "type": "approval",
+      "id": "A-001",
+      "title": "Duyệt kiến trúc và mặt bằng campus 0.1.0"
+    },
+    {
+      "at": "2026-12-25T12:09:53+07:00",
+      "type": "approval",
+      "id": "A-002",
+      "title": "Merge integration vào main lần đầu"
+    },
+    {
+      "at": "2026-12-25T12:20:47+07:00",
+      "type": "approval",
+      "id": "A-001",
+      "decision": "APPROVED"
+    },
+    {
+      "at": "2026-12-25T12:20:47+07:00",
+      "type": "approval",
+      "id": "A-002",
+      "decision": "APPROVED"
+    }
+  ]
+}

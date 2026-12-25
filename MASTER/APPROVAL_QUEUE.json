@@ -1,1 +1,28 @@
-{ "schema_version": 1, "next_id": 1, "items": [] }
+{
+  "schema_version": 1,
+  "next_id": 3,
+  "items": [
+    {
+      "id": "A-001",
+      "status": "APPROVED",
+      "created_at": "2026-12-25T12:09:53+07:00",
+      "title": "Duyệt kiến trúc và mặt bằng campus 0.1.0",
+      "detail": "Campus 240 x 180 m, 4 zone, 5 điểm nối đường, 3 nền nhà, ngân sách tài nguyên. Xem DOCS/MASTER_ARCHITECTURE.md và campus/campus-map.json.",
+      "action": "Đồng ý, hoặc nêu chỗ cần đổi trước khi làm cảnh quan và tòa nhà",
+      "task_id": null,
+      "resolved_at": "2026-12-25T12:20:47+07:00",
+      "note": "Chủ dự án đồng ý trong hội thoại 25/12/2026"
+    },
+    {
+      "id": "A-002",
+      "status": "APPROVED",
+      "created_at": "2026-12-25T12:09:53+07:00",
+      "title": "Merge integration vào main lần đầu",
+      "detail": "Gồm module ghế giảng đường đã qua QA và báo cáo triển khai.",
+      "action": "Đồng ý thì MASTER chạy skill release-campus",
+      "task_id": "T-0001",
+      "resolved_at": "2026-12-25T12:20:47+07:00",
+      "note": "Chủ dự án đồng ý trong hội thoại 25/12/2026"
+    }
+  ]
+}

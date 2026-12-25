@@ -1,0 +1,74 @@
+{
+  "task_id": "T-0001",
+  "revision": 0,
+  "reviewer": "e02-qa",
+  "completed": [
+    "Đo độc lập GLB bằng mã Node tự viết (đọc nhị phân, biến đổi node, SAT, cắt đa giác)",
+    "Quét seat_pivot từ 0 đến -75 độ, bước 0,5 độ",
+    "Kiểm tra liên thông ở tư thế ngồi, gập và riêng phần tĩnh",
+    "Build lại hai lần (khác thư mục chạy, TZ) và so khớp từng byte",
+    "Chạy check.mjs"
+  ],
+  "output_files": [
+    "assets/furniture/lecture-chair/build.mjs",
+    "assets/furniture/lecture-chair/lecture-chair.glb",
+    "assets/furniture/lecture-chair/module.json"
+  ],
+  "criteria": [
+    {
+      "text": "Kích thước tổng: rộng 0,50 đến 0,62 m; cao 0,78 đến 0,95 m; sâu 0,48 đến 0,65 m",
+      "met": true,
+      "evidence": "Rộng 0,5680; cao 0,8599; sâu 0,5215 m; đáy y = 0; khớp size_m trong module.json"
+    },
+    {
+      "text": "Mặt trên của mặt ghế cao 0,42 đến 0,46 m; tựa lưng nghiêng về sau 5 đến 12 độ",
+      "met": true,
+      "evidence": "mat_ghe y từ 0,4250 đến 0,4550 m; pháp tuyến mặt trước tua_lung (0; 0,1392; 0,9903) = nghiêng 8,000 độ về sau"
+    },
+    {
+      "text": "Không quá 1.500 tam giác và không quá 3 vật liệu",
+      "met": true,
+      "evidence": "424 tam giác; 2 vật liệu (kim_loai, go)"
+    },
+    {
+      "text": "Node seat_pivot nằm đúng trục quay; gập 75 độ không xuyên tựa lưng quá 1 cm và không chạm tay vịn",
+      "met": true,
+      "evidence": "seat_pivot tại (0; 0,44; -0,139), rotation đơn vị, trùng tâm truc_quay và mép sau mat_ghe. Quét 0..-75: khe nhỏ nhất tới tua_lung 46,8 mm, do_lung 31,7 mm, tay_vin 10,0 mm, tru 20 mm, chong_tay 25 mm; phần giao duy nhất là truc_quay nằm trong mặt ghế (trục, có chủ ý). Tới -90 độ vẫn không chạm"
+    },
+    {
+      "text": "Mọi khối được nối với nhau xuống sàn, không có khối lơ lửng, không có hai mặt trùng khít cùng hướng",
+      "met": true,
+      "evidence": "22/22 khối là một thành phần liên thông chạm sàn (ngồi và gập); 19 khối tĩnh tự liên thông. Không cặp tam giác cùng hướng nào chồng diện tích trong dung sai 0,5 mm (0 và -75 độ)"
+    },
+    {
+      "text": "Chạy lại build.mjs cho ra file GLB giống hệt; node scripts/check.mjs đạt",
+      "met": true,
+      "evidence": "sha256 trước và sau trùng nhau (caeed4f2...7478); cmp = 0 khi chạy từ thư mục khác; check.mjs đạt 7/7"
+    }
+  ],
+  "test_results": [
+    {
+      "command": "node assets/furniture/lecture-chair/build.mjs",
+      "exit_code": 0,
+      "summary": "34692 byte, giống hệt bản đã nộp"
+    },
+    {
+      "command": "node scripts/check.mjs",
+      "exit_code": 0,
+      "summary": "Đạt 7/7 nhóm"
+    },
+    {
+      "command": "node <thư mục tạm mktemp>/m.mjs <bản sao>/lecture-chair.glb",
+      "exit_code": 0,
+      "summary": "Phép đo độc lập: kích thước, pivot, va chạm, liên thông, mặt trùng; chiều mặt và pháp tuyến đúng cả 22 khối"
+    },
+    {
+      "command": "cmp <bản sao gốc> assets/furniture/lecture-chair/lecture-chair.glb",
+      "exit_code": 0,
+      "summary": "Không khác byte nào"
+    }
+  ],
+  "open_issues": [],
+  "verdict": "PASS",
+  "recommendation": "Duyệt. Lưu ý cho D01: quay seat_pivot.rotation.x từ 0 đến -75 độ; chốt đỡ hở 1 mm dưới mặt ghế nên không được quay góc dương (ở +1 độ đã chạm chốt)."
+}

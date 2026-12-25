@@ -7,7 +7,7 @@ Hệ thống nhiều Agent để xây campus đại học 3D. Anh chỉ nói chu
 ## Cần có
 
 - Claude Code (đã kiểm thử với 2.1.358), đăng nhập bằng gói đang dùng
-- Git (trên Windows cài Git for Windows, có kèm Git Bash)
+- Git (trên Windows cài Git for Windows, có kèm Git Bash). Đặt tên một lần: `git config --global user.name "..."` và `git config --global user.email "..."`
 - Node.js 20 trở lên
 
 ## Bắt đầu

@@ -35,6 +35,7 @@ export function readJson(p, root = ROOT) {
 
 export function writeJson(p, data) {
   const f = abs(p);
+  fs.mkdirSync(path.dirname(f), { recursive: true }); // Git không giữ thư mục rỗng
   const tmp = `${f}.${process.pid}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(data, null, 2) + '\n');
   // Windows có thể tạm khóa file đích (trình diệt virus, trình soạn thảo).
