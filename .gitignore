@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.claude/worktrees/
+.claude/settings.local.json
+MASTER/.lock/
+MASTER/STOP
+*.log
+.DS_Store
+Thumbs.db

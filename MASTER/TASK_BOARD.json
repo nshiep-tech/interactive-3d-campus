@@ -1,0 +1,1 @@
+{ "schema_version": 1, "limits": { "max_parallel": 2, "max_revisions": 2, "max_blocked": 1 }, "next_id": 1, "tasks": [], "dropped": [] }

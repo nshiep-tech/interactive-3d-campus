@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "note": "Lãnh thổ file của từng Agent. scripts/campus.mjs từ chối task có output_files nằm ngoài lãnh thổ; hook guard chặn Agent con ghi ra ngoài output_files của task đang giao.",
+  "agents": {
+    "m00-architect": { "code": "M00", "role": "Kiến trúc sư campus", "territory": ["DOCS/**", "campus/*.json"] },
+    "a01-character": { "code": "A01", "role": "Mô hình nhân vật", "territory": ["assets/characters/*/base/**"] },
+    "a02-appearance": { "code": "A02", "role": "Ngoại hình nhân vật", "territory": ["assets/characters/*/appearance/**"] },
+    "a03-rigging-animation": { "code": "A03", "role": "Xương và chuyển động", "territory": ["assets/characters/*/rig/**", "assets/animations/**"] },
+    "b01-architecture": { "code": "B01", "role": "Tòa nhà và phòng", "territory": ["assets/buildings/**"] },
+    "b02-landscape-gate": { "code": "B02", "role": "Cảnh quan cổng và trục vào", "zone": "z1-gate", "territory": ["assets/landscape/z1-gate/**", "campus/zones/z1-gate.json"] },
+    "b03-landscape-plaza": { "code": "B03", "role": "Cảnh quan sân trường", "zone": "z2-plaza", "territory": ["assets/landscape/z2-plaza/**", "campus/zones/z2-plaza.json"] },
+    "b04-landscape-garden": { "code": "B04", "role": "Cảnh quan vườn cây", "zone": "z3-garden", "territory": ["assets/landscape/z3-garden/**", "campus/zones/z3-garden.json"] },
+    "b05-landscape-outdoor": { "code": "B05", "role": "Cảnh quan sân ngoài trời", "zone": "z4-outdoor", "territory": ["assets/landscape/z4-outdoor/**", "campus/zones/z4-outdoor.json"] },
+    "c01-furniture": { "code": "C01", "role": "Nội thất", "territory": ["assets/furniture/**"] },
+    "c02-props": { "code": "C02", "role": "Đạo cụ và thiết bị", "territory": ["assets/props/**"] },
+    "d01-interaction": { "code": "D01", "role": "Tương tác", "territory": ["src/interaction/**"] },
+    "d02-scenario": { "code": "D02", "role": "Kịch bản", "territory": ["src/scenarios/**", "campus/scenarios/**"] },
+    "e01-runtime": { "code": "E01", "role": "Runtime Three.js", "territory": ["src/runtime/**", "src/types/**", "src/*.ts", "public/**", "index.html", "package.json", "package-lock.json", "tsconfig.json", "vite.config.ts", "tools/**"] },
+    "e02-qa": { "code": "E02", "role": "Kiểm thử và hiệu năng", "territory": ["tests/**", "MASTER/reviews/**"] }
+  }
+}

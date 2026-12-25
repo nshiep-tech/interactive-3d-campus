@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "approval": "PROPOSED",
+  "coordinate_system": { "unit": "m", "up": "+Y", "east": "+X", "south": "+Z", "origin": "Tâm sân trường, cao độ mặt sân y = 0", "asset_front": "+Z", "asset_origin": "Giữa đáy vật thể" },
+  "bounds": { "x": [-120, 120], "z": [-90, 90] },
+  "zones": [
+    { "id": "z1-gate", "name": "Cổng và trục vào", "owner": "b02-landscape-gate", "x": [-120, 120], "z": [60, 90] },
+    { "id": "z2-plaza", "name": "Sân trường trung tâm", "owner": "b03-landscape-plaza", "x": [-40, 40], "z": [-90, 60] },
+    { "id": "z3-garden", "name": "Vườn cây phía tây", "owner": "b04-landscape-garden", "x": [-120, -40], "z": [-90, 60] },
+    { "id": "z4-outdoor", "name": "Sân thể thao và hoạt động ngoài trời", "owner": "b05-landscape-outdoor", "x": [40, 120], "z": [-90, 60] }
+  ],
+  "connectors": [
+    { "id": "k1", "between": ["z1-gate", "z2-plaza"], "at": [0, 60], "path_width": 8 },
+    { "id": "k2", "between": ["z2-plaza", "z3-garden"], "at": [-40, 0], "path_width": 4 },
+    { "id": "k3", "between": ["z2-plaza", "z4-outdoor"], "at": [40, 0], "path_width": 4 },
+    { "id": "k4", "between": ["z1-gate", "z3-garden"], "at": [-80, 60], "path_width": 4 },
+    { "id": "k5", "between": ["z1-gate", "z4-outdoor"], "at": [80, 60], "path_width": 4 }
+  ],
+  "building_pads": [
+    { "id": "lecture-hall", "name": "Giảng đường", "zone": "z2-plaza", "x": [-30, 30], "z": [-85, -55] },
+    { "id": "classrooms", "name": "Nhà phòng học", "zone": "z3-garden", "x": [-95, -50], "z": [-80, -55] },
+    { "id": "laboratory", "name": "Nhà thí nghiệm", "zone": "z4-outdoor", "x": [50, 95], "z": [-80, -55] }
+  ],
+  "budgets": {
+    "note": "Đặt cho laptop đồ họa tích hợp và điện thoại.",
+    "scene": { "triangles": 500000, "draw_calls": 200, "download_mb": 30 },
+    "per_module": {
+      "furniture": { "triangles": 3000, "kb": 300 },
+      "props": { "triangles": 5000, "kb": 500 },
+      "buildings": { "triangles": 60000, "kb": 4000 },
+      "landscape": { "triangles": 40000, "kb": 4000 },
+      "characters": { "triangles": 60000, "kb": 8000 }
+    }
+  }
+}
