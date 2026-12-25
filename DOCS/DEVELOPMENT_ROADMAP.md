@@ -62,3 +62,12 @@ Rủi ro lớn thử trước: tiếng vọng trên Chromium và netcode của C
 - Giai đoạn 3: thuê VPS và Caddy (S01); kết nối lại (N01); LOD nhân vật và 4 mẫu (A01, A03); giới hạn 8 luồng và chống nghe lén (V01); danh sách người chơi, bản đồ (U01); 20 client tự động (E02); ngồi ghế, đứng lên, trả ghế với Interaction Engine tối thiểu (D01, N01), vì M10 và M12 cần ghế.
 - Giai đoạn 4: Interaction Engine đủ loại vật thể (D01); vẫy tay, gật đầu, đi cùng, nhóm (N01, D01); nhà phòng học, thí nghiệm, thư viện, khu sinh hoạt (B01); cảnh quan bốn khu (B02 đến B05); máy tính, thiết bị thí nghiệm (C02); kịch bản (D02).
 - Giai đoạn 5: tối ưu, thử trình duyệt, hướng dẫn, phát hành.
+
+## 5. Nhân vật AI trong campus (ghi lại để làm sau giai đoạn 2, chưa đưa lên Task Board)
+
+Mục tiêu của dự án có phần các nhân vật thông minh nói chuyện với nhau và với người. Thiết kế hiện tại đã đủ chỗ cho việc này:
+
+- Nhân vật AI là một người chơi do server điều khiển: gửi cùng loại input, cùng hàm `step()`, cùng giới hạn tốc độ và chat như người thật. Không cần đổi giao thức; cần thêm một dấu hiệu "đây là nhân vật AI" để người khác luôn biết.
+- Bước 1, không cần mô hình ngôn ngữ, miễn phí: đi theo lịch, chào người lại gần, chỉ đường, trả lời theo bộ câu hỏi soạn sẵn. Đưa vào giai đoạn 4 cùng kịch bản hoạt động.
+- Bước 2, hội thoại tự do: cần một mô hình ngôn ngữ. Ràng buộc là không dùng API trả phí, nên phải là mô hình mở chạy trên máy của dự án. Tốc độ và chất lượng tiếng Việt CHƯA đo; phải thử riêng trước khi hứa. VPS nhỏ của phương án chi phí thấp nhiều khả năng không đủ, vì vậy đây là một quyết định riêng cần duyệt.
+- Bước 3, các nhân vật AI nói chuyện với nhau: giới hạn số lượt và chỉ chạy khi có người ở gần để không tốn máy.

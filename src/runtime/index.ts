@@ -32,7 +32,7 @@ export async function createRuntime(host: HTMLElement, typing: () => boolean, pr
 
   return {
     data, orbit, keyboard, scenery, avatars,
-    input(s) { const k = keyboard.move, x = k.x + s.x, y = k.y + s.y, n = Math.max(1, Math.hypot(x, y)), sn = Math.sin(orbit.yaw), cs = Math.cos(orbit.yaw); return { x: (y * sn - x * cs) / n, z: (y * cs + x * sn) / n, run: k.run || s.run }; },
+    input(s) { const k = typing() ? { x: 0, y: 0, run: false } : keyboard.move, x = k.x + s.x, y = k.y + s.y, n = Math.max(1, Math.hypot(x, y)), sn = Math.sin(orbit.yaw), cs = Math.cos(orbit.yaw); return { x: (y * sn - x * cs) / n, z: (y * cs + x * sn) / n, run: k.run || s.run }; },
     render(dt, frame, selfId, speaking, overhead) {
       for (const [id, a] of avatars) if (!frame.has(id) || frame.get(id)!.player.characterId !== a.characterId) { a.dispose(); avatars.delete(id); }
       const me = frame.get(selfId), order: { id: string; d: number }[] = [];
