@@ -28,7 +28,7 @@
     },
     "LOD2": {
       "node": "LOD2",
-      "triangles": 1171
+      "triangles": 1200
     }
   },
   "head_bone": "Bip01 Head",
@@ -103,5 +103,9 @@
       "seconds": 0.8,
       "loop": false
     }
+  },
+  "skirt_pitch": {
+    "sit": -0.552,
+    "bend": 0.393
   }
 }

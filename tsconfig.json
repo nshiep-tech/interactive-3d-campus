@@ -4,5 +4,5 @@
     "strict": true, "noEmit": true, "skipLibCheck": true, "erasableSyntaxOnly": true, "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true, "noUnusedLocals": true, "noFallthroughCasesInSwitch": true, "resolveJsonModule": true, "types": ["node"]
   },
-  "include": ["src", "shared", "server", "tests"]
+  "include": ["src", "shared", "server", "tests", "nhan-vat"]
 }

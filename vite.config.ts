@@ -37,6 +37,6 @@ function campusData(): Plugin {
 export default defineConfig({
   base: './', // chạy được dưới đường dẫn con của GitHub Pages
   plugins: [campusData()],
-  build: { target: 'es2022', chunkSizeWarningLimit: 1500 },
+  build: { target: 'es2022', chunkSizeWarningLimit: 1500, rolldownOptions: { input: { main: path.join(import.meta.dirname, 'index.html'), nhanVat: path.join(import.meta.dirname, 'nhan-vat/index.html') } } },
   server: { host: '127.0.0.1', port: 5173, strictPort: true },
 });

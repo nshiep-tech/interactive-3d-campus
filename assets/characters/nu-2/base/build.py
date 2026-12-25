@@ -133,7 +133,7 @@ def skin_below_hem(im):  # ảnh nền tô quần bảo hộ quá thấp so vớ
     uv = (T[low].reshape(-1, 2) * (np.array(im.size) - 1)).astype(int)
     skin = np.median(a[uv[:, 1], uv[:, 0], :3], 0)
     m = np.array(mask.filter(ImageFilter.MaxFilter(7))) > 0
-    dark = a[..., :3].astype(int) @ [1, 1, 1] < 330
+    dark = np.abs(a[..., :3].astype(int) - skin).sum(-1) > 45
     a[m & dark, :3] = skin
     return Image.fromarray(a)
 place('body', skin_below_hem(src_image('body')), 1024, 0, 1024, 1024, False)
@@ -373,6 +373,7 @@ def skirt_weights(P):
     th = np.arctan2(np.abs(x), z) / math.pi
     f = np.clip(1 - th * 2, 0, 1); b = np.clip(th * 2 - 1, 0, 1); sd = 1 - f - b
     lo = smooth01(0.80, 0.69, y)
+    leg = leg * (0.55 * f + 0.50 * sd + 0.42 * b)  # váy chỉ theo đùi một phần để gấu không bị hất lên khi bước
     D = np.zeros((n, len(joints))); D[:, J['Bip01 Pelvis']] = 1 - leg
     for s, k in (('L', Lf), ('R', 1 - Lf)):
         for nm, q in (('Front', f), ('Side', sd), ('Back', b)):
@@ -821,8 +822,10 @@ def pose(name, t=0.0):
     return Wq, Wp
 
 
-def sit_morph():
-    Wq, Wp = pose('Sit')
+def sit_morph(key, clip, at):
+    """Phủ váy lên đùi ở một tư thế: 'sit' khi đã ngồi, 'bend' khi đang cúi để ngồi xuống hoặc đứng lên."""
+    Wq, Wp = pose(clip, at)
+    PITCH[key] = round(math.atan2(*(Wq[J['Bip01 Pelvis']].apply([0, 1, 0])[[2, 1]])), 3)
     part = next(p for p in PARTS if p['name'] == 'skirt')
     P = part['P']; n = len(P)
     D = dense(part['J'], part['W'])
@@ -841,21 +844,25 @@ def sit_morph():
     sg = np.where(P[:, 0] >= 0, 1, -1)
     out = q.copy()
     for i in range(n):
-        u = s[i] * 0.27 + 0.02
+        u = s[i] * 0.31 + 0.02
         c = a0 + ax * u
         f = min(1, u / 0.36); r = 0.085 * (1 - f) + 0.062 * f
         hw_ = half0 * (1 - f) + half1 * f + r + 0.014
         e = min(1, th[i] * 2) if th[i] <= 0.5 else 1 - min(1, (th[i] - 0.5) * 2)
         x = sg[i] * hw_ * math.sin(min(1, e / 0.8) * math.pi / 2)
         edge = c[1] + r + 0.014 if th[i] <= 0.5 else c[1] - r - 0.008
+        if th[i] <= 0.5:  # vạt trước rủ xuống giữa hai đùi để che kín khi nhìn thẳng
+            edge -= 0.095 * smooth01(0.70, 0.97, s[i]) * (1 - smooth01(0.35, 0.85, abs(x) / max(half0 * (1 - f) + half1 * f, 1e-3)))
         y = c[1] + (edge - c[1]) * math.cos(max(0, (e - 0.55) / 0.45) * math.pi / 2)
         w = smooth01(0.08, 0.40, s[i])
         out[i] = q[i] * (1 - w) + np.array([x + c[0], y, c[2]]) * w
     d = np.linalg.solve(M + np.eye(3) * 1e-4, (out - q)[..., None])[..., 0]
-    part['M']['sit'] = np.clip(d, -0.4, 0.4)
+    part['M'][key] = np.clip(d, -0.4, 0.4)
 
 
-sit_morph()
+PITCH = {}
+sit_morph('sit', 'Sit', 0.0); sit_morph('bend', 'SitDown', 2.2)
+print('nghiêng hông', PITCH)
 
 # ================================================================= chiều cao đích
 top = max(p['P'][:, 1].max() for p in PARTS)
@@ -917,7 +924,7 @@ if others + hair_tris > BUDGET0:
         p['I'] = simplify(p, max(12, len(p['I']) // 3 * ratio), 0.05)
 
 FACE_MORPHS = ['blink', 'vui', 'ngacNhien', 'buon', 'ngaiNgung', 'phaCach', 'aa', 'oo', 'mim']
-lod0_body = compact(merge([p for p in PARTS if not p['face']], ['sit']))
+lod0_body = compact(merge([p for p in PARTS if not p['face']], ['sit', 'bend']))
 lod0_face = compact(merge([p for p in PARTS if p['face']], FACE_MORPHS))
 
 
@@ -938,8 +945,26 @@ def lod(target, drop):
     return compact(merge(fixed))
 
 
+def far_lod(alloc):
+    """LOD2: gộp theo tên phần rồi chia ngân sách tam giác theo tầm quan trọng của hình bóng, để không mất chân hay thủng áo."""
+    ps = []
+    for name, nt in alloc.items():
+        same = [p for p in PARTS if p['name'] == name]
+        if not same:
+            continue
+        q = compact(merge(same)); I = q['I'].astype(np.uint32)
+        if len(I) // 3 > nt:
+            best = simplify(q, nt, 1.0)
+            if len(best) // 3 > nt * 1.25:
+                dst = np.zeros(len(I), np.uint32); n = meshoptimizer.simplify_sloppy(dst, I, q['P'].astype(np.float32), target_index_count=nt * 3, target_error=1.0)
+                best = dst[:n].astype(int) if n else best
+            q['I'] = best
+        ps.append(q)
+    return compact(merge(ps))
+
+
 lod1 = lod(4600, {'blushfx', 'eyehi', 'mouth', 'zip', 'handle', 'button'})
-lod2 = lod(1150, {'blushfx', 'eyehi', 'mouth', 'zip', 'handle', 'button', 'pocket', 'piping', 'bagpocket', 'lash', 'cuff'})
+lod2 = far_lod({'skin': 210, 'socks': 70, 'shoes': 60, 'skirt': 120, 'blazer': 120, 'sleeve': 100, 'shirt': 16, 'bow': 50, 'bag': 50, 'haircap': 50, 'hair': 200, 'bang': 60, 'face': 70, 'iris': 12, 'lash': 10})
 
 # ================================================================= động tác
 KEEP = ['Idle', 'IdleLong', 'Walk', 'Run', 'SitDown', 'Sit', 'StandUp', 'Wave', 'Talk', 'Look', 'Listen', 'Nod', 'Bow', 'Laugh', 'Think']
@@ -1061,7 +1086,7 @@ def mesh_node(name, p, morphs=()):
     return len(ND) - 1
 
 
-b0 = mesh_node('LOD0_body', lod0_body, ['sit'])
+b0 = mesh_node('LOD0_body', lod0_body, ['sit', 'bend'])
 f0 = mesh_node('LOD0_face', lod0_face, FACE_MORPHS)
 ND.append({'name': 'LOD0', 'children': [b0, f0]}); g0 = len(ND) - 1
 g1 = mesh_node('LOD1', lod1); g2 = mesh_node('LOD2', lod2)
@@ -1105,7 +1130,7 @@ module = {
     'license': 'CC0 1.0 (lưới nền), MIT (chuyển động), phần còn lại của dự án', 'source': 'VRoid CC0 qua AI 3D Character Studio anime.glb; chuyển động Microsoft Rocketbox; xem LICENSE.txt',
     'shading': 'toon', 'height_m': HEIGHT,
     'lods': {'LOD0': {'node': 'LOD0', 'triangles': tris(lod0_body) + tris(lod0_face)}, 'LOD1': {'node': 'LOD1', 'triangles': tris(lod1)}, 'LOD2': {'node': 'LOD2', 'triangles': tris(lod2)}},
-    'head_bone': 'Bip01 Head', 'clips': clips,
+    'head_bone': 'Bip01 Head', 'clips': clips, 'skirt_pitch': PITCH,
 }
 json.dump(module, open(os.path.join(HERE, 'module.json'), 'w'), ensure_ascii=False, indent=2)
 print('tam giác', {k: v['triangles'] for k, v in module['lods'].items()}, 'KB', os.path.getsize(glb) // 1024, 'atlas KB', len(buf.getvalue()) // 1024, 'K', round(K, 3))

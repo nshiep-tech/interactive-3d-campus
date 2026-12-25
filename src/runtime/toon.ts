@@ -19,7 +19,7 @@ function material(map: THREE.Texture, shade: string, outline: number): THREE.Mes
   return m;
 }
 
-/** Thay vật liệu của một bản sao nhân vật. Viền chỉ thêm cho thân ở LOD0. Trả về hàm giải phóng. */
+/** Thay vật liệu của một bản sao nhân vật. Viền chỉ thêm cho thân ở LOD0 và vật cầm tay. Trả về hàm giải phóng. */
 export function applyToon(body: THREE.Object3D): () => void {
   const meshes: THREE.SkinnedMesh[] = [], made: THREE.Material[] = [];
   body.traverse((o) => { if (o instanceof THREE.SkinnedMesh) meshes.push(o); });
@@ -27,11 +27,11 @@ export function applyToon(body: THREE.Object3D): () => void {
     const map = (o.material as THREE.MeshStandardMaterial).map!, face = o.name.startsWith('LOD0_face');
     const m = material(map, face ? 'vec3(0.97, 0.89, 0.90)' : 'vec3(0.74, 0.70, 0.82)', 0);
     o.material = m; made.push(m);
-    if (o.name.startsWith('LOD0_body')) {
+    if (o.name.startsWith('LOD0_body') || o.name.startsWith('PROP_')) {
       const lm = material(map, '', 0.0022), line = new THREE.SkinnedMesh(o.geometry, lm);
       line.name = `${o.name}_line`; line.bind(o.skeleton, o.bindMatrix); line.frustumCulled = false;
       line.morphTargetInfluences = o.morphTargetInfluences; line.morphTargetDictionary = o.morphTargetDictionary;
-      o.parent!.add(line); made.push(lm);
+      (o.name.startsWith('PROP_') ? o : o.parent!).add(line); made.push(lm);
     }
   }
   return () => made.forEach((m) => m.dispose());

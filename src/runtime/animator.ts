@@ -9,21 +9,23 @@ export interface Motion { move: number; speed: number; turn: number; talking: bo
 export class Animator {
   current = '';
   private mixer: THREE.AnimationMixer; private actions = new Map<string, THREE.AnimationAction>(); private module: Module;
-  private hold = 0; private seated = false; private idle = 0; private turning = 0; private skirts: THREE.Mesh[] = [];
+  private hold = 0; private seated = false; private idle = 0; private turning = 0; private skirts: THREE.Mesh[] = []; private thighs: THREE.Object3D[] = []; private pelvis?: THREE.Object3D; private down = new THREE.Vector3(); private props = new Map<string, THREE.Object3D>(); private extra = 0;
   constructor(body: THREE.Object3D, clips: THREE.AnimationClip[], module: Module) {
     this.module = module; this.mixer = new THREE.AnimationMixer(body);
     for (const c of clips) { const a = this.mixer.clipAction(c); if (!module.clips?.[c.name]?.loop) { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; } this.actions.set(c.name, a); }
-    body.traverse((o) => { if (o instanceof THREE.Mesh && o.morphTargetDictionary?.['sit'] !== undefined) this.skirts.push(o); });
+    body.traverse((o) => { if (o instanceof THREE.Mesh && o.morphTargetDictionary?.['sit'] !== undefined) this.skirts.push(o); if (/^Bip01_[LR]_Thigh$/.test(o.name)) this.thighs.push(o); if (o.name === 'Bip01_Pelvis') this.pelvis = o; });
+    for (const n of new Set(Object.values(module.props ?? {}).flat())) { const o = body.getObjectByName(n); if (o) { o.visible = false; this.props.set(n, o); } }
     this.play('Idle', 0);
   }
   has(name: string): boolean { return this.actions.has(name); }
   private seconds(name: string): number { return this.module.clips?.[name]?.seconds ?? 2; }
-  play(name: string, fade = FADE): void {
-    if (name === this.current) return; const a = this.actions.get(name); if (!a) return; const b = this.actions.get(this.current);
-    a.reset().play(); if (fade && b) a.crossFadeFrom(b, fade, false); else b?.stop(); this.current = name;
+  play(name: string, fade = FADE, again = false): void {
+    if (name === this.current && !again) return; const a = this.actions.get(name); if (!a) return; const b = this.actions.get(this.current);
+    a.reset().play(); if (b === a) return; if (fade && b) a.crossFadeFrom(b, fade, false); else b?.stop(); this.current = name;
+    const show = this.module.props?.[name] ?? []; for (const [n, o] of this.props) o.visible = show.includes(n);
   }
   /** Phát một lần rồi trở về trạng thái thường; di chuyển thì hủy. */
-  gesture(name: string, cap = 4): void { if (!this.actions.has(name)) return; this.current = ''; this.play(name); this.hold = Math.min(this.seconds(name), cap); }
+  gesture(name: string, cap = 4): void { if (!this.actions.has(name)) return; this.play(name, FADE, true); this.hold = Math.min(this.seconds(name), cap); }
   update(m: Motion, dt: number): void {
     this.hold -= dt;
     const walking = (m.move === Move.Walk || m.move === Move.Run) && m.speed > 0.25, sitting = m.move === Move.Sit;
@@ -42,11 +44,17 @@ export class Animator {
       if (turn && this.has(turn)) { this.play(turn, 0.12); const a = this.actions.get(turn)!; if (!a.isRunning()) a.reset().play(); }
       else if (m.talking) this.play('Talk');
       else if (m.hearing && this.has('Listen')) this.play('Listen', 0.35);
+      else if (this.module.idle_extras?.length && this.idle > 12) { this.idle = 0; this.gesture(this.module.idle_extras[this.extra++ % this.module.idle_extras.length]!, 16); }
       else this.play(this.idle % 24 > 12 && this.has('IdleLong') ? 'IdleLong' : 'Idle', 0.4);
     }
-    const k = Math.min(1, dt * (sitting ? 1.6 : 6));
-    for (const s of this.skirts) { const i = s.morphTargetDictionary!['sit']!; s.morphTargetInfluences![i]! += ((sitting ? 1 : 0) - s.morphTargetInfluences![i]!) * k; }
     this.mixer.update(dt);
+    // Váy phủ lên đùi theo độ gập thật của cả hai chân, nên khớp ở mọi lúc ngồi xuống và đứng dậy.
+    if (this.skirts.length && this.thighs.length === 2) {
+      const bend = Math.min(...this.thighs.map((t) => { this.down.set(0, -1, 0).applyQuaternion(t.quaternion); return Math.atan2(this.down.z, -this.down.y); })), w = THREE.MathUtils.smoothstep(bend, 0.3, 0.85);
+      const pitch = this.module.skirt_pitch; let k = 0;
+      if (pitch && this.pelvis) { this.down.set(0, 1, 0).applyQuaternion(this.pelvis.quaternion); k = THREE.MathUtils.clamp((Math.atan2(this.down.z, this.down.y) - pitch.sit) / (pitch.bend - pitch.sit || 1), 0, 1); }
+      for (const m of this.skirts) { const d = m.morphTargetDictionary!, v = m.morphTargetInfluences!; v[d['sit']!] = w * (1 - k); if (d['bend'] !== undefined) v[d['bend']] = w * k; }
+    }
   }
   dispose(): void { this.mixer.stopAllAction(); }
 }
