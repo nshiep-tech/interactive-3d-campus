@@ -20,7 +20,7 @@ Hai người, hai trình duyệt, một máy: vào campus, thấy nhau, đi từ
 
 ## 3. Kết luận về `Predict`
 
-Không dùng. Đây là kết luận từ việc ĐỌC mã nguồn và kiểu dữ liệu của bản 0.18, chưa chạy thử: `Predict` cần `defineInput` ở phòng, khi đó thư viện thay định dạng gói input và gắn thêm mốc thời gian vào gói server, tức là đổi giao thức đã duyệt và buộc chặt vào bản 0.18 còn mới. Bản tự viết dài khoảng 50 dòng, dùng chung hàm `step()` với server và đã đo: trễ khứ hồi 150 ms, 3% gói đến muộn thì nhân vật mình phản hồi ngay, 0 lần phải chỉnh, dừng lệch 0,3 cm (`src/net/net.test.ts`). Người khác có lúc nhảy tới 0,43 m khi gói đến muộn hơn bộ đệm 120 ms, dưới ngưỡng 1,5 m.
+Không dùng. Đây là kết luận từ việc ĐỌC mã nguồn và kiểu dữ liệu của bản 0.18, chưa chạy thử: `Predict` cần `defineInput` ở phòng, khi đó thư viện thay định dạng gói input và gắn thêm mốc thời gian vào gói server, tức là đổi giao thức đã duyệt và buộc chặt vào bản 0.18 còn mới. Bản tự viết dài khoảng 50 dòng, dùng chung hàm `step()` với server và đã đo: trễ khứ hồi 150 ms, 3% gói đến muộn thì nhân vật mình phản hồi ngay, 0 lần phải chỉnh, dừng lệch 0,3 cm (`src/net/net.test.ts`). Người khác có lúc nhảy 0,4 đến 0,6 m khi gói đến muộn hơn bộ đệm 120 ms, dưới ngưỡng 1,5 m.
 
 ## 4. Voice
 
@@ -33,6 +33,12 @@ Ba cách phát đều có tiếng hai chiều. Âm lượng đo khớp công th�
 - Windows, macOS, Edge, Cốc Cốc, Firefox, Safari, điện thoại thật.
 - Hai máy qua mạng thật, HTTPS, và từ 3 người trở lên cùng nói. Phòng 20 người mới kiểm phần vào phòng, chưa kiểm tải.
 
-## 6. Ngoài phạm vi giai đoạn 2
+## 6. Giới hạn đã biết
+
+- Chưa có tài khoản nên người bị mời ra có thể mở phiên mới với mã khác. Muốn chặn hẳn: đổi mã vào campus, hoặc làm tài khoản ở giai đoạn sau.
+- Người bị tắt tiếng dùng bản client bị sửa có thể phát lại tối đa khoảng 3 giây trước khi server bỏ quyền lần nữa.
+- Gói tin hỏng làm nhật ký in dài; server không sập.
+
+## 7. Ngoài phạm vi giai đoạn 2
 
 Ngồi ghế, đóng mở cửa, dùng bảng, bản đồ nhỏ, đi cùng, nhóm: giai đoạn 3 và 4. Mặt đất hiện là mặt tạm vẽ theo bản đồ 0.2.0.

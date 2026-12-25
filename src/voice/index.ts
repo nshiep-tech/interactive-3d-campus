@@ -11,7 +11,7 @@ export interface CampusVoice extends VoiceClient { readonly voiceState: VoiceSta
 
 export function createVoiceClient(o: { mode?: PlaybackMode; rawMic?: boolean } = {}): CampusVoice {
   const mode = o.mode ?? 'webaudio', subs = new Set<(() => void)>(), volumes = new Map<string, number>();
-  let status: VoiceClient['status'] = 'off', room: Room | null = null, play: Playback | null = null, wanted = false, mic: Mic = 'off', talking = false, track: LocalAudioTrack | null = null, published = false, profile: VoiceProfile = 'normal', audience: string[] = [], scale = 1, master = 1, chosen = new Set<string>(), micJob: Promise<unknown> = Promise.resolve();
+  let life = 0, status: VoiceClient['status'] = 'off', room: Room | null = null, play: Playback | null = null, wanted = false, mic: Mic = 'off', talking = false, track: LocalAudioTrack | null = null, published = false, profile: VoiceProfile = 'normal', audience: string[] = [], scale = 1, master = 1, chosen = new Set<string>(), micJob: Promise<unknown> = Promise.resolve();
   const changed = () => { for (const f of subs) f(); }, set = (s: typeof status) => { if (s !== status) { status = s; changed(); } };
   const live = () => mic === 'open' || (mic === 'pushToTalk' && talking);
   const safe = async (f: () => unknown) => { try { await f(); } catch (e) { console.warn('voice', e); } };
@@ -42,16 +42,17 @@ export function createVoiceClient(o: { mode?: PlaybackMode; rawMic?: boolean } =
 
   return {
     async connect(getToken) { if (wanted) return; wanted = true; set('connecting'); try { play = new Playback(mode); play.setMaster(master); play.resume(); addEventListener('pointerdown', wake); addEventListener('keydown', wake); await open(getToken); } catch (e) { console.warn('voice: chưa nối được', (e as Error).message); if (wanted) void retry(getToken); } },
-    async leave() { wanted = false; removeEventListener('pointerdown', wake); removeEventListener('keydown', wake); const r = room; room = null; track?.stop(); track = null; mic = 'off'; talking = false; published = false; chosen = new Set(); if (r) await safe(() => r.disconnect()); play?.close(); play = null; set('off'); },
+    async leave() { wanted = false; life++; removeEventListener('pointerdown', wake); removeEventListener('keydown', wake); const r = room; room = null; track?.stop(); track = null; mic = 'off'; talking = false; published = false; chosen = new Set(); if (r) await safe(() => r.disconnect()); play?.close(); play = null; set('off'); },
     get status() { return status; }, get mode() { return mode; }, get mic() { return mic; }, get profile() { return profile; },
     get voiceState() { return !track ? VoiceState.Off : live() ? VoiceState.Open : VoiceState.Muted; },
     setMic(m) {
-      const run = async (): Promise<'ok' | 'denied' | 'no-device'> => {
+      const run0 = life, run = async (): Promise<'ok' | 'denied' | 'no-device'> => { if (run0 !== life) return 'ok';
         if (m === 'off') { mic = 'off'; talking = false; const t = track; track = null; if (t) t.mediaStreamTrack.enabled = false; changed(); if (t) { if (published && room) await new Promise((r) => setTimeout(r, 250)); /* gửi nốt khoảng lặng, nếu cắt ngay bên nghe sẽ kéo dài âm cuối */ if (published && room) await safe(() => room!.localParticipant.unpublishTrack(t, true)); published = false; t.stop(); } return 'ok'; }
         if (!track) {
           const raw = o.rawMic ? { echoCancellation: false, noiseSuppression: false, autoGainControl: false } : { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
           try { track = await createLocalAudioTrack(raw); } catch (e) { const n = (e as DOMException).name; console.warn('voice: không mở được micro', n); changed(); return n === 'NotFoundError' || n === 'NotReadableError' || !navigator.mediaDevices ? 'no-device' : 'denied'; }
         }
+        if (run0 !== life) { track?.stop(); track = null; return 'ok'; } // đã rời campus trong lúc chờ cấp quyền: tắt micro ngay
         mic = m; await safe(applyMute); changed(); await publish(); return 'ok';
       };
       const p = micJob.then(run, run); micJob = p; return p;

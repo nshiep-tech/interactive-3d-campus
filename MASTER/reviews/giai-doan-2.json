@@ -1,0 +1,189 @@
+{
+ "commit": "26bda60",
+ "at": "2026-12-25T14:12:12+07:00",
+ "reviewer": "e02-qa",
+ "areas": [
+  {
+   "area": "1. Bản sao mới: cài, build, test, audit, start, e2e",
+   "met": true,
+   "evidence": "npm ci, build, test (46/46), audit (0 lỗ hổng) đạt; npm start: GET / 200, /health voice up, /api/session cấp token; test:e2e 22/22."
+  },
+  {
+   "area": "2. Server với dữ liệu xấu",
+   "met": false,
+   "evidence": "Sai kiểu, NaN, chuỗi 7000, khóa __proto__, frame msgpack hỏng, 46 lần thay/song song cùng userId, 14 đường dẫn tĩnh, body 100 kB: không sập, không lộ file, không còn người ma sau khi rời. Hỏng: lách mời ra, rò fd, token LiveKit cũ lách tắt tiếng."
+  },
+  {
+   "area": "3. Trình duyệt: phím, micro, rò rỉ, LiveKit chết, bố cục",
+   "met": false,
+   "evidence": "V đóng khi thả/blur/thả trong chat; 6 vòng vào-rời: AudioContext và PeerConnection còn mở = 0, listener và DOM không tăng; tắt LiveKit trước khi vào vẫn vào được và tự nối lại; 390x844, 844x390, 1366x768 không tràn. Hỏng: rời khi đang chờ quyền micro thì micro còn mở; thẻ bị thay báo sai lý do; bảng chat/cài đặt che nút micro trên điện thoại."
+  },
+  {
+   "area": "4. Nhân vật sau T-0007",
+   "met": true,
+   "evidence": "Đo GLB: SitDown hông z 0 -> -0,46 cả hai; StandUp -0,46 -> -0,04/-0,05; Run hở mép vòng 0,0 cm. So FBX gốc: nam lệch ngón chân khoảng 1 cm, nữ khoảng 5 cm."
+  },
+  {
+   "area": "5. Bí mật và quyền micro",
+   "met": true,
+   "evidence": "Không thấy khóa/token trong dist, nhật ký start, lịch sử Git (chỉ có .env.example); e2e: số lần hỏi micro trước khi bấm = 0. Xem lỗi khóa phiên mặc định."
+  },
+  {
+   "area": "6. Tài liệu",
+   "met": false,
+   "evidence": "22/22, khoảng 142 m/44 s, audit đúng. Sai/thiếu: phiếu M06 không nhắc giữ V; CHAY_THU mục 4 thiếu npm run build."
+  }
+ ],
+ "issues": [
+  {
+   "severity": "chan",
+   "where": "server/rooms/index.ts onDrop/onReconnect (dòng kick: client.leave)",
+   "what": "Người bị mời ra vào lại ngay: nếu TCP đứt (mã 1006) trước khi close 4102 tới, server giữ chỗ 30 s và client.reconnect(reconnectionToken) thành công, không kiểm isKicked; chat bình thường. Client không đáp close cũng vẫn gửi chat được sau khi bị kick.",
+   "repro": "Proxy TCP giữa client và server, cắt kết nối khi thấy 'KICKED'; host gửi hostAction kick; gọi new Client(url).reconnect(token) -> vào lại, players=2, host nhận chat (POST /api/session thì trả 403)."
+  },
+  {
+   "severity": "chan",
+   "where": "server/app/static.ts (createReadStream().pipe(res))",
+   "what": "Tải bị hủy giữa chừng không đóng file: rò file descriptor, không cần đăng nhập; đủ nhiều thì server không phục vụ trang nữa.",
+   "repro": "100 lần GET .../nu-1.glb rồi ngắt ở gói đầu -> 100 fd .glb còn mở sau 3 s. Chạy server với ulimit -n 256: sau 232 lần, GET / lỗi UND_ERR_SOCKET. Sửa: stream.pipeline."
+  },
+  {
+   "severity": "nen-sua",
+   "where": "server/voice/index.ts + hostAction mute/kick",
+   "what": "Token LiveKit cấp trước đó (hạn 10 phút) vẫn dùng được: người bị tắt tiếng nối lại có canPublish=true (server campus vẫn coi voice khác Off khi client báo mở, nên vẫn được cấp audience: suy từ mã); người bị mời ra vào lại được phòng LiveKit.",
+   "repro": "Lấy /api/voice-token, host mute (canPublish=false), nối lại ws /rtc bằng token cũ -> listParticipants canPublish=true. Tương tự sau kick."
+  },
+  {
+   "severity": "nen-sua",
+   "where": "src/voice/index.ts leave()",
+   "what": "Micro vẫn thu sau khi rời campus nếu bấm Rời lúc getUserMedia còn đang chờ: track live, enabled=true. leave() không chờ micJob.",
+   "repro": "Bọc getUserMedia trễ 4 s, bấm nút micro, bấm Rời campus ngay, chờ 6 s: track.readyState='live'."
+  },
+  {
+   "severity": "nen-sua",
+   "where": "src/ui/index.ts, src/voice/index.ts (sau unmute)",
+   "what": "Chế độ mở liên tục: host tắt rồi bật tiếng lại thì micro tự phát tiếp (9568 byte/2 s) trong khi nút ghi 'Giữ V để nói' và server ghi voice=Muted.",
+   "repro": "Mở liên tục; host Tắt tiếng; host gọi net.request('hostAction',{kind:'unmute',target}); đo getStats outbound-rtp và đọc #mic."
+  },
+  {
+   "severity": "nen-sua",
+   "where": "src/ui/index.ts openPeople",
+   "what": "Giảng viên chỉ có nút Chặn và Tắt tiếng; không có Mời ra và Bật tiếng lại, nên tắt tiếng là vĩnh viễn tới khi khởi động lại server.",
+   "repro": "Vào bằng mã giảng viên, bấm Xem."
+  },
+  {
+   "severity": "nen-sua",
+   "where": "src/net/index.ts onLeave + src/main.ts watch",
+   "what": "Cửa sổ bị thay (4101) hiện 'Không nối lại được máy chủ.' thay vì 'Bạn vừa vào campus từ một cửa sổ khác', vì set('offline') chạy trước emit notice.",
+   "repro": "Mở thẻ thứ hai cùng sessionStorage campus.token (nhân đôi thẻ); đọc .veil ở thẻ cũ."
+  },
+  {
+   "severity": "nen-sua",
+   "where": "server/index.ts start / deploy/chay-thu.mjs",
+   "what": "Cổng bận: in stack EADDRINUSE rồi treo, không thoát, không có câu 'Không khởi động được'.",
+   "repro": "Giữ cổng 2567 rồi chạy npm start hoặc node server/index.ts; timeout 9-20 s trả 124."
+  },
+  {
+   "severity": "nen-sua",
+   "where": "server/app/config.ts",
+   "what": "HOST=127.0.0.1 sau proxy (đúng cách mục 4) mà quên SESSION_SECRET thì server vẫn chạy với khóa công khai trong mã: ai cũng tự ký được token giảng viên.",
+   "repro": "TRUST_PROXY=1 ALLOWED_ORIGINS=https://x HOST_CODE=bimat, không SESSION_SECRET; ký token role=host bằng chuỗi mặc định -> join được, role=host."
+  },
+  {
+   "severity": "nen-sua",
+   "where": "tests/PHIEU_THU_VOICE_M06.md bước 1, 2",
+   "what": "Mặc định máy tính là giữ V mới nói, phiếu chỉ bảo 'bật micro / mở micro'. Làm theo sẽ không có tiếng và phép thử vọng cho kết quả 'không vọng' giả.",
+   "repro": "Bấm Bật micro ở mặc định: track enabled=false cho tới khi giữ V."
+  },
+  {
+   "severity": "nen-sua",
+   "where": "deploy/CHAY_THU.md mục 4",
+   "what": "Chạy node server/index.ts sau npm ci mà không npm run build thì trang trả 404; hướng dẫn không nhắc.",
+   "repro": "Không có dist: node server/index.ts, GET / -> 404."
+  },
+  {
+   "severity": "nhe",
+   "where": "server/rooms (kick)",
+   "what": "Người bị mời ra mở thẻ mới (không gửi previousToken) được userId mới và vào lại ngay.",
+   "repro": "POST /api/session không có previousToken trả 200 với userId mới (suy ra từ hành vi cấp phiên)."
+  },
+  {
+   "severity": "nhe",
+   "where": "/matchmake/joinOrCreate/campus",
+   "what": "Không cần token vẫn giữ chỗ không giới hạn (580 lần liên tiếp), dù maxClients=28. Người thật vẫn vào được.",
+   "repro": "600 POST /matchmake/joinOrCreate/campus body {}."
+  },
+  {
+   "severity": "nhe",
+   "where": "shared/protocol.ts cleanText",
+   "what": "Lọt U+061C (điều khiển chiều chữ); tên toàn ký tự trống U+3164, U+2800 được chấp nhận.",
+   "repro": "POST /api/session displayName '\\u3164\\u3164' -> 200; chat chứa U+061C tới máy kia nguyên vẹn."
+  },
+  {
+   "severity": "nhe",
+   "where": "src/ui/style.css (điện thoại)",
+   "what": "Mở chat hoặc cài đặt thì nút micro bị che (390x844, 844x390): không tắt mic được khi đang chat.",
+   "repro": "Giả lập 390x844, bấm nút chat."
+  },
+  {
+   "severity": "nhe",
+   "where": "server (frame hỏng)",
+   "what": "Frame msgpack cụt làm in cả stack trace ra nhật ký (client bị ngắt 4002, server không sập).",
+   "repro": "ws.send(new Uint8Array([13,0xa5,105,110,112,117,116,0x81]))."
+  },
+  {
+   "severity": "nhe",
+   "where": "DOCS/PROTOTYPE_GIAI_DOAN_2.md mục 3",
+   "what": "Ghi người khác nhảy tới 0,43 m; lần chạy này đo 0,602 m.",
+   "repro": "npm test, dòng '# phản hồi ...'."
+  }
+ ],
+ "tests": [
+  {
+   "command": "npm ci",
+   "exit_code": 0,
+   "summary": "0 lỗ hổng"
+  },
+  {
+   "command": "npm run build",
+   "exit_code": 0,
+   "summary": "tsc và vite đạt"
+  },
+  {
+   "command": "npm test",
+   "exit_code": 0,
+   "summary": "46/46"
+  },
+  {
+   "command": "npm audit",
+   "exit_code": 0,
+   "summary": "0 lỗ hổng"
+  },
+  {
+   "command": "npm run test:e2e",
+   "exit_code": 0,
+   "summary": "22/22"
+  },
+  {
+   "command": "npm start (curl /, /health, /api/session; SIGINT)",
+   "exit_code": 0,
+   "summary": "chạy đúng, voice up"
+  },
+  {
+   "command": "node qa/{a,g,b,c,mute,fd,forge,nav,walk,anim,br1,br2}.mjs trong /tmp/qa2",
+   "exit_code": 0,
+   "summary": "kịch bản riêng của QA; mã 0 là chạy xong, lỗi nằm ở issues. nav: 3000 lượt đi ngẫu nhiên trong giảng đường không lần nào kẹt trong vật cản"
+  }
+ ],
+ "not_checked": [
+  "Tiếng vọng, giọng người thật, độ trễ voice",
+  "FPS máy có GPU, điện thoại thật, Safari, Firefox, Edge, Cốc Cốc, Windows, macOS",
+  "HTTPS, hai máy qua mạng thật, mục 4 CHAY_THU với Caddy",
+  "Tải 20 người cùng đi và nói",
+  "Rò bộ nhớ GPU ngoài số draw call/tam giác",
+  "Đường dẫn Windows trên máy Windows",
+  "--tai-livekit (không tải lại từ GitHub)",
+  "Đọc mã, chưa chạy: notice MUTED_BY_HOST được giữ làm 'lý do' nếu sau đó mất kết nối (src/main.ts)"
+ ],
+ "verdict": "FAIL"
+}

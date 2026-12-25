@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
 import { after, before, test } from 'node:test';
 import type { RoomQuery, ServerDeps, VoiceServer } from '../../shared/app-contract.ts';
 import { readConfig } from './config.ts';
 import { createHandler } from './index.ts';
+import { createStatic } from './static.ts';
 import { sign, verify } from './token.ts';
 
 const SECRET = 'x'.repeat(40), cfg = readConfig({ SESSION_SECRET: SECRET, ACCESS_CODE: 'vao', HOST_CODE: 'thay', RATE_LIMIT_TRUSTED_IPS: '9.9.9.9', TRUST_PROXY: '1' });
@@ -48,6 +52,11 @@ test('đầy trả 503 nhưng người đang có chỗ vẫn vào lại được
   assert.equal((await fetch(`${base}/khac`)).status, 418); assert.equal((await post('/api/khong-co', {})).status, 404); assert.ok(logs.length > 5); assert.ok(!logs.some((l) => /eyJ|thay|vao"/.test(l)));
 });
 test('cấu hình không an toàn thì không khởi động ngoài localhost', () => {
-  assert.ok(readConfig({})); assert.throws(() => readConfig({ HOST: '0.0.0.0' }), /SESSION_SECRET/); assert.throws(() => readConfig({ HOST: '0.0.0.0', SESSION_SECRET: SECRET }), /ALLOWED_ORIGINS/); assert.throws(() => readConfig({ SESSION_SECRET: 'ngan' }), /SESSION_SECRET/);
+  assert.ok(readConfig({}).secret.length >= 64); assert.throws(() => readConfig({ TRUST_PROXY: '1' }), /SESSION_SECRET/); assert.throws(() => readConfig({ HOST: '0.0.0.0' }), /SESSION_SECRET/); assert.throws(() => readConfig({ HOST: '0.0.0.0', SESSION_SECRET: SECRET }), /ALLOWED_ORIGINS/); assert.throws(() => readConfig({ SESSION_SECRET: 'ngan' }), /SESSION_SECRET/);
   assert.throws(() => readConfig({ HOST: '0.0.0.0', SESSION_SECRET: SECRET, ALLOWED_ORIGINS: 'https://a.vn', LIVEKIT_API_SECRET: 'secret' }), /--dev/);
+});
+test('hủy tải giữa chừng không rò file; không đọc được ngoài thư mục', { skip: process.platform !== 'linux' }, async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'campus-')); fs.writeFileSync(path.join(dir, 'to.glb'), Buffer.alloc(20e6)); const st = createStatic(dir), s2 = http.createServer((q, r) => st(q, r, () => { r.statusCode = 404; r.end(); })); await new Promise<void>((r) => s2.listen(0, '127.0.0.1', r)); const port = (s2.address() as { port: number }).port;
+  for (let i = 0; i < 30; i++) await new Promise<void>((r) => { const q = http.get({ port, path: '/to.glb' }, (x) => x.once('data', () => { q.destroy(); r(); })); q.on('error', () => {}); }); await new Promise((r) => setTimeout(r, 300));
+  const open = fs.readdirSync('/proc/self/fd').filter((f) => { try { return fs.readlinkSync(`/proc/self/fd/${f}`).includes('to.glb'); } catch { return false; } }); assert.equal(open.length, 0); for (const p of ['/../../etc/hosts.txt', '/%2e%2e/package.json', '/..%2f..%2fpackage.json']) assert.equal((await new Promise<number>((r) => http.get({ port, path: p }, (x) => { x.resume(); r(x.statusCode!); }))), 404); s2.close(); fs.rmSync(dir, { recursive: true });
 });

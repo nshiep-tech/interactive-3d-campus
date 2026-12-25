@@ -41,6 +41,6 @@ Trình duyệt chỉ cho dùng micro ở `localhost` hoặc trang HTTPS, nên m�
 2. Chứng chỉ Let's Encrypt lấy bằng cách xác minh qua DNS, vì máy trong mạng không mở ra Internet.
 3. Caddy đứng trước: tên campus chuyển tới 127.0.0.1:2567, tên livekit chuyển tới 127.0.0.1:7880.
 4. Chạy LiveKit bằng file cấu hình riêng (không dùng `--dev`), `node_ip` là địa chỉ trong mạng, mở cổng UDP 50000 đến 50100 và TCP 7881.
-5. Đặt `SESSION_SECRET`, `ALLOWED_ORIGINS`, `TRUST_PROXY=1` và các biến LiveKit theo `.env.example`, chạy `node --env-file=.env server/index.ts`.
+5. Đặt `SESSION_SECRET`, `ALLOWED_ORIGINS`, `TRUST_PROXY=1` và các biến LiveKit theo `.env.example`, chạy `npm run build` rồi `node --env-file=.env server/index.ts`.
 
 Phần này mới là hướng dẫn, chưa chạy thử vì chưa có tên miền. Có mua tên miền hay không là quyết định của chủ dự án.

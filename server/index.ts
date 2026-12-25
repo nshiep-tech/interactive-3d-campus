@@ -1,5 +1,6 @@
 /** S01: ghép HTTP, phòng campus và voice thành một tiến trình. Chạy: node server/index.ts */
 import http from 'node:http';
+import net from 'node:net';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { Server } from '@colyseus/core';
@@ -20,9 +21,10 @@ export async function start(env: Record<string, string | undefined>, quiet = fal
   const web = http.createServer(), mount = createHttpApp(cfg)(deps, campus.query, voice);
   const game = new Server({ greet: false, gracefullyShutdown: false, transport: new WebSocketTransport({ server: web, maxPayload: 8192, pingInterval: 3000, pingMaxRetries: 3, verifyClient: ({ origin }: { origin?: string }) => !origin || cfg.origins.includes(origin) }), express: (app) => { app.disable('x-powered-by'); mount(app); app.use(createStatic(path.resolve(import.meta.dirname, '../dist'))); } });
   game.define('campus', campus.roomClass as never);
-  await game.listen(cfg.port, cfg.host); await campus.openRoom();
+  await new Promise<void>((ok, no) => { const probe = net.createServer(); probe.once('error', (e: NodeJS.ErrnoException) => no(new Error(e.code === 'EADDRINUSE' ? `cổng ${cfg.port} đang có chương trình khác dùng. Tắt chương trình đó hoặc đặt PORT khác` : e.message))); probe.listen(cfg.port, cfg.host, () => probe.close(() => ok())); });
+  await game.listen(cfg.port, cfg.host); await campus.openRoom(); const unguard = voice.guard(campus.query);
   const port = (web.address() as { port: number }).port; deps.log('ready', { host: cfg.host, port, voice: voice.status() });
-  return { port, query: campus.query, stop: () => game.gracefullyShutdown(false) };
+  return { port, query: campus.query, stop: () => { unguard(); return game.gracefullyShutdown(false); } };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

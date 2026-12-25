@@ -21,7 +21,7 @@ function entry(): void {
     let r: Runtime; try { r = await loading; } catch { return 'Chưa tải được campus'; }
     const s = await post<{ token: string; protocol: number }>('/api/session', { ...o, ...(session.get() && { previousToken: session.get() }) }); if (!s.ok) return s.text; if (s.data.protocol !== PROTOCOL_VERSION) return 'Phiên bản đã cũ, hãy tải lại trang';
     token = s.data.token; session.set(token); const n = createNetClient(r.data.world), m = query.get('voice'), v = createVoiceClient({ mode: (['webaudio', 'loopback', 'element'].includes(m ?? '') ? m : 'webaudio') as PlaybackMode });
-    let final = ''; n.on('notice', (x) => { final = x.text; }); n.onStatus((st) => watch(n, st, () => final));
+    let final = ''; n.on('notice', (x) => { if (x.code === 'KICKED' || x.code === 'FORBIDDEN') final = x.text; }); n.onStatus((st) => watch(n, st, () => final));
     try { await n.connect({ url: API, token }); } catch (e) { return (e as Error).message || 'Không vào được campus'; }
     net = n; voice = v; r.orbit.yaw = (n.state.players.get(n.selfId)!.yaw / 256) * Math.PI * 2; r.keyboard.clear(); (document.activeElement as HTMLElement | null)?.blur(); ui.enterWorld({ net: n, voice: v }); stopReport = reportVoice(n, v);
     void v.connect(async () => { const t = await post<{ url: string; token: string }>('/api/voice-token', {}, token); if (!t.ok) throw new Error(t.text); return t.data; }); return null;

@@ -1,12 +1,14 @@
 /** V01: cấp token LiveKit, tắt tiếng, gỡ người, và cho biết LiveKit còn sống không. Không bao giờ ném lỗi ra ngoài. */
 import { AccessToken, RoomServiceClient, TrackSource } from 'livekit-server-sdk';
-import type { CreateVoiceServer, VoiceServer } from '../../shared/app-contract.ts';
+import type { RoomQuery, ServerDeps, VoiceServer } from '../../shared/app-contract.ts';
 
-const ROOM = 'campus', TOKEN_SECONDS = 600, STATUS_MS = 10_000;
+const ROOM = 'campus', TOKEN_SECONDS = 60, SWEEP_MS = 3000, STATUS_MS = 10_000;
 
-export const createVoiceServer: CreateVoiceServer = ({ env, log }): VoiceServer => {
+/** guard: 3 giây một lần, gỡ người không còn ở campus và bỏ quyền phát của người đang bị tắt tiếng. Cần vì token đã cấp vẫn dùng được tới khi hết hạn. */
+export interface GuardedVoice extends VoiceServer { guard(room: RoomQuery): () => void }
+export const createVoiceServer = ({ env, log }: Pick<ServerDeps, 'env' | 'log'>): GuardedVoice => {
   const url = env.LIVEKIT_URL, key = env.LIVEKIT_API_KEY, secret = env.LIVEKIT_API_SECRET;
-  if (!url || !key || !secret) { log('voice_disabled'); return { status: () => 'down', issue: async () => null, setCanPublish: async () => false, remove: async () => false }; }
+  if (!url || !key || !secret) { log('voice_disabled'); return { status: () => 'down', issue: async () => null, setCanPublish: async () => false, remove: async () => false, guard: () => () => {} }; }
   const api = new RoomServiceClient(env.LIVEKIT_API_URL ?? url.replace(/^ws/, 'http'), key, secret, { requestTimeout: 3 } as never);
   let up: 'up' | 'down' = 'down', checked = 0, busy = false;
   const probe = async () => {
@@ -16,6 +18,12 @@ export const createVoiceServer: CreateVoiceServer = ({ env, log }): VoiceServer 
   void probe();
   const safe = async (name: string, f: () => Promise<unknown>) => { try { await f(); return true; } catch (e) { log('voice_error', { name, reason: (e as Error).message }); return false; } };
   return {
+    guard(room) {
+      let running = false; const t = setInterval(async () => {
+        if (running || up === 'down') return; running = true;
+        try { for (const p of await api.listParticipants(ROOM)) { if (!room.has(p.identity)) await api.removeParticipant(ROOM, p.identity); else if (room.isMuted(p.identity) && p.permission?.canPublish) await api.updateParticipant(ROOM, p.identity, undefined, { canSubscribe: true, canPublish: false, canPublishData: false, canPublishSources: [TrackSource.MICROPHONE] }); } } catch { /* chưa có phòng voice hoặc LiveKit vừa tắt: lần sau kiểm lại */ } finally { running = false; }
+      }, SWEEP_MS); t.unref(); return () => clearInterval(t);
+    },
     status() { if (Date.now() - checked > STATUS_MS) void probe(); return up; },
     async issue(userId, canPublish) {
       const t = new AccessToken(key, secret, { identity: userId, ttl: TOKEN_SECONDS });

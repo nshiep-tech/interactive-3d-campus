@@ -144,7 +144,7 @@ export function isInputFrame(v: unknown): v is InputFrame {
 }
 export function cleanText(v: unknown, max: number): string | null {
   if (typeof v !== 'string') return null;
-  const s = v.normalize('NFC').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim();
+  const s = v.normalize('NFC').replace(/[\u0000-\u001f\u007f\u061c\u115f\u1160\u200b-\u200f\u202a-\u202e\u2066-\u2069\u2800\u3164\uffa0]/g, ' ').replace(/\s+/g, ' ').trim();
   return s && [...s].length <= max ? s : null;
 }
 /** seq quay vòng ở 65536: a mới hơn b? */

@@ -42,7 +42,7 @@ export function createNetClient(world: World): CampusNet {
     r.onError((code, text) => console.warn('campus', code, text));
     r.onDrop(() => { if (room === r) set('reconnecting'); });
     r.onReconnect(() => { if (room === r) { me = null; clock = new ServerClock(); tracks.clear(); set('online'); } });
-    r.onLeave((code) => { if (room !== r) return; room = null; me = null; const why = FINAL_CODES[code]; if (!wanted || why) { wanted = false; set('offline'); if (why) emit('notice', { code: code === 4102 ? 'KICKED' : 'FORBIDDEN', text: why }); } else void rejoin(); });
+    r.onLeave((code) => { if (room !== r) return; room = null; me = null; const why = FINAL_CODES[code]; if (!wanted || why) { wanted = false; if (why) emit('notice', { code: code === 4102 ? 'KICKED' : 'FORBIDDEN', text: why }); set('offline'); } else void rejoin(); });
     await new Promise<void>((ok, no) => { const end = performance.now() + 5000, look = () => { if (players()?.get(selfId)) { if (!me) resetSelf(); ok(); } else if (room !== r) no(new Error('Bị ngắt khi đang vào')); else if (performance.now() > end) no(new Error('Không nhận được trạng thái campus')); else setTimeout(look, 20); }; look(); });
     set('online');
   }

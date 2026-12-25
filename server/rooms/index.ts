@@ -14,7 +14,7 @@ export const CLOSE = { REPLACED: 4101, KICKED: 4102, PROTOCOL: 4103, ABUSE: 4104
 interface Member {
   userId: string; role: 'guest' | 'host'; client: Client; held: boolean; motion: Motion; queue: InputFrame[]; lastSeq: number; lastAt: number;
   inputs: Bucket; chat: Window; emotes: Window; other: Window; voice: Window; bad: Window; speaker: Speaker; blocked: Set<string>;
-  release: (() => void) | null;
+  release: (() => void) | null; wantVoice: VoiceState;
 }
 export interface RoomOptions { world: World; spawn?: [number, number] | null; reconnectSeconds?: number }
 type Req = Record<string, unknown> & { reqId: number };
@@ -45,7 +45,8 @@ export function createCampus(deps: ServerDeps, voice: VoiceServer, o: RoomOption
       this.onMessage('*', (c) => this.bad(this.bySession.get(c.sessionId)));
     }
 
-    override onAuth(_client: Client, options: { token?: unknown; protocol?: unknown }): Claims {
+    /** Chạy trước khi giữ chỗ, nên yêu cầu không có token không chiếm được chỗ nào. */
+    static override async onAuth(_token: string, options: { token?: unknown; protocol?: unknown }): Promise<Claims> {
       if (options?.protocol !== PROTOCOL_VERSION) throw new ServerError(CLOSE.PROTOCOL, 'Phiên bản đã cũ, hãy tải lại trang');
       const c = deps.verify(String(options.token ?? '')); if (!c) throw new ServerError(401, 'Phiên không hợp lệ');
       if (isKicked(c.userId)) throw new ServerError(CLOSE.KICKED, 'Bạn vừa được mời ra khỏi campus');
@@ -54,17 +55,17 @@ export function createCampus(deps: ServerDeps, voice: VoiceServer, o: RoomOption
     }
 
     override onJoin(client: Client, _options: unknown, auth?: Claims): void {
-      const c = auth!, now = Date.now(), old = members.get(c.userId);
+      const c = auth!, now = Date.now(), old = members.get(c.userId); if (isKicked(c.userId)) throw new ServerError(CLOSE.KICKED, 'Bạn vừa được mời ra khỏi campus');
       let m: Member;
       if (old) { // kết nối mới thay kết nối cũ, giữ nguyên vị trí
         this.bySession.delete(old.client.sessionId); const prev = old.client, release = old.release;
-        m = old; Object.assign(m, { client, held: false, queue: [], lastSeq: -1, release: null, role: c.role });
+        m = old; Object.assign(m, { client, held: false, queue: [], lastSeq: -1, release: null, role: c.role, wantVoice: VoiceState.Off });
         if (release) release(); else prev.leave(CLOSE.REPLACED);
       } else {
         if (members.size >= NET.maxClients) throw new ServerError(503, 'Campus đã đầy');
         const at = o.spawn ? { x: o.spawn[0], z: o.spawn[1], y: world.nav.floorAt(o.spawn[0], o.spawn[1], 0), yaw: 128 } : world.spawnFor(c.userId);
         m = { userId: c.userId, role: c.role, client, held: false, motion: { ...at, move: Move.Idle }, queue: [], lastSeq: -1, lastAt: now, inputs: new Bucket(NET.maxInputsPerSecond, NET.inputBurst, now), chat: new Window(LIMITS.chatPer10s, 10_000), emotes: new Window(LIMITS.emotePer10s, 10_000),
-          other: new Window(LIMITS.otherPer10s, 10_000), voice: new Window(LIMITS.voiceStatePerSecond, 1000), bad: new Window(LIMITS.badMessagesPer10s, 10_000), speaker: { userId: c.userId, x: at.x, y: at.y, z: at.z, profile: 'normal', audience: new Set() }, blocked: new Set(), release: null };
+          other: new Window(LIMITS.otherPer10s, 10_000), voice: new Window(LIMITS.voiceStatePerSecond, 1000), bad: new Window(LIMITS.badMessagesPer10s, 10_000), speaker: { userId: c.userId, x: at.x, y: at.y, z: at.z, profile: 'normal', audience: new Set() }, blocked: new Set(), release: null, wantVoice: VoiceState.Off };
         members.set(c.userId, m);
       }
       this.bySession.set(client.sessionId, m);
@@ -110,13 +111,18 @@ export function createCampus(deps: ServerDeps, voice: VoiceServer, o: RoomOption
     }
     private audience(m: Member, force: boolean): void {
       const p = this.state.players.get(m.userId); if (!p || m.held) return;
-      if (p.voice === VoiceState.Off) { if (m.speaker.audience.size || force) { m.speaker.audience.clear(); m.client.send('voiceAudience', { listeners: [] }); } return; }
+      if (p.voice === VoiceState.Off || muted.has(m.userId)) { if (m.speaker.audience.size || force) { m.speaker.audience.clear(); m.client.send('voiceAudience', { listeners: [] }); } return; }
       Object.assign(m.speaker, { x: m.motion.x, y: m.motion.y, z: m.motion.z, profile: p.voiceProfile });
       const others = [...members.values()].filter((q) => !q.held).map((q) => ({ userId: q.userId, x: q.motion.x, y: q.motion.y, z: q.motion.z }));
       if (updateAudience(m.speaker, others, blocked) || force) m.client.send('voiceAudience', { listeners: [...m.speaker.audience] });
     }
 
-    private bad(m: Member | undefined): void { if (m && !m.bad.take(Date.now())) m.client.leave(CLOSE.ABUSE); }
+    /** Gỡ khỏi campus NGAY, trước khi báo cho client: dù client cắt mạng hay lờ lệnh đóng thì cũng không giữ chỗ, không gửi được gì nữa. */
+    private evict(m: Member, code: number, text?: string): void {
+      const { client, release, held } = m; this.bySession.delete(client.sessionId); members.delete(m.userId); this.state.players.delete(m.userId); void voice.remove(m.userId); deps.log('evict', { userId: m.userId, code });
+      if (held) { release?.(); return; } if (text) client.send('notice', { code: 'KICKED', text }); client.leave(code); setTimeout(() => { try { (client.ref as unknown as { terminate?(): void }).terminate?.(); } catch { /* đã đóng */ } }, 2000).unref();
+    }
+    private bad(m: Member | undefined): void { if (m && !m.bad.take(Date.now())) this.evict(m, CLOSE.ABUSE); }
     private onInput(client: Client, i: unknown): void {
       const m = this.bySession.get(client.sessionId); if (!m) return; if (!isInputFrame(i)) return this.bad(m);
       if (m.lastSeq >= 0 && !seqNewer(i.seq, m.lastSeq)) return; m.lastSeq = i.seq;
@@ -126,7 +132,7 @@ export function createCampus(deps: ServerDeps, voice: VoiceServer, o: RoomOption
       const m = this.bySession.get(client.sessionId); if (!m) return; const { voice: s, profile } = (v ?? {}) as { voice?: unknown; profile?: unknown };
       if (!Number.isInteger(s) || (s as number) < 0 || (s as number) > 3 || typeof profile !== 'string' || !Object.hasOwn(VOICE.profiles, profile)) return this.bad(m);
       if (!m.voice.take(Date.now())) return;
-      const p = this.state.players.get(m.userId)!; p.voice = muted.has(m.userId) && (s as number) > VoiceState.Off ? VoiceState.Muted : (s as VoiceState);
+      m.wantVoice = s as VoiceState; const p = this.state.players.get(m.userId)!; p.voice = muted.has(m.userId) && (s as number) > VoiceState.Off ? VoiceState.Muted : (s as VoiceState);
       p.voiceProfile = (profile === 'lecture' && m.role !== 'host' ? 'normal' : profile) as VoiceProfile; // chỉ giảng viên dùng giọng giảng bài
       this.audience(m, true);
     }
@@ -163,8 +169,8 @@ export function createCampus(deps: ServerDeps, voice: VoiceServer, o: RoomOption
       if (kind === 'hostAction') {
         if (m.role !== 'host') return 'FORBIDDEN'; const t = target(q.target); if (!t) return 'NOT_FOUND'; if (t.role === 'host') return 'FORBIDDEN';
         if (q.kind === 'mute') { muted.add(t.userId); const tp = this.state.players.get(t.userId)!; if (tp.voice !== VoiceState.Off) tp.voice = VoiceState.Muted; void voice.setCanPublish(t.userId, false); t.client.send('notice', { code: 'MUTED_BY_HOST', text: 'Giảng viên đã tắt tiếng bạn' }); return null; }
-        if (q.kind === 'unmute') { muted.delete(t.userId); void voice.setCanPublish(t.userId, true); return null; }
-        if (q.kind === 'kick') { kicked.set(t.userId, now + LIMITS.kickMinutes * 60_000); void voice.remove(t.userId); if (t.release) t.release(); else { t.client.send('notice', { code: 'KICKED', text: 'Bạn được mời ra khỏi campus' }); t.client.leave(CLOSE.KICKED); } return null; }
+        if (q.kind === 'unmute') { muted.delete(t.userId); this.state.players.get(t.userId)!.voice = t.held ? VoiceState.Off : t.wantVoice; void voice.setCanPublish(t.userId, true); return null; }
+        if (q.kind === 'kick') { kicked.set(t.userId, now + LIMITS.kickMinutes * 60_000); this.evict(t, CLOSE.KICKED, 'Bạn được mời ra khỏi campus'); return null; }
         return 'BAD_INPUT';
       }
       return 'NOT_FOUND'; // interact, social, activity: làm ở giai đoạn 3 và 4
