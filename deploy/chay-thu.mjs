@@ -24,6 +24,7 @@ export async function downloadLiveKit() {
 export async function startLiveKit({ port = 7880, key = 'campus', secret = crypto.randomBytes(32).toString('hex') } = {}) {
   const bin = livekitBin(); if (!bin) return null; const args = ['--dev', '--bind', '127.0.0.1', '--node-ip', '127.0.0.1', '--port', String(port), '--keys', `${key}: ${secret}`]; let p = null;
   const boot = async () => { p = spawn(bin, args, { stdio: 'ignore' }); p.on('error', (e) => console.error('LiveKit:', e.message)); for (let i = 0; i < 80; i++) { try { await fetch(`http://127.0.0.1:${port}`); return; } catch { await new Promise((r) => setTimeout(r, 100)); } } throw new Error('LiveKit không khởi động được'); };
+  if (await fetch(`http://127.0.0.1:${port}`).then(() => true, () => false)) throw new Error(`Cổng ${port} đang có chương trình khác dùng, có thể là LiveKit của lần chạy trước chưa tắt. Hãy tắt nó rồi chạy lại`);
   await boot(); return { env: { LIVEKIT_URL: `ws://127.0.0.1:${port}`, LIVEKIT_API_KEY: key, LIVEKIT_API_SECRET: secret }, boot, kill: () => new Promise((r) => { if (!p || p.exitCode !== null || p.signalCode) return r(); p.once('exit', r); p.kill('SIGKILL'); }) };
 }
 
@@ -31,8 +32,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const [a, b] = process.versions.node.split('.').map(Number); if (a < 22 || (a === 22 && b < 18)) { console.error(`Cần Node.js 22.18 trở lên, máy đang có ${process.versions.node}`); process.exit(1); }
   if (process.argv.includes('--tai-livekit') && !livekitBin()) await downloadLiveKit().catch((e) => { console.error(e.message); process.exit(1); });
   if (!fs.existsSync(path.join(ROOT, 'dist/index.html'))) { console.log('Dựng trang web lần đầu...'); const r = spawnSync(process.execPath, [path.join(ROOT, 'node_modules/vite/bin/vite.js'), 'build', '--logLevel', 'error'], { cwd: ROOT, stdio: 'inherit' }); if (r.status !== 0) process.exit(1); }
-  const lk = await startLiveKit(); if (!lk) console.log('Chưa có LiveKit nên campus chạy KHÔNG có voice. Muốn có: node deploy/chay-thu.mjs --tai-livekit');
-  const { start } = await import('../server/index.ts'), s = await start({ ...process.env, ...lk?.env, HOST: '127.0.0.1' }).catch((e) => { console.error(`Không khởi động được: ${e.message}`); process.exit(1); });
+  const lk = await startLiveKit().catch((e) => { console.error(e.message); process.exit(1); }); if (!lk) console.log('Chưa có LiveKit nên campus chạy KHÔNG có voice. Muốn có: node deploy/chay-thu.mjs --tai-livekit');
+  const { start } = await import('../server/index.ts'), s = await start({ ...process.env, ...lk?.env, HOST: '127.0.0.1' }).catch(async (e) => { console.error(`Không khởi động được: ${e.message}`); await lk?.kill(); process.exit(1); });
   console.log(`\nMở http://localhost:${s.port} trong hai cửa sổ để thấy nhau. Nhấn Ctrl+C để dừng.`);
   let off = false; for (const g of ['SIGINT', 'SIGTERM']) process.on(g, async () => { if (off) return; off = true; setTimeout(() => process.exit(0), 3000).unref(); await s.stop().catch(() => {}); await lk?.kill(); process.exit(0); });
 }

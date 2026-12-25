@@ -1,5 +1,5 @@
 {
- "at_gmt7": "2026-12-25T13:26:51.619+07:00",
+ "at_gmt7": "2026-12-25T14:29:13.291+07:00",
  "node": "v22.24.0",
  "results": [
   {
@@ -40,12 +40,12 @@
   {
    "name": "Âm lượng theo khoảng cách khớp công thức trong 10%",
    "ok": true,
-   "detail": "5 m: 0.387 (tính 0.400); 10 m: 0.200 (tính 0.200); 12 m: 0.103 (tính 0.108); 15 m: 0.0000"
+   "detail": "5 m: 0.385 (tính 0.400); 10 m: 0.200 (tính 0.200); 12 m: 0.103 (tính 0.108); 15 m: 0.0000"
   },
   {
    "name": "Khác vùng âm học còn 0,15",
    "ok": true,
-   "detail": "0.149"
+   "detail": "0.148"
   },
   {
    "name": "Xa hơn 22 m thì hủy đăng ký",
@@ -55,7 +55,7 @@
   {
    "name": "Giữ phím mới có tiếng, thả phím im dưới 300 ms",
    "ok": true,
-   "detail": "chưa giữ 0.0000, đang giữ 0.2374, im sau 83 ms"
+   "detail": "chưa giữ 0.0000, đang giữ 0.2374, im sau 84 ms"
   },
   {
    "name": "Server bỏ quyền phát thì mất tiếng",
@@ -70,7 +70,7 @@
   {
    "name": "LiveKit chết rồi sống lại: tự nối, nghe lại được",
    "ok": true,
-   "detail": "18 giây; status online: true"
+   "detail": "14 giây; status online: true"
   },
   {
    "name": "Tắt micro thì dừng hẳn",
