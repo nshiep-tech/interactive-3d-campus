@@ -36,7 +36,7 @@ export async function createRuntime(host: HTMLElement, typing: () => boolean, pr
     render(dt, frame, selfId, speaking, overhead) {
       for (const [id, a] of avatars) if (!frame.has(id) || frame.get(id)!.player.characterId !== a.characterId) { a.dispose(); avatars.delete(id); }
       const me = frame.get(selfId), order: { id: string; d: number }[] = [];
-      for (const [id, p] of frame) { let a = avatars.get(id); if (!a) { const m = data.modules[p.player.characterId] ?? base[0]!; a = new Avatar(glb.get(m.id)!, m, p.player.characterId); a.root.position.set(p.x, p.y, p.z); avatars.set(id, a); scene.add(a.root); } a.update(p, dt, speaking(id)); order.push({ id, d: me ? Math.hypot(p.x - me.x, p.z - me.z) : 0 }); }
+      for (const [id, p] of frame) { let a = avatars.get(id); if (!a) { const m = data.modules[p.player.characterId] ?? base[0]!; a = new Avatar(glb.get(m.id)!, m, p.player.characterId); a.root.position.set(p.x, p.y, p.z); avatars.set(id, a); scene.add(a.root); } a.update(p, dt, speaking(id), [...frame].some(([o, q]) => o !== id && speaking(o) && Math.hypot(q.x - p.x, q.z - p.z) < 3)); order.push({ id, d: me ? Math.hypot(p.x - me.x, p.z - me.z) : 0 }); }
       order.sort((a, b) => a.d - b.d).forEach((o, i) => avatars.get(o.id)!.lod(o.id === selfId || (i < 4 && o.d < 8) ? 0 : o.d < 25 && i < 12 ? 1 : 2));
       if (me) { const y = avatars.get(selfId)!.root.position.y; orbit.follow(me.x, y, me.z, dt); sun.target.position.set(Math.round(me.x), y, Math.round(me.z)); sun.position.copy(sun.target.position).add(head.set(18, 42, 26)); }
       gl.render(scene, orbit.camera);

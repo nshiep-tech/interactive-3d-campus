@@ -8,7 +8,7 @@ type Submit = Parameters<Ui['showEntry']>[0];
 type Chat = ServerMessages['chat'];
 export interface CampusUi extends Ui { /** online: có máy chủ; solo: chỉ tham quan một mình. */ mode: 'online' | 'solo'; wantSolo: boolean; progress(text: string): void; loading(k: number): void; toast(text: string, bad?: boolean): void; /** Che màn hình: mất kết nối, bị mời ra, không có WebGL. null thì bỏ. */ veil(o: { title: string; text: string; button?: { label: string; run(): void } } | null): void; leaveWorld(): void; onLeave: () => void }
 
-const OWNER = 'NGUYỄN SỸ HIỆP', SCHOOL = 'Trường Đại học Công nghệ Thông tin và Truyền thông (ICTU), Đại học Thái Nguyên', COLORS = [0x23527c, 0xc0392b, 0x2e9e5b, 0xe08a1e, 0x7a4fa3, 0x0f8b8d], CHARS = [['nam-1', 'Nam'], ['nu-1', 'Nữ']] as const;
+const OWNER = 'NGUYỄN SỸ HIỆP', SCHOOL = 'Trường Đại học Công nghệ Thông tin và Truyền thông (ICTU), Đại học Thái Nguyên', COLORS = [0x23527c, 0xc0392b, 0x2e9e5b, 0xe08a1e, 0x7a4fa3, 0x0f8b8d], CHARS = [['nam-1', 'Nam'], ['nu-1', 'Nữ'], ['nu-2', 'Đồng phục']] as const;
 const WHY: Record<string, string> = { RATE_LIMIT: 'Bạn thao tác hơi nhanh, chờ vài giây rồi thử lại', FORBIDDEN: 'Bạn chưa được phép làm việc này', NOT_FOUND: 'Không còn thấy người này', TOO_FAR: 'Bạn đứng hơi xa', BAD_INPUT: 'Nội dung chưa hợp lệ', TIMEOUT: 'Máy chủ chưa trả lời, thử lại nhé', OFFLINE: 'Đang mất kết nối' };
 const hex = (c: number) => `#${(c & 0xffffff).toString(16).padStart(6, '0')}`, store = { get(k: string) { try { return localStorage.getItem(`campus.${k}`); } catch { return null; } }, set(k: string, v: string) { try { localStorage.setItem(`campus.${k}`, v); } catch { /* chế độ riêng tư */ } } };
 

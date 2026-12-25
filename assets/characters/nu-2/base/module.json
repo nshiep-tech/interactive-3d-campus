@@ -1,0 +1,107 @@
+{
+  "id": "nu-2",
+  "name": "Nữ sinh viên, đồng phục blazer xám",
+  "version": "0.1.0",
+  "owner": "a01-character",
+  "category": "characters",
+  "unit": "m",
+  "size_m": [
+    1.357,
+    1.617,
+    0.404
+  ],
+  "allow_offset": true,
+  "glb": "nu-2.glb",
+  "interactive_nodes": [],
+  "license": "CC0 1.0 (lưới nền), MIT (chuyển động), phần còn lại của dự án",
+  "source": "VRoid CC0 qua AI 3D Character Studio anime.glb; chuyển động Microsoft Rocketbox; xem LICENSE.txt",
+  "shading": "toon",
+  "height_m": 1.62,
+  "lods": {
+    "LOD0": {
+      "node": "LOD0",
+      "triangles": 14802
+    },
+    "LOD1": {
+      "node": "LOD1",
+      "triangles": 4606
+    },
+    "LOD2": {
+      "node": "LOD2",
+      "triangles": 1171
+    }
+  },
+  "head_bone": "Bip01 Head",
+  "clips": {
+    "Idle": {
+      "seconds": 2.667,
+      "loop": true
+    },
+    "IdleLong": {
+      "seconds": 15.533,
+      "loop": true
+    },
+    "Walk": {
+      "seconds": 1.2,
+      "loop": true,
+      "speed_mps": 1.19
+    },
+    "Run": {
+      "seconds": 0.833,
+      "loop": true,
+      "speed_mps": 2.225
+    },
+    "SitDown": {
+      "seconds": 4.9,
+      "loop": false
+    },
+    "Sit": {
+      "seconds": 9.967,
+      "loop": true
+    },
+    "StandUp": {
+      "seconds": 3.333,
+      "loop": false
+    },
+    "Wave": {
+      "seconds": 5.533,
+      "loop": false
+    },
+    "Talk": {
+      "seconds": 9.967,
+      "loop": true
+    },
+    "Look": {
+      "seconds": 4.467,
+      "loop": false
+    },
+    "Listen": {
+      "seconds": 7.967,
+      "loop": true
+    },
+    "Nod": {
+      "seconds": 2.033,
+      "loop": false
+    },
+    "Bow": {
+      "seconds": 2.567,
+      "loop": false
+    },
+    "Laugh": {
+      "seconds": 4.967,
+      "loop": false
+    },
+    "Think": {
+      "seconds": 6.633,
+      "loop": true
+    },
+    "TurnL": {
+      "seconds": 0.8,
+      "loop": false
+    },
+    "TurnR": {
+      "seconds": 0.8,
+      "loop": false
+    }
+  }
+}

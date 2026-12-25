@@ -9,7 +9,7 @@ function localSecret(): string {
   const s = crypto.randomBytes(32).toString('hex'); try { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s, { mode: 0o600 }); } catch { /* thư mục chỉ đọc: dùng tạm cho lần chạy này */ } return s;
 }
 export interface Config { host: string; port: number; secret: string; accessCode: string; hostCode: string; origins: string[]; trustedIps: string[]; trustProxy: boolean; spawn: [number, number] | null; sessionsPerMinute: number }
-export const CHARACTERS = ['nam-1', 'nu-1'];
+export const CHARACTERS = ['nam-1', 'nu-1', 'nu-2'];
 const LOCAL = new Set(['127.0.0.1', '::1', 'localhost']);
 const list = (s: string | undefined) => (s ?? '').split(',').map((x) => x.trim()).filter(Boolean);
 
